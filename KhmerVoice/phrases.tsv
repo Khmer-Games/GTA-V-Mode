@@ -1,0 +1,31 @@
+# KhmerVoice phrase list  (UTF-8, TAB separated)
+# category <TAB> khmer <TAB> romanized <TAB> english
+# Categories used by the mod: greet, chat, fear, angry, pain, thanks
+# Add or edit lines, then run:  python tools\generate_voices.py
+greet	សួស្តី!	Suosdei!	Hello!
+greet	សុខសប្បាយទេ?	Sok sabay te?	How are you?
+greet	ជំរាបសួរ បង!	Chumreap suor bong!	Greetings, brother!
+greet	បងទៅណាហ្នឹង?	Bong tov na nung?	Where are you going?
+greet	មានការអីអត់?	Mean ka ey ot?	Do you need something?
+greet	ថ្ងៃនេះអាកាសធាតុល្អណាស់!	Thngai nih akasathat l'or nas!	The weather is really nice today!
+chat	ថ្ងៃនេះក្តៅណាស់។	Thngai nih kdav nas.	It's so hot today.
+chat	ខ្ញុំឃ្លានបាយហើយ។	Khnhom khlean bay haey.	I'm hungry already.
+chat	ឡានកកស្ទះខ្លាំងណាស់។	Lan kak stoh khlang nas.	The traffic is terrible.
+chat	ទៅញ៉ាំកាហ្វេទេ?	Tov nham kafe te?	Want to go get coffee?
+chat	ខ្ញុំធុញណាស់ថ្ងៃនេះ។	Khnhom thunh nas thngai nih.	I'm so bored today.
+chat	ចាំបន្តិចណា ខ្ញុំកំពុងនិយាយទូរស័ព្ទ។	Cham bontech na, khnhom kompung niyeay turasap.	Wait a moment, I'm on the phone.
+fear	កុំបាញ់ខ្ញុំ!	Kom banh khnhom!	Don't shoot me!
+fear	ជួយផង! ជួយផង!	Chuoy phong! Chuoy phong!	Help! Help!
+fear	សុំទោស! ខ្ញុំមិនដឹងអីទេ!	Som tos! Khnhom min deung ey te!	Sorry! I don't know anything!
+fear	កុំធ្វើបាបខ្ញុំ!	Kom thveu bab khnhom!	Don't hurt me!
+fear	ប៉ូលីស! ជួយផង!	Polis! Chuoy phong!	Police! Help!
+angry	ធ្វើអីហ្នឹង?!	Thveu ey nung?!	What are you doing?!
+angry	មើលផ្លូវផង!	Meul phlov phong!	Watch where you're going!
+angry	ឆ្កួតហើយមែនទេ?!	Chhkuot haey men te?!	Are you crazy?!
+angry	ចេញទៅ!	Chenh tov!	Go away!
+angry	កុំមករករឿងខ្ញុំ!	Kom mok rok roeung khnhom!	Don't come looking for trouble with me!
+pain	អូយ!	Ouy!	Ouch!
+pain	ឈឺណាស់!	Chheu nas!	It hurts!
+pain	អូយ ម៉ែអើយ!	Ouy mae aeuy!	Oh, mother!
+thanks	អរគុណច្រើន!	Orkun chraen!	Thank you very much!
+thanks	អត់អីទេ។	Ot ey te.	No problem.

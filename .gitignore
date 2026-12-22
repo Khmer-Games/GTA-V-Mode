@@ -1,0 +1,6 @@
+﻿dist/
+lib/
+bin/
+obj/
+*.part
+__pycache__/
