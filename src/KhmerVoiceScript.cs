@@ -75,6 +75,7 @@ namespace KhmerVoice
         private int _nextScan, _nextAmbient, _nextVolume, _nextMuteReset;
         private bool _wasPaused;
         private Phrase _lastPhrase;
+        private int _lastTalkPed, _lastTalkTime = int.MinValue / 2;
 
         public KhmerVoiceScript()
         {
@@ -178,19 +179,32 @@ namespace KhmerVoice
             target.Task.LookAt(player, 4000);
             if (!target.IsInVehicle()) target.Task.TurnTo(player, 1500);
 
+            // Talking to the same person again soon after = saying goodbye.
+            bool again = target.Handle == _lastTalkPed && now - _lastTalkTime < 20000;
+            _lastTalkPed = target.Handle;
+            _lastTalkTime = now;
+            string playerLine = again ? "thanks" : "greet";
+            string reply;
+            if (again) reply = "thanks";
+            else
+            {
+                int roll = _rng.Next(100);
+                reply = roll < 55 ? "greet" : (roll < 90 ? "chat" : "thanks");
+            }
+
             if (_playerSpeaks)
             {
                 string pv = Path.Combine(Path.Combine(_root, "voices"), _playerVoice);
-                int len = Say(player, "greet", Directory.Exists(pv) ? pv : null, true);
+                int len = Say(player, playerLine, Directory.Exists(pv) ? pv : null, true);
                 int delay = Math.Max(900, len + 250);
                 _delayed.Add(new KeyValuePair<int, Action>(now + delay, () =>
                 {
-                    if (target.Exists() && target.IsAlive) Say(target, _rng.Next(3) == 0 ? "chat" : "greet", null, true);
+                    if (target.Exists() && target.IsAlive) Say(target, reply, null, true);
                 }));
             }
             else
             {
-                Say(target, "greet", null, true);
+                Say(target, reply, null, true);
             }
         }
 
