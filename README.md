@@ -31,6 +31,8 @@ author doesn't allow sharing it): the Manager tells you where to get it.
   partner officer, take on big crimes (gang shootouts, robbery crews, murders, mass brawls), and pick
   Cambodian-style plates for police cars (KHPOLICE, PP 2-1234, KK 2-1234, CAMBODIA). Your partner can
   also drive while you ride: they chase fleeing cars with the siren, go to callouts and your map marker.
+  A police team (two officers in their own car) stays with you all shift and drives the suspects you cuff
+  to the station, shown on the map, then comes back.
 - **Thief mode:** the other side of the law. A Khmer boss phones with jobs: rob a shop, an ATM or a
   Fleeca bank (hold up a teller, cut the vault open, grab the cash), break into houses and apartments,
   steal cars and motorbikes to order, pick pockets. Victims, clerks and tellers react in Khmer, witnesses

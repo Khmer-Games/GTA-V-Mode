@@ -157,6 +157,7 @@ namespace KhmerVoice
             if (Function.Call<bool>(EN.GET_MISSION_FLAG)) { Notify("Finish or quit the story mission first."); return; }
             if (Function.Call<bool>(EN.IS_PLAYER_SWITCH_IN_PROGRESS) || Function.Call<bool>(EN.IS_CUTSCENE_ACTIVE)) { Notify("Try again in a moment."); return; }
 
+            _teamAnnounced = false; _teamFails = 0; _teamRetryAt = 0;   // the police team comes with each new shift
             _dutyCashStat = CashStat();
             _savedMaxWanted = Function.Call<int>(PD.GET_MAX_WANTED_LEVEL);
             _dutyArrests = 0; _dutyEarned = 0; _dutyDied = false;

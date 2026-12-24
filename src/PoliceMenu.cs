@@ -112,6 +112,7 @@ namespace KhmerVoice
             _dutyPartner = s.GetValue("Emergency", "DutyPartner", _dutyPartner);
             _bigCallouts = s.GetValue("Emergency", "BigCallouts", _bigCallouts);
             LoadPartnerDriveSettings(s);
+            LoadTeamSettings(s);
             string plate = (s.GetValue("Emergency", "PolicePlate", _policePlate) ?? "").Trim();
             foreach (string st in PlateStyles) if (st.Equals(plate, StringComparison.OrdinalIgnoreCase)) _policePlate = st;
         }
@@ -205,7 +206,9 @@ namespace KhmerVoice
             m.Add(Act("Call backup (2 police cars)", CallBackup, BackupText));
             m.Add(Act("Send the backup away", DismissBackup));
             m.Add(Toggle("Partner officer in your car", () => _dutyPartner, SetPartner));
-            if (_dutyPartner) m.Add(Toggle("Partner drives (you ride)", () => _partnerDrives, SetPartnerDrives));
+            if (_dutyPartner) m.Add(Toggle("Partner drives your car (chases)", () => _partnerDrives, SetPartnerDrives));
+            m.Add(new MenuItem { Label = "Police team (2 officers, own car)", Value = () => (_dutyTeam ? "~g~ON " : "~c~OFF ") + TeamText(), Run = dir => SetTeam(!_dutyTeam) });
+            if (_dutyTeam) m.Add(Toggle("The team takes prisoners to the station", () => _teamTransport, v => _teamTransport = v));
             m.Add(Act("Ambulance (119)", () => CallService(Service.Ambulance)));
             m.Add(Act("Tow truck (car next to you)", CallTowTruck, TowText));
             m.Add(Act("Checkpoint here (set up / pack up)", ToggleCheckpoint, CheckpointText));
@@ -242,6 +245,7 @@ namespace KhmerVoice
             UpdateTrafficStop(p, now);
             UpdatePersonStop(p, now);
             UpdatePartner(p, now);
+            UpdateTeam(p, now);
         }
 
         // ------------------------------------------------------------ traffic stop
@@ -754,7 +758,7 @@ namespace KhmerVoice
         private string BackupText()
         {
             int n = 0;
-            foreach (Unit u in _units) if (u.Backup && u.State != UnitState.Leaving) n++;
+            foreach (Unit u in _units) if (u.Backup && !u.Team && u.State != UnitState.Leaving) n++;
             return n == 0 ? "" : "~b~" + n + " on the way / with you";
         }
 
@@ -762,7 +766,7 @@ namespace KhmerVoice
         {
             if (_duty != DutyState.On) { Notify("Go on police duty first."); return; }
             int have = 0;
-            foreach (Unit u in _units) if (u.Backup && u.State != UnitState.Leaving) have++;
+            foreach (Unit u in _units) if (u.Backup && !u.Team && u.State != UnitState.Leaving) have++;
             if (have >= 4) { Notify("~b~Four backup units~s~ are already with you."); return; }
             Vector3 at = PlayerPed().Position;
             int sent = 0;
@@ -777,7 +781,7 @@ namespace KhmerVoice
         {
             if (!_emEnabled) return;
             int have = 0;
-            foreach (Unit u in _units) if (u.Backup && u.State != UnitState.Leaving) have++;
+            foreach (Unit u in _units) if (u.Backup && !u.Team && u.State != UnitState.Leaving) have++;
             if (have == 0 && DispatchBackup(PlayerPed().Position)) Delay(4000, () => Radio(17, "Backup is on the way!"));
         }
 
@@ -788,7 +792,7 @@ namespace KhmerVoice
             for (int i = _units.Count - 1; i >= 0; i--)
             {
                 Unit u = _units[i];
-                if (!u.Backup || u.State == UnitState.Leaving) continue;
+                if (!u.Backup || u.Team || u.State == UnitState.Leaving) continue;   // (the police team has its own switch)
                 if (u.State == UnitState.Loading) { Release(u); _units.RemoveAt(i); }   // not on the road yet
                 else { SetState(u, UnitState.Leaving, now); StartLeaving(u); }
                 n++;
@@ -801,10 +805,11 @@ namespace KhmerVoice
         private bool StepBackup(Unit u, Ped player, int now)
         {
             Ped driver = u.Crew.Count > 0 ? u.Crew[0] : null;
-            if (_duty != DutyState.On || now - u.Created > 10 * 60000)
+            if (_duty != DutyState.On || (u.Team && !_dutyTeam && u.TeamJob == 0))
             {
                 if (u.State != UnitState.Leaving) { SetState(u, UnitState.Leaving, now); StartLeaving(u); }
             }
+            if (u.Team && TeamStep(u, player, now)) return true;   // the team's prisoner run comes first
             switch (u.State)
             {
                 case UnitState.Driving:
@@ -816,7 +821,7 @@ namespace KhmerVoice
                         // escort the player's car instead of getting out (given once; again only if the task ended)
                         if (PedExists(driver) && !driver.IsDead && (!u.Escorting || TaskStatus(driver, 0xB41F1A34) > 1))   // SCRIPT_TASK_VEHICLE_MISSION
                         {
-                            Function.Call(PM.TASK_VEHICLE_MISSION_PED_TARGET, driver.Handle, u.Car.Handle, player.Handle, 7, 35f, DriveStyleEmergency, 10f, 0f, true);
+                            Function.Call(PM.TASK_VEHICLE_MISSION_PED_TARGET, driver.Handle, u.Car.Handle, player.Handle, 7, 60f, DriveStyleEmergency, 10f, 0f, true);   // keeps up at any speed
                             u.Escorting = true;
                         }
                         return true;

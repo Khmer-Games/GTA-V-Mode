@@ -82,6 +82,9 @@ namespace KhmerVoice
         public Vehicle Car;
         public int Seat;
         public Vector3 Door;
+        public bool ByTeam;   // the police team is taking this one to the station
+        public int NoTeamUntil;   // the team gave up on this one: not again until then
+        public Vector3 NoTeamAt;  // ... and not while they're still where the team couldn't get to
     }
 
     internal sealed class TowJob
@@ -216,7 +219,8 @@ namespace KhmerVoice
             Function.Call(PD.SET_PED_COMBAT_ATTRIBUTES, h, 3, false);   // BF_CanLeaveVehicle: stays in the back seat
             Function.Call(PW.TASK_STAND_STILL, h, -1);                  // the cuffed pose is an upper-body layer on top
             _custody.Add(new Prisoner { Ped = ped, State = CustodyState.Waiting, Since = Game.GameTime });
-            if (_custody.Count == 1) Notify("~b~Suspect in custody.~s~ Walk up and press ~y~E~s~ to put them in your police car, then drive to a ~b~police station~s~ to book them.");
+            if (TeamTakesPrisoners()) Notify("~b~Suspect in custody.~s~ Your ~b~police team~s~ is coming to take them to the station.");
+            else if (_custody.Count == 1) Notify("~b~Suspect in custody.~s~ Walk up and press ~y~E~s~ to put them in your police car, then drive to a ~b~police station~s~ to book them.");
         }
 
         private bool UpdateCustody(Ped p, int now, bool shown)
@@ -241,7 +245,7 @@ namespace KhmerVoice
                 {
                     case CustodyState.Waiting:
                     case CustodyState.Following:
-                        if (dist > 150f && !onScreen) { PrisonerVan(i); continue; }
+                        if (dist > 150f && !onScreen && !q.ByTeam) { PrisonerVan(i); continue; }
                         break;
                     case CustodyState.Entering:
                         if (!VehExists(q.Car)) { SetWaiting(q); break; }
@@ -257,6 +261,7 @@ namespace KhmerVoice
                     case CustodyState.Seated:
                         if (!VehExists(q.Car) || !Function.Call<bool>(PW.IS_PED_IN_VEHICLE, h, q.Car.Handle, false)) { SetWaiting(q); break; }
                         if (mine != null && q.Car.Handle == mine.Handle) { seatedInMine++; break; }
+                        if (TeamCar(q.Car) && TeamCarUsable(q.Car)) break;   // the police team drives them to the station
                         // a car left behind (or wrecked) with a prisoner in it: the prisoner van comes for them
                         if ((dist > 150f && !onScreen) || (!Function.Call<bool>(PW.IS_VEHICLE_DRIVEABLE, q.Car.Handle, false) && !onScreen))
                         { PrisonerVan(i); continue; }
@@ -462,6 +467,7 @@ namespace KhmerVoice
 
         private void ClearCustody()
         {
+            RemoveBlip(ref _teamStationBlip);
             foreach (Prisoner q in _custody) if (PedExists(q.Ped)) WithHandle(PD.DELETE_PED, q.Ped.Handle);
             _custody.Clear();
             RemoveBlip(ref _stationBlip);

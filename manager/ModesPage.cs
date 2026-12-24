@@ -94,6 +94,8 @@ namespace KhmerVoiceManager
                 Row("Emergency", "DutyUniform", "Wear a police uniform", "ពាក់ឯកសណ្ឋានប៉ូលីស"),
                 Row("Emergency", "DutyPartner", "A partner officer rides with you", "មានដៃគូប៉ូលីសជិះជាមួយ"),
                 Row("Emergency", "PartnerDrives", "The partner drives, you ride", "ដៃគូបើកឡាន អ្នកជិះ"),
+                Row("Emergency", "DutyTeam", "A police team (2 officers) stays with you", "ក្រុមប៉ូលីស (២នាក់) នៅជាមួយអ្នក"),
+                Row("Emergency", "TeamTransports", "The team takes prisoners to the station", "ក្រុមដឹកជនសង្ស័យទៅប៉ុស្តិ៍"),
                 Row("Emergency", "BigCallouts", "Big callouts (gangs, robbery crews, murders)", "ករណីធំៗ (ក្រុមក្មេងទំនើង ចោរប្លន់ ឃាតកម្ម)")));
             add(ModeCard(titleFont, wraps, "Thief mode", "របៀបចោរ",
                 "Play as a thief: a Khmer boss phones with jobs. Rob shops, ATMs and banks, break into houses, pry open meters, tills and safes, grab bags from cars, steal cars to order, pick pockets. Hire a driver, a gunman and a hacker, and plan heists at the hideout. Get away with the loot to keep it. Not with police duty.",

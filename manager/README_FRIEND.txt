@@ -86,7 +86,7 @@ GTA Online — សំខាន់
 ចុច "Remove mods for GTA Online" ហើយបើក BattlEye វិញនៅក្នុង Rockstar Games Launcher ។
 វាក៏ផ្លាស់ទីឡានបន្ថែម (ថត "mods") ចេញដែរ ប្រសិនបើអ្នកបានដំឡើង។
 
-What's new in 1.1 - 1.4  (អ្វីថ្មីក្នុង 1.1 - 1.4)
+What's new in 1.1 - 1.5  (អ្វីថ្មីក្នុង 1.1 - 1.5)
 -----------------------
 - Police patrols: Khmer-speaking police cars drive around town (menu: Police & emergency).
 - Police car switch: Jetour T2, Charger (unmarked police4), both, or the game's own cars
@@ -155,7 +155,12 @@ What's new in 1.1 - 1.4  (អ្វីថ្មីក្នុង 1.1 - 1.4)
   KK 2-1234, CAMBODIA, or the game's own). Arresting someone who did nothing pays nothing.
   Partner drives (police menu): your partner takes the wheel and you ride next to them. They chase a fleeing car
   with the siren on (you can shoot from the window), drive to the callout or your map marker, stop when a suspect runs
-  on foot, and patrol when nothing is going on.
+  on foot, and patrol when nothing is going on. They never drive off without you: when you get out, they get out and
+  stay with you; when you get back in, they take the wheel again. In a chase they drive flat out.
+  Police team (police menu, on by default): two more officers in their own police car stay with you all shift, drive
+  along (at any speed) and help at callouts, getting out when you do. Every suspect you cuff, they come for, put in the back of their car and drive to the
+  nearest station; their car flashes on the map and the station is marked until a message says it's complete (you get
+  the booking pay), then they come back to you.
 - Thief menu (Numpad -, the key is set in the Manager): thief mode on/off, ask the boss or pick a job, the GPS, crew,
   heist, tools and settings. Smash & grab: G at a parking meter, payphone, newspaper box, vending machine or cash
   register (not in the game's own robbable shops) pries it open; G at a parked car with a bag on the seat smashes the
@@ -216,6 +221,9 @@ What's new in 1.1 - 1.4  (អ្វីថ្មីក្នុង 1.1 - 1.4)
   និងផ្លាកលេខប៉ូលីស (KHPOLICE, PP 2-1234, KK 2-1234, CAMBODIA)។ ចាប់អ្នកគ្មានកំហុស មិនបានលុយទេ។
   ដៃគូបើកឡាន (ម៉ឺនុយប៉ូលីស)៖ ដៃគូបើកឡាន អ្នកអង្គុយក្បែរ។ គាត់ដេញឡានដែលរត់គេចដោយបើកស៊ីរ៉ែន ទៅកន្លែងហៅ ឬចំណុចលើផែនទី
   ឈប់ពេលជនល្មើសរត់ដោយថ្មើរជើង និងល្បាតពេលគ្មានអ្វីកើតឡើង។
+  ក្រុមប៉ូលីស (ម៉ឺនុយប៉ូលីស)៖ ប៉ូលីសពីរនាក់ទៀតជិះឡានប៉ូលីសរបស់ខ្លួន នៅជាមួយអ្នកពេញវេន និងជួយនៅកន្លែងហៅ។ ជនសង្ស័យដែលអ្នក
+  ដាក់ខ្នោះ ពួកគេមកយក ដាក់ក្នុងឡាន ហើយដឹកទៅប៉ុស្តិ៍ជិតបំផុត។ អ្នកឃើញឡានពួកគេ និងប៉ុស្តិ៍លើផែនទីរហូតដល់សារ "រួចរាល់" (អ្នកបាន
+  ប្រាក់) រួចពួកគេត្រឡប់មករកអ្នកវិញ។
 - ម៉ឺនុយចោរ (Numpad -)៖ បើក/បិទរបៀបចោរ សុំការងារពីមេក្លោង ឬជ្រើសការងារ ក្រុម ការប្លន់ធំ ឧបករណ៍។ ចុច G នៅម៉ាស៊ីនចតឡាន
   ទូរស័ព្ទសាធារណៈ ម៉ាស៊ីនលក់ភេសជ្ជៈ ឬកន្លែងដាក់លុយ ដើម្បីគាស់យកលុយ។ ចុច G នៅឡានដែលមានកាបូបលើកៅអី ដើម្បីវាយកញ្ចក់យកកាបូប។
   ចុច G នៅទ្វារផ្ទះដើម្បីទាត់បើក។ ឧបករណ៍៖ ដែកគាស់ ឧបករណ៍ស្ដាប់ (ទូដែកស្ងាត់) ម៉ាស៊ីនខួង គ្រាប់ដុតកម្ដៅ ម៉ាស៊ីនស្ដាប់ប៉ូលីស។

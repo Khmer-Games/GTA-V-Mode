@@ -81,6 +81,9 @@ namespace KhmerVoice
         public bool SceneTaskDone, FireDone;
         public bool Backup;              // police backup for the officer on duty (PoliceMenu.cs StepBackup)
         public bool Escorting;           // backup driving along with the player's car
+        public bool Team;                // the police team (PoliceTeam.cs): stays all shift, takes prisoners
+        public int TeamJob, TeamSince, TeamStopSince, TeamStation = -1, TeamBadSince, TeamMovedAt;
+        public Vector3 TeamLastPos;
         public int BoardSince;           // backup getting back in to follow the player: since then
     }
 
@@ -331,7 +334,7 @@ namespace KhmerVoice
 
         private bool HasUnit(Service s)
         {
-            foreach (Unit u in _units) if (u.Kind == s) return true;
+            foreach (Unit u in _units) if (u.Kind == s && !u.Team) return true;   // the police team doesn't stop a 117 call
             return false;
         }
 
@@ -470,9 +473,12 @@ namespace KhmerVoice
                 return now - u.Created < 8000;
             }
 
-            if (!VehExists(u.Car) || u.Car.IsDead) return false;
             Ped driver = u.Crew.Count > 0 ? u.Crew[0] : null;
-            if (!PedExists(driver) || driver.IsDead) return false;
+            if (!VehExists(u.Car) || u.Car.IsDead || !PedExists(driver) || driver.IsDead)
+            {
+                if (u.Team) TeamLost(u, now);   // its prisoners don't stay in a dead car
+                return false;
+            }
 
             if (u.Backup) return StepBackup(u, player, now);
 
@@ -668,6 +674,7 @@ namespace KhmerVoice
             if (u.Crew.Count == 0) return false;
 
             Function.Call(EN.SET_DRIVER_ABILITY, u.Crew[0].Handle, 1.0f);
+            if (u.Backup) Function.Call(TC.SET_DRIVER_AGGRESSIVENESS, u.Crew[0].Handle, 0.8f);
             u.Blip = Function.Call<int>(EN.ADD_BLIP_FOR_ENTITY, u.Car.Handle);
             if (u.Blip != 0)
                 Function.Call(EN.SET_BLIP_COLOUR, u.Blip, u.Kind == Service.Police ? 3 : (u.Kind == Service.Ambulance ? 1 : 17));
@@ -708,7 +715,7 @@ namespace KhmerVoice
         private void DriveTo(Unit u, Ped driver)
         {
             Function.Call(EN.TASK_VEHICLE_DRIVE_TO_COORD_LONGRANGE, driver.Handle, u.Car.Handle,
-                u.Target.X, u.Target.Y, u.Target.Z, 30f, DriveStyleEmergency, 15f);
+                u.Target.X, u.Target.Y, u.Target.Z, u.Backup ? 45f : 30f, DriveStyleEmergency, 15f);   // backup and the team catch up fast
         }
 
         private void StartLeaving(Unit u)

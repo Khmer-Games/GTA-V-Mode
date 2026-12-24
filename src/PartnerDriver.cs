@@ -20,6 +20,8 @@ namespace KhmerVoice
     {
         public const Hash TASK_VEHICLE_CHASE = (Hash)0x3C08A8E30363B353;
         public const Hash SET_TASK_VEHICLE_CHASE_IDEAL_PURSUIT_DISTANCE = (Hash)0x639B642FACBE4EDD;
+        public const Hash SET_DRIVE_TASK_CRUISE_SPEED = (Hash)0x5C9B84BD7D31D908;
+        public const Hash SET_DRIVE_TASK_MAX_CRUISE_SPEED = (Hash)0x404A5AA9B9F0B746;
     }
 
     public partial class KhmerVoiceScript
@@ -162,16 +164,14 @@ namespace KhmerVoice
                 _pdSwappedCar = 0;   // the next time the player gets in, the partner takes over again
                 _pdParkedAt = Vector3.Zero;
                 if (!partnerDriving) return;
-                // the player got out: stop; at a callout, get out and help
-                if (_callout != CalloutKind.None && _callArrived && p.Position.DistanceTo(pcar.Position) > 6f)
-                {
-                    if (_pdMode != 8) { Function.Call(PM.TASK_LEAVE_VEHICLE, ph, pcar.Handle, 0); _pdMode = 8; }
-                }
-                else if (_pdMode != 7 && _pdMode != 8)
-                {
-                    Function.Call(PM.TASK_VEHICLE_TEMP_ACTION, ph, pcar.Handle, 1, 600000);   // (the siren stays as it is: on at a stop or callout)
-                    _pdMode = 7;
-                }
+                // the player got out: the partner gets out with them and stays at their side (never drives off alone)
+                if (_pdMode != 8) { Function.Call(PM.TASK_LEAVE_VEHICLE, ph, pcar.Handle, 0); _pdMode = 8; }
+                return;
+            }
+            // the player is in another car: the partner leaves the old one and comes along
+            if (partnerDriving && pcar.Handle != pv.Handle)
+            {
+                if (_pdMode != 8) { Function.Call(PM.TASK_LEAVE_VEHICLE, ph, pcar.Handle, 0); _pdMode = 8; }
                 return;
             }
             if (!PartnerCanDrive(pv)) return;
@@ -258,6 +258,11 @@ namespace KhmerVoice
             bool first = mode != _pdMode;
             _pdMode = mode; _pdTarget = target; _pdDest = dest;
             int v = pv.Handle;
+            if (first)
+            {
+                Function.Call(TC.SET_DRIVER_ABILITY, ph, 1f);
+                Function.Call(TC.SET_DRIVER_AGGRESSIVENESS, ph, mode == 4 || mode == 2 ? 1f : 0.5f);
+            }
             switch (mode)
             {
                 case 1:
@@ -266,7 +271,7 @@ namespace KhmerVoice
                     break;
                 case 2:
                     Function.Call(PM.SET_VEHICLE_SIREN, v, true);
-                    Function.Call(TC.TASK_VEHICLE_DRIVE_TO_COORD_LONGRANGE, ph, v, dest.X, dest.Y, dest.Z, 30f, DriveStyleEmergency, 25f);
+                    Function.Call(TC.TASK_VEHICLE_DRIVE_TO_COORD_LONGRANGE, ph, v, dest.X, dest.Y, dest.Z, 45f, DriveStyleEmergency, 25f);
                     if (first && _enabled && _npcVoices) SayLine(partner, "partner", 2, true);   // "On our way. Hold on!"
                     break;
                 case 3:
@@ -276,7 +281,9 @@ namespace KhmerVoice
                 case 4:
                     Function.Call(PM.SET_VEHICLE_SIREN, v, true);
                     Function.Call(PDV.TASK_VEHICLE_CHASE, ph, target);
-                    Function.Call(PDV.SET_TASK_VEHICLE_CHASE_IDEAL_PURSUIT_DISTANCE, ph, 12f);
+                    Function.Call(PDV.SET_TASK_VEHICLE_CHASE_IDEAL_PURSUIT_DISTANCE, ph, 8f);
+                    Function.Call(PDV.SET_DRIVE_TASK_CRUISE_SPEED, ph, 70f);       // flat out
+                    Function.Call(PDV.SET_DRIVE_TASK_MAX_CRUISE_SPEED, ph, 70f);
                     if (first && _enabled && _npcVoices) SayLine(partner, "partner", 3, true);   // "I'm on them! Hold on!"
                     break;
                 case 6:

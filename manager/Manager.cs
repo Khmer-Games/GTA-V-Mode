@@ -129,7 +129,7 @@ namespace KhmerVoiceManager
             "ScriptHookVDotNet2.dll", "ScriptHookVDotNet3.dll", "MinHook.x64.dll", "NativeTrainer.asi",
         };
         private static readonly string[] CoreCategories = { "greet", "chat", "fear", "angry", "pain", "thanks" };
-        internal const string AppVersion = "1.4";
+        internal const string AppVersion = "1.5";
         // Launch-option files GTA V reads; only their BattlEye-off flags belong to the mods.
         private static readonly string[] ArgFiles = { "args.txt", "commandline.txt" };
         // Marker files mod installers leave (rpf.cache.disable makes Enhanced read the mods folder).
@@ -677,6 +677,8 @@ namespace KhmerVoiceManager
             Add("Emergency", "PoliceMenuKey", "Police menu key (on duty)", "គ្រាប់ចុចម៉ឺនុយប៉ូលីស (ពេលចូលវេន)", "key", keys);
             Add("Emergency", "DutyPartner", "Police duty: a partner officer rides with you", "ចូលវេនប៉ូលីស៖ មានដៃគូប៉ូលីសជិះជាមួយ", "bool");
             Add("Emergency", "PartnerDrives", "Police duty: the partner drives, you ride", "ចូលវេនប៉ូលីស៖ ដៃគូបើកឡាន អ្នកជិះ", "bool");
+            Add("Emergency", "DutyTeam", "Police duty: a police team (2 officers, own car) stays with you", "ចូលវេនប៉ូលីស៖ ក្រុមប៉ូលីស (២នាក់ ឡានផ្ទាល់ខ្លួន) នៅជាមួយអ្នក", "bool");
+            Add("Emergency", "TeamTransports", "Police duty: the team takes prisoners to the station", "ចូលវេនប៉ូលីស៖ ក្រុមដឹកជនសង្ស័យទៅប៉ុស្តិ៍", "bool");
             Add("Emergency", "BigCallouts", "Police duty: big callouts (gangs, robbery crews, murders)", "ចូលវេនប៉ូលីស៖ ករណីធំៗ (ក្រុមក្មេងទំនើង ចោរប្លន់ ឃាតកម្ម)", "bool");
             Add("Emergency", "PolicePlate", "Police car plates", "ផ្លាកលេខឡានប៉ូលីស", "choice", new[] { "KHPOLICE", "PP", "KK", "CAMBODIA", "game" });
             Add("Thief", "BossJobs", "Thief mode: the boss phones with jobs", "របៀបចោរ៖ មេក្លោងទូរស័ព្ទប្រាប់ការងារ", "bool");
