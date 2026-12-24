@@ -158,6 +158,7 @@ namespace KhmerVoice
             LoadPhoneSettings(s);
             LoadKhmerTextSettings(s);
             LoadMenuSettings(s);
+            LoadThiefMenuSettings(s);   // after the other keys: it checks it isn't taken
             LoadLiveSettings(s);
         }
 
@@ -310,7 +311,7 @@ namespace KhmerVoice
                 if (paused) _audio.PauseAll(); else _audio.ResumeAll();
                 _wasPaused = paused;
             }
-            if (paused) { _menuOpen = false; _pmOpen = false; return; }   // never leave a menu open while it can't be drawn
+            if (paused) { _menuOpen = false; _pmOpen = false; _tmOpen = false; if (_hpOpen) CloseHeistPlan(); return; }   // never leave a menu open while it can't be drawn
 
             int now = Game.GameTime;
             UpdateChannels(now);
@@ -370,7 +371,7 @@ namespace KhmerVoice
             Entity bumper = player;
             if (player.IsInVehicle())
             {
-                Vehicle v = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, player.Handle, false);
+                Vehicle v = CarOf(player.Handle, false);
                 if (VehExists(v)) bumper = v;
             }
 
@@ -588,6 +589,14 @@ namespace KhmerVoice
             return !ReferenceEquals(p, null) && p.Handle != 0
                 && Function.Call<bool>(N.DOES_ENTITY_EXIST, p.Handle)
                 && Function.Call<bool>(N.IS_ENTITY_A_PED, p.Handle);
+        }
+
+        /// <summary>GET_VEHICLE_PED_IS_IN, but null when there is none: Script Hook V .NET hands back an empty
+        /// Vehicle (handle 0), never null, so a "!= null" test on the raw result is always true.</summary>
+        private static Vehicle CarOf(int ped, bool last = false)
+        {
+            Vehicle v = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, ped, last);
+            return VehExists(v) ? v : null;
         }
 
         private static bool VehExists(Vehicle v)

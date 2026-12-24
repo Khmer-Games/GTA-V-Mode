@@ -222,3 +222,50 @@ dispatch	មានឃាតកម្មកើតឡើង! ឃាតករនៅ
 dispatch	មានការវាយតប់គ្នាជាក្រុម! សូមបញ្ជូនកម្លាំងបន្ថែម!	Mean ka veay tob knea chea krom! Som banhchoun kamlang bantaem!	A mass brawl! Send more units!
 dispatch	កម្លាំងបន្ថែមកំពុងធ្វើដំណើរទៅ!	Kamlang bantaem kampung thveu damnaeu tov!	Backup is on the way!
 dispatch	ប៉ូលីសម្នាក់ត្រូវការជំនួយបន្ទាន់!	Polis mneak trov ka chomnuoy bantoan!	An officer needs help now!
+thief_work	មកណា បើកទៅ...	Mok na, baek tov...	Come on, open up...
+thief_work	ជិតរួចហើយ...	Chit ruoch haey...	Almost there...
+thief_work	បានហើយ!	Ban haey!	Got it!
+thief_work	អូយ! សំឡេងរោទិ៍បន្លឺហើយ!	Ouy! Samleng roti banleu haey!	Damn, the alarm!
+smash_witness	ហេ! ឯងធ្វើអីនឹងឡាននោះ?!	He! Aeng thveu ei nung lan noh?!	Hey! What are you doing to that car?!
+smash_witness	មានគេវាយបំបែកម៉ាស៊ីន!	Mean ke veay bambaek masin!	Someone's breaking the machine!
+smash_witness	ចោរ! ខ្ញុំហៅប៉ូលីសហើយ!	Chor! Khnhom hav polis haey!	Thief! I'm calling the police!
+smash_witness	ឈប់! កុំប៉ះវា!	Chhob! Kom pah vea!	Stop that! Leave it alone!
+tool_seller	នេះឧបករណ៍របស់អ្នក។ ខ្ញុំដាក់ក្នុងកាបូបឲ្យហើយ។	Nih opakar robah neak. Khnhom dak knong kabob aoy haey.	Here's your tool. It's in your bag.
+tool_seller	អ្នកមិនមានលុយគ្រប់ទិញវាទេ។	Neak min mean luy krob tinh vea te.	You don't have enough money for that.
+crew	ខ្ញុំមកដល់ហើយ បង។	Khnhom mok dol haey, bong.	I'm here, boss.
+crew	ខ្ញុំរួចរាល់ហើយ ពេលណាក៏បាន។	Khnhom ruoch real haey, pel na kor ban.	Ready when you are.
+crew	បានហើយ ជួបគ្នាលើកក្រោយ។	Ban haey, chuob knea leuk kraoy.	Alright, see you next time.
+crew	អរគុណសម្រាប់ចំណែក។	Arkoun samrap chamnaek.	Thanks for the cut.
+crew	យើងបាត់បង់គ្នាម្នាក់ហើយ!	Yeung batbong knea mneak haey!	We lost one of ours!
+crew	ពាក់របាំងមុខ!	Peak robang mukh!	Masks on!
+crew	ថយក្រោយ! វានឹងផ្ទុះហើយ!	Thoy kraoy! Vea nung phtuh haey!	Stand back! It's going to blow!
+crew_driver	ខ្ញុំទៅយកឡាន។ ចាំខ្ញុំបន្តិច។	Khnhom tov yok lan. Cham khnhom bantech.	I'll get the car. Wait for me.
+crew_driver	កាន់ឲ្យជាប់!	Kan aoy choab!	Hold on tight!
+crew_driver	យើងគេចផុតហើយ។ យើងមានសុវត្ថិភាពហើយ។	Yeung kech phot haey. Yeung mean sovatthipheap haey.	We lost them. We're safe.
+crew_driver	ប៉ូលីសនៅពីក្រោយយើង!	Polis nov pi kraoy yeung!	Cops behind us!
+crew_driver	អូខេ ខ្ញុំទុកឡាននៅទីនេះ។	Okay, khnhom tuk lan nov ti nih.	Okay, I'll leave the car.
+crew_driver	ឡានរួចរាល់ហើយ។ ឡើងមក!	Lan ruoch real haey. Laeung mok!	The car's ready. Get in!
+crew_gunman	កុំកម្រើក! លើកដៃឲ្យខ្ញុំឃើញ!	Kom kamraeuk! Leuk dai aoy khnhom kheunh!	Don't move! Hands where I can see them!
+crew_gunman	ប៉ូលីសមកហើយ! រកកន្លែងពួន!	Polis mok haey! Rok kanlaeng puon!	Cops! Take cover!
+crew_hacker	ឲ្យខ្ញុំធ្វើ។ មួយភ្លែតទៀត។	Aoy khnhom thveu. Muoy phlet tiet.	Let me do it. One moment.
+crew_hacker	កំពុងរំលងប្រព័ន្ធសុវត្ថិភាព។	Kampung rumlong prapoan sovatthipheap.	Bypassing the system.
+crew_hacker	រួចរាល់! បើកហើយ!	Ruoch real! Baek haey!	Done! It's open!
+partner	ខ្ញុំបើកឡាន។ ទៅណាដែរ?	Khnhom baek lan. Tov na dae?	I'll drive. Where to?
+partner	កំពុងទៅហើយ។ កាន់ឲ្យជាប់!	Kampung tov haey. Kan aoy choab!	On our way. Hold on!
+partner	ខ្ញុំដេញតាមវាហើយ! កាន់ឲ្យជាប់!	Khnhom denh tam vea haey! Kan aoy choab!	I'm on them! Hold on!
+partner	ទៅ ចាប់វាមក!	Tov, chab vea mok!	Go, get them!
+partner	ដល់ហើយ។	Dol haey.	We're here.
+heist_guard	ប្លន់! បាញ់វា!	Plon! Banh vea!	Robbery! Shoot them!
+heist_guard	កុំបាញ់! ខ្ញុំចុះចាញ់!	Kom banh! Khnhom choh chanh!	Don't shoot! I give up!
+boss	ទៅយកលុយពីម៉ាស៊ីនចតឡាន និងម៉ាស៊ីនលក់ភេសជ្ជៈនៅតំបន់នោះ។	Tov yok luy pi masin chat lan nung masin luok pheasachak nov dambon noh.	Empty the parking meters and vending machines around there.
+boss	មនុស្សទុកកាបូបក្នុងឡាននៅទីនោះ។ ទៅយកមក។	Monuh tuk kabob knong lan nov ti noh. Tov yok mok.	People leave bags in their cars over there. Go grab them.
+boss	មានទូដែកនៅបន្ទប់ក្រោយហាងនោះ។ យកម៉ាស៊ីនខួង ឬឧបករណ៍ស្ដាប់ទៅ។	Mean tu daek nov bantup kraoy hang noh. Yok masin khuong reu opakar sdab tov.	There's a safe in the back room of that shop. Bring a drill or a stethoscope.
+boss	ល្អ។ លុយរាយប៉ុណ្ណឹងគ្រប់ហើយសម្រាប់ថ្ងៃនេះ។	L'or. Luy reay ponnung krob haey samrap thngai nih.	Good. That's enough small change for today.
+boss	មកកន្លែងលាក់ខ្លួន។ យើងនឹងរៀបចំផែនការធំមួយ។	Mok kanlaeng leak khluon. Yeung nung riep cham phaenka thom muoy.	Come to the hideout. We'll plan something big.
+boss	ផែនការល្អ។ តោះទៅ!	Phaenka l'or. Toh tov!	Good plan. Let's go!
+boss	យកលុយមកកន្លែងលាក់ខ្លួន។	Yok luy mok kanlaeng leak khluon.	Bring the money to the hideout.
+boss	ធ្វើបានល្អណាស់! នេះចំណែករបស់គ្រប់គ្នា។	Thveu ban l'or nas! Nih chamnaek robah krob knea.	Great work! Here's everyone's share.
+boss	ការប្លន់លុបចោលហើយ។ ត្រឡប់មកវិញពេលស្ងាត់។	Ka plon lup chaol haey. Tralob mok vinh pel sngat.	The heist is off. Come back when it's quiet.
+boss	អ្នកមិនមានលុយគ្រប់សម្រាប់ផែនការនេះទេ។	Neak min mean luy krob samrap phaenka nih te.	You don't have the money for this plan.
+boss	ឡានដឹកលុយកំពុងចេញដំណើរ។ ឃាត់វាមុនវាដល់ធនាគារ!	Lan doek luy kampung chenh damnaeur. Khoat vea mun vea dol thoneakear!	The truck is moving. Stop it before it reaches the bank!
+boss	យឺតពេលហើយ។ លុយចូលធនាគារបាត់ហើយ។	Yeut pel haey. Luy chol thoneakear bat haey.	Too late. The cash is in the bank now.

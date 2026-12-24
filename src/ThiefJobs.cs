@@ -138,7 +138,7 @@ namespace KhmerVoice
         private bool _shopRobbed;
 
         // ---- work the player is doing (lock-pick, ATM, vault, cash) ----
-        private enum ThWork { None, Atm, Lock, Vault, Grab }
+        private enum ThWork { None, Atm, Lock, Vault, Grab, Pry, Till, CarSmash, Safe, SafeGrab, Kick }
         private ThWork _work;
         private int _workStart, _workEnd, _workAtm, _workIndex;
         private Vector3 _workPos;
@@ -251,6 +251,37 @@ namespace KhmerVoice
                         + (IsNight() ? "" : " Better at night."));
                     return true;
                 }
+                case ThiefJob.StreetSmash:
+                case ThiefJob.CarSmash:
+                {
+                    int i = NearestSpot(ThCrowds, at);
+                    if (ThCrowds[i].Pos.DistanceTo(at) < 60f) i = (i + 1 + _rng.Next(ThCrowds.Length - 1)) % ThCrowds.Length;
+                    _jobIndex = i; _jobPos = ThCrowds[i].Pos;
+                    _smashGoal = kind == ThiefJob.CarSmash ? 3 : 5; _smashCount = 0;
+                    _job = kind;
+                    AreaBlip(ref _jobBlip, _jobPos, 150f);
+                    RouteBlip(ref _jobBlip2, _jobPos, 5, 0);
+                    if (kind == ThiefJob.StreetSmash) BossLine(14, "Empty the parking meters and vending machines around there.");
+                    else BossLine(15, "People leave bags in their cars over there. Go grab them.");
+                    Notify("~o~Boss:~s~ " + (kind == ThiefJob.StreetSmash
+                        ? "pry open ~y~" + _smashGoal + "~s~ parking meters, payphones, news boxes or vending machines around ~y~" + ThCrowds[i].Name + "~s~ (~y~G~s~)."
+                        : "grab ~y~" + _smashGoal + " bags~s~ from parked cars around ~y~" + ThCrowds[i].Name + "~s~ (~y~G~s~ at the door).")
+                        + (HasCrowbar(p) ? "" : " A crowbar helps (Thief menu > Tools)."));
+                    return true;
+                }
+                case ThiefJob.ShopSafe:
+                {
+                    int i = PickSpot(ThShops, "safe", at, 3500f);
+                    if (i < 0) return false;
+                    _jobIndex = i; _jobPos = ThShops[i].Pos;
+                    CleanUpSafe();
+                    _job = kind;
+                    RouteBlip(ref _jobBlip, _jobPos, 5, 52);
+                    BossLine(16, "There's a safe in the back room of that shop. Bring a drill or a stethoscope.");
+                    Notify("~o~Boss:~s~ the safe in the back room of the ~y~" + ThShops[i].Name + "~s~. "
+                        + (SafeMethod() == 0 ? "You need a ~y~stethoscope, a drill or a thermal charge~s~ (Thief menu > Tools)." : "Open it with ~y~G~s~, grab the cash, get away."));
+                    return true;
+                }
                 case ThiefJob.Bank:
                 {
                     int best = -1; float bestD = float.MaxValue;
@@ -262,15 +293,7 @@ namespace KhmerVoice
                         if (d < bestD) { bestD = d; best = i; }
                     }
                     if (best < 0) return false;
-                    _bank = ThBanks[best];
-                    _jobPos = _bank.Entrance;
-                    _tellersSpawned = false; _bankAlarm = false; _vaultMissing = false; _holdTeller = -1; _alarmAt = 0;
-                    _vaultObj = 0; _vaultStep = 0; _bankInterior = 0;
-                    _tellerDone = new bool[_bank.Tellers.Length];
-                    _cashTaken = new bool[_bank.Cash.Length];
-                    _tellerModel = HashKey("a_f_y_business_01");
-                    Function.Call(EN.REQUEST_MODEL, _tellerModel);
-                    Function.Call(TH.REQUEST_ANIM_DICT, "mp_am_hold_up");
+                    StartBankAt(best);
                     _job = kind;
                     RouteBlip(ref _jobBlip, _jobPos, 5, 108);
                     BossLine(9, "This is it! We're robbing a bank. Get ready!");
@@ -281,9 +304,39 @@ namespace KhmerVoice
             return false;
         }
 
+        /// <summary>Sets up the bank job at one branch (the boss's job, or a planned heist).</summary>
+        private bool StartBankAt(int i)
+        {
+            if (i < 0 || i >= ThBanks.Length) return false;
+            _bankIndex = i;
+            _bank = ThBanks[i];
+            _jobPos = _bank.Entrance;
+            _tellersSpawned = false; _bankAlarm = false; _vaultMissing = false; _holdTeller = -1; _alarmAt = 0;
+            _vaultObj = 0; _vaultStep = 0; _bankInterior = 0; _vaultChargeAt = Vector3.Zero;
+            _tellerDone = new bool[_bank.Tellers.Length];
+            _cashTaken = new bool[BankCash().Length];
+            _tellerModel = HashKey("a_f_y_business_01");
+            Function.Call(EN.REQUEST_MODEL, _tellerModel);
+            Function.Call(TH.REQUEST_ANIM_DICT, "mp_am_hold_up");
+            return true;
+        }
+
+        private int _bankIndex = -1;
+
+        /// <summary>The cash piles in the vault: a heist also has the third one just inside the door.</summary>
+        private Vector3[] BankCash()
+        {
+            if (_bank == null) return new Vector3[0];
+            if (_hs == null || _bankIndex < 0) return _bank.Cash;
+            var all = new List<Vector3>(_bank.Cash);
+            all.Add(ThirdCash[_bankIndex]);
+            return all.ToArray();
+        }
+
         /// <summary>Ends the job: success counts it; a failure that isn't quiet has the boss say so.</summary>
         private void EndJob(bool success, bool quiet)
         {
+            if (_hs != null && !_hsClosing) { HeistFail(success ? null : "~o~The heist is off.", !quiet); return; }   // ends the job too
             ThiefJob was = _job;
             _job = ThiefJob.None;
             RemoveBlip(ref _jobBlip);
@@ -296,6 +349,9 @@ namespace KhmerVoice
             if (VehExists(_thCar)) WithHandle(EN.SET_VEHICLE_AS_NO_LONGER_NEEDED, _thCar.Handle);
             _thCar = null;
             if (was == ThiefJob.Bank || _bank != null) CleanUpBank(p);
+            if (was == ThiefJob.ShopSafe) CleanUpSafe();
+            if (_workCar != null) { _workCar = null; }
+            DeleteObject(ref _workProp);
             _pickTarget = null;
             _jobEscaping = false;
             _thCopsLine = false;
@@ -343,6 +399,12 @@ namespace KhmerVoice
                 case ThiefJob.House:
                 case ThiefJob.Apartment: HouseCheck(now, p); break;
                 case ThiefJob.Bank: BankCheck(now, p); break;
+                case ThiefJob.ShopSafe: SafeCheck(now, p); break;
+                case ThiefJob.Heist: HeistCheck(now, p); break;
+                case ThiefJob.StreetSmash:
+                case ThiefJob.CarSmash:
+                    if (now - _jobSince > (_job == ThiefJob.CarSmash ? 8 : 6) * 60000 && _loot == 0) { Notify("~o~Too slow: the job's off."); EndJob(false, false); }
+                    break;
             }
         }
 
@@ -351,6 +413,7 @@ namespace KhmerVoice
         {
             if (_hornHold) { BlockHorn(); if (!Function.Call<bool>(PW.IS_DISABLED_CONTROL_PRESSED, 0, 86)) _hornHold = false; }
             if (p.IsDead || _thDied) return;
+            GetawayFrame(p);
             if (_work != ThWork.None) { WorkFrame(now, p); return; }
             if (_inside) return;
             switch (_job)
@@ -360,8 +423,12 @@ namespace KhmerVoice
                 case ThiefJob.House:
                 case ThiefJob.Apartment: if (HouseFrame(now, p)) return; break;
                 case ThiefJob.Bank: if (BankFrame(now, p)) return; break;
+                case ThiefJob.ShopSafe: if (SafeFrame(now, p)) return; break;
+                case ThiefJob.Heist: if (TruckFrame(now, p)) return; break;
             }
+            if (TableFrame(p)) return;
             if (_thFree || _job == ThiefJob.Atm) if (AtmFrame(now, p)) return;
+            if (SmashFrame(now, p)) return;
             if (_thFree || _job == ThiefJob.Pickpocket) PickFrame(now, p);
         }
 
@@ -378,7 +445,7 @@ namespace KhmerVoice
             }
             if (VehExists(_thSold))
             {
-                Vehicle inside = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, p.Handle, false);
+                Vehicle inside = CarOf(p.Handle, false);
                 bool inIt = inside != null && inside.Handle == _thSold.Handle;
                 if (!inIt && (_thSold.Position.DistanceTo(p.Position) > 30f || !Function.Call<bool>(PD.IS_ENTITY_ON_SCREEN, _thSold.Handle)))
                 {
@@ -412,6 +479,7 @@ namespace KhmerVoice
                     _nearAtm = obj;
                     break;
                 }
+            SmashScan(now, p);
             // pickpocket target behind the player's victim
             _pickTarget = null;
             if ((_thFree || _job == ThiefJob.Pickpocket) && _work == ThWork.None && !_inside
@@ -423,7 +491,7 @@ namespace KhmerVoice
         {
             if (VehExists(_thSold))
             {
-                Vehicle inside = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, PlayerPed().Handle, false);
+                Vehicle inside = CarOf(PlayerPed().Handle, false);
                 if (inside == null || inside.Handle != _thSold.Handle)
                 {
                     Function.Call(TH.SET_ENTITY_AS_MISSION_ENTITY, _thSold.Handle, true, true);
@@ -448,12 +516,15 @@ namespace KhmerVoice
 
         private void WorkFrame(int now, Ped p)
         {
-            if (p.Position.DistanceTo(_workPos) > 1.6f || Function.Call<bool>(TH.IS_PED_IN_ANY_VEHICLE, p.Handle, false))
+            if (p.Position.DistanceTo(_workPos) > (_work == ThWork.Kick ? 3.5f : 1.6f) || Function.Call<bool>(TH.IS_PED_IN_ANY_VEHICLE, p.Handle, false))
             {
                 StopWork(p);
                 ThWork stopped = _work;
                 _work = ThWork.None;
                 if (stopped == ThWork.Vault) _vaultStep = 0;
+                if (stopped == ThWork.Safe) { DeleteObject(ref _workProp); if (!_truckDrill) ReleaseThermite(); _truckDrill = false; }
+                if (stopped == ThWork.Vault) DeleteObject(ref _workProp);
+                if (stopped == ThWork.CarSmash) _workCar = null;
                 Notify("~o~Stopped.");
                 return;
             }
@@ -472,9 +543,11 @@ namespace KhmerVoice
                         StopWork(p);
                         _work = ThWork.None;
                         _atmCooldown[AtmKey(_workAtm)] = now + 10 * 60000;
-                        AddLoot(400 + _rng.Next(801), _workPos, 120f);
                         PlayerLine("thief_shout", 10);   // "Let's go!"
-                        if (_job == ThiefJob.Atm) { _jobEscaping = true; _thDone.Add("atm" + _jobIndex); RemoveBlip(ref _jobBlip); }
+                        bool chainAtm = _hs != null && _hs.Kind == HeistTarget.AtmRun && _hs.Stage == HeistStage.OnSite && _job == ThiefJob.Atm && _workPos.DistanceTo(_jobPos) < 15f;
+                        if (chainAtm) { HeistChainNext(4000 + _rng.Next(3001)); break; }
+                        AddLoot(400 + _rng.Next(801), _workPos, 120f);
+                        if (_job == ThiefJob.Atm && _hs == null) { _jobEscaping = true; _thDone.Add("atm" + _jobIndex); RemoveBlip(ref _jobBlip); }
                     }
                     break;
                 case ThWork.Lock:
@@ -489,20 +562,64 @@ namespace KhmerVoice
                             WitnessCall(_jobPos, 1, null);
                             return;
                         }
-                        EnterHouse(now, p);
+                        EnterHouse(now, p, false);
                     }
                     break;
                 case ThWork.Vault:
-                    Progress("Cutting the vault open...", now, _workStart, _workEnd);
+                    Progress(_hs != null && _hs.Loud ? "Placing the charge..." : _hs != null ? "Drilling the vault..." : "Cutting the vault open...", now, _workStart, _workEnd);
                     if (now >= _workEnd)
                     {
                         StopWork(p);
                         _work = ThWork.None;
+                        DeleteObject(ref _workProp);
+                        if (_hs != null && _hs.Loud)
+                        {
+                            // the charge burns for 8 s: stand back
+                            _toolThermal = Math.Max(0, _toolThermal - 1);
+                            SaveThiefTools();
+                            _vaultStep = 10;
+                            _vaultFuseAt = now + 8000;
+                            _vaultChargeAt = Function.Call<Vector3>(TS.GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS, p.Handle, 0f, 0.55f, 0.15f);
+                            int h = HashKey("hei_prop_heist_thermite");
+                            if (!Function.Call<bool>(TH.IS_MODEL_IN_CDIMAGE, h)) h = HashKey("prop_bomb_01_s");
+                            Function.Call(EN.REQUEST_MODEL, h);
+                            if (Function.Call<bool>(EN.HAS_MODEL_LOADED, h))
+                            {
+                                Vector3 at = _vaultChargeAt;
+                                _workProp = Function.Call<int>(TS.CREATE_OBJECT, h, at.X, at.Y, at.Z, false, false, false);
+                                if (_workProp != 0) Function.Call(TH.FREEZE_ENTITY_POSITION, _workProp, true);
+                                Function.Call(EN.SET_MODEL_AS_NO_LONGER_NEEDED, h);
+                            }
+                            foreach (CrewMember c in _crew)
+                                if (c != null && !c.Down && PedExists(c.Ped) && !c.Ped.IsDead && _enabled && _npcVoices) { SayLine(c.Ped, "crew", 7, true); break; }   // "Stand back! It's going to blow!"
+                            break;
+                        }
                         _vaultStep = 2;
                         _vaultOpenStart = now;
                         if (_vaultObj != 0) Function.Call(TH.FREEZE_ENTITY_POSITION, _vaultObj, true);
                         PlayerLine("thief_shout", 9);   // "Hurry up!"
                     }
+                    break;
+                case ThWork.Pry:
+                case ThWork.Till:
+                    Progress(_work == ThWork.Till ? "Prying the till open..." : "Prying it open...", now, _workStart, _workEnd);
+                    if (now >= _workEnd) { StopWork(p); bool till = _work == ThWork.Till; _work = ThWork.None; FinishPry(p, now, till); }
+                    break;
+                case ThWork.CarSmash: CarSmashFrame(now, p); break;
+                case ThWork.Safe:
+                    if (_truckDrill)
+                    {
+                        Progress("Drilling the lock...", now, _workStart, _workEnd);
+                        if (now >= _workEnd) { StopWork(p); _work = ThWork.None; TruckWorkDone(p, ThWork.Safe); }
+                    }
+                    else SafeWorkFrame(now, p);
+                    break;
+                case ThWork.SafeGrab:
+                    Progress("Grabbing the cash...", now, _workStart, _workEnd);
+                    if (now >= _workEnd) { StopWork(p); _work = ThWork.None; if (!TruckWorkDone(p, ThWork.SafeGrab)) FinishSafeGrab(p); }
+                    break;
+                case ThWork.Kick:
+                    if (now >= _workEnd) { StopWork(p); _work = ThWork.None; EnterHouse(now, p, true); }
                     break;
                 case ThWork.Grab:
                     Progress("Grabbing the cash...", now, _workStart, _workEnd);
@@ -511,7 +628,7 @@ namespace KhmerVoice
                         StopWork(p);
                         _work = ThWork.None;
                         if (_cashTaken != null && _workIndex >= 0 && _workIndex < _cashTaken.Length) _cashTaken[_workIndex] = true;
-                        AddLoot(15000 + _rng.Next(15001), _bank != null ? _bank.Entrance : _workPos, 150f);
+                        AddLoot(_hs != null ? 35000 + _rng.Next(20001) : 15000 + _rng.Next(15001), _bank != null ? _bank.Entrance : _workPos, 150f);
                         _jobEscaping = true;
                     }
                     break;
@@ -539,7 +656,8 @@ namespace KhmerVoice
             if (!PressedG()) return true;
             if (Wanted() > 0) { Notify("Lose the police first."); return true; }
             _workAtm = obj;
-            BeginWork(ThWork.Atm, p, 9000, null, null, "WORLD_HUMAN_HAMMERING");
+            BeginWork(ThWork.Atm, p, (int)(9000 * HackerFactor()), null, null, "WORLD_HUMAN_HAMMERING");
+            if (HackerFactor() < 1f) HackerHelps(p);
             WitnessCall(p.Position, 1, null);
             return true;
         }
@@ -559,6 +677,11 @@ namespace KhmerVoice
                     int gain = (c - _shopCashStart) - (_thEarned - _shopEarnedStart);   // only what the game's own hold-up paid
                     if (c >= 0 && gain >= 100) { _shopRobbed = true; _shopGain = gain; RemoveBlip(ref _jobBlip); }
                 }
+            }
+            if (_hs != null && _hs.Kind == HeistTarget.Spree)
+            {
+                if (_shopRobbed && (d > 25f || Function.Call<bool>(TH.IS_PED_IN_ANY_VEHICLE, p.Handle, false))) HeistChainNext(8000);
+                return;
             }
             if (_shopRobbed && Wanted() == 0 && d > 150f)
             {
@@ -659,7 +782,7 @@ namespace KhmerVoice
                 EndJob(false, false);
                 return;
             }
-            Vehicle mine = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, p.Handle, false);
+            Vehicle mine = CarOf(p.Handle, false);
             bool driving = mine != null && mine.Handle == _thCar.Handle && Function.Call<int>(PD.GET_PED_IN_VEHICLE_SEAT, _thCar.Handle, -1, false) == p.Handle;
             if (_jobStep == 0)
             {
@@ -708,7 +831,7 @@ namespace KhmerVoice
         private bool CarFrame(int now, Ped p)
         {
             if (_jobStep != 1 || !VehExists(_thCar)) return false;
-            Vehicle mine = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, p.Handle, false);
+            Vehicle mine = CarOf(p.Handle, false);
             if (mine == null || mine.Handle != _thCar.Handle) return false;
             if (_thCar.Position.DistanceTo(_thDrop) > 8f) return false;
             BlockHorn();   // E is also the horn
@@ -847,23 +970,36 @@ namespace KhmerVoice
             Vector3 door = _jobPos, at = p.Position;
             float flat = new Vector2(at.X - door.X, at.Y - door.Y).Length();
             if (flat > 1.8f || Math.Abs(at.Z - door.Z) > 2.5f || Function.Call<bool>(TH.IS_PED_IN_ANY_VEHICLE, p.Handle, false)) return false;
-            HelpText("Press ~INPUT_CONTEXT~ to pick the lock");
+            HelpText("Press ~INPUT_CONTEXT~ to pick the lock, ~INPUT_DETONATE~ to kick the door in");
+            if (PressedG())
+            {
+                if (Wanted() > 0) { Notify("Lose the police first."); return true; }
+                FaceTowards(p, door + Function.Call<Vector3>(PM.GET_ENTITY_FORWARD_VECTOR, p.Handle));
+                if (Function.Call<bool>(TH.DOES_ANIM_DICT_EXIST, "missheistpaletoscore2")) Function.Call(TH.REQUEST_ANIM_DICT, "missheistpaletoscore2");
+                BeginWork(ThWork.Kick, p, 2500, "missheistpaletoscore2", "smash_lock_franklin", null);
+                HeardCall(door, 1, 25f, 60);
+                return true;
+            }
             if (!PressedE()) return true;
             if (Wanted() > 0) { Notify("Lose the police first."); return true; }
-            BeginWork(ThWork.Lock, p, 8000 + _rng.Next(4000), "missheistfbisetup1", "unlock_loop_janitor", "PROP_HUMAN_PARKING_METER");
+            BeginWork(ThWork.Lock, p, (int)((8000 + _rng.Next(4000)) * HackerFactor()), "missheistfbisetup1", "unlock_loop_janitor", "PROP_HUMAN_PARKING_METER");
+            if (HackerFactor() < 1f) HackerHelps(p);
             return true;
         }
 
-        private void EnterHouse(int now, Ped p)
+        private bool _houseSafe;
+
+        private void EnterHouse(int now, Ped p, bool kicked)
         {
             bool house = _job == ThiefJob.House;
             int h = ClockHour();
             int homeChance = h >= 8 && h < 18 ? 15 : h >= 18 && h < 23 ? 55 : 80;
             if (!house) homeChance += 10;
             bool home = _rng.Next(100) < homeChance;
-            _ownerAsleep = home && (h >= 23 || h < 7);
+            _ownerAsleep = home && (h >= 23 || h < 7) && !(kicked && _rng.Next(100) < 40);   // the bang woke them
             _ownerAwake = home && !_ownerAsleep;
-            _houseAlarm = _rng.Next(100) < (house ? 30 : 20);
+            _houseAlarm = _rng.Next(100) < (house ? 30 : 20) + (kicked ? 15 : 0);
+            _houseSafe = _rng.Next(100) < (house ? 35 : 20);
             _houseCalled = false;
             _rooms = house ? 3 : 2;
             _room = 0;
@@ -900,6 +1036,16 @@ namespace KhmerVoice
                     _room = _rooms;   // time to leave
                     return;
                 }
+            }
+            if (_room == 1 && _houseSafe)
+            {
+                _houseSafe = false;
+                int extra; string text;
+                int safeLoot = HouseSafe(_job == ThiefJob.House, out extra, out text);
+                if (text != null) Notify(safeLoot > 0 ? "~g~" + text : "~o~" + text);
+                _houseLoot += safeLoot;
+                _nextRoom = now + 1500 + extra;
+                return;
             }
             if (_room < _rooms)
             {
@@ -985,6 +1131,8 @@ namespace KhmerVoice
                 return;
             }
 
+            if (_hs != null && HeistBankTick(now, p)) return;
+
             // the vault door swings open after the cut
             if (_vaultStep == 2 && _vaultObj != 0)
             {
@@ -1010,7 +1158,7 @@ namespace KhmerVoice
                     }
                     if (_holdPhase == 1 && since > 6000) { _holdPhase = 2; PlayerLine("thief_shout", 4); }   // "Put the money in the bag!"
                     if (_holdPhase == 2 && since > 8000) { _holdPhase = 3; if (_enabled && _npcVoices) SayLine(t, "teller", 2, true); }   // "Take all the money!"
-                    if (!AimingAt(t))
+                    if (!AimingAt(t) && !GunmanCovers(t, now))   // the crew's gunman can keep her covered
                     {
                         if (_aimLostAt == 0) _aimLostAt = now;
                         else if (now - _aimLostAt > 4000)
@@ -1027,7 +1175,7 @@ namespace KhmerVoice
                         _tellerDone[_holdTeller] = true;
                         Function.Call(TH.TASK_COWER, t.Handle, 60000);
                         _holdTeller = -1;
-                        AddLoot(3000 + _rng.Next(5001), b.Entrance, 150f);
+                        AddLoot(_hs != null ? 5000 + _rng.Next(7001) : 3000 + _rng.Next(5001), b.Entrance, 150f);
                         _jobEscaping = true;
                     }
                 }
@@ -1046,7 +1194,7 @@ namespace KhmerVoice
                     PlayerLine("thief_shout", _rng.Next(2) == 0 ? 1 : 2);   // "This is a robbery!" / "Hands up!"
                     if (_enabled && _npcVoices) SayLine(t, "teller", 1, true);
                     Function.Call(TH.TASK_HANDS_UP, t.Handle, 2500, p.Handle, -1, false);
-                    if (_alarmAt == 0) _alarmAt = now + 15000 + _rng.Next(15000);   // a silent alarm somewhere under the counter
+                    if (_alarmAt == 0) _alarmAt = now + 15000 + _rng.Next(15000) + HackerAlarmDelay();   // a silent alarm somewhere under the counter
                     foreach (Ped o in _tellers) if (PedExists(o) && o.Handle != t.Handle && !o.IsDead) Function.Call(TH.TASK_COWER, o.Handle, 30000);
                     break;
                 }
@@ -1069,30 +1217,35 @@ namespace KhmerVoice
             Notify(message);
             foreach (Ped t in _tellers)
                 if (PedExists(t) && !t.IsDead && _enabled && _npcVoices) { SayLine(t, "teller", 6, true); break; }   // "The alarm's going off!"
-            GiveWanted(3, _bank != null ? _bank.Entrance : PlayerPed().Position);
+            GiveWanted(_hs != null && !_hs.Loud && _hs.Masks ? 2 : 3, _bank != null ? _bank.Entrance : PlayerPed().Position);
         }
 
         private bool BankFrame(int now, Ped p)
         {
             ThBank b = _bank;
             if (b == null || !_tellersSpawned) return false;
+            if (_vaultStep == 10) { HelpText("Stand back! " + Math.Max(0, (_vaultFuseAt - now) / 1000 + 1) + "..."); return true; }
+            if (_vaultStep == 11 && p.Position.DistanceTo(b.Vault) < 6f) { Progress("The hacker is on the vault...", now, _vaultHackEnd - 40000, _vaultHackEnd); return true; }
             if (_vaultStep == 0 && p.Position.DistanceTo(b.Vault) < 2.4f)
             {
                 if (_vaultMissing) { HelpText("This vault won't open. Rob the tellers instead."); return true; }
+                if (_hs != null) return HeistVault(now, p);
                 HelpText("Press ~INPUT_DETONATE~ to cut the vault open");
                 if (PressedG())
                 {
                     _vaultStep = 1;
-                    BeginWork(ThWork.Vault, p, 30000, null, null, "WORLD_HUMAN_WELDING");
+                    BeginWork(ThWork.Vault, p, (int)(30000 * HackerFactor()), null, null, "WORLD_HUMAN_WELDING");
+                    if (HackerFactor() < 1f) HackerHelps(p);
                     BankAlarm(now, "~r~The cutter set off the alarm!");
                     PlayerLine("thief_shout", 5);   // "Nobody move!"
                 }
                 return true;
             }
+            Vector3[] cash = BankCash();
             if (_vaultStep == 3 && _cashTaken != null)
-                for (int i = 0; i < b.Cash.Length; i++)
+                for (int i = 0; i < cash.Length && i < _cashTaken.Length; i++)
                 {
-                    if (_cashTaken[i] || p.Position.DistanceTo(b.Cash[i]) > 1.7f) continue;
+                    if (_cashTaken[i] || p.Position.DistanceTo(cash[i]) > 1.7f) continue;
                     HelpText("Press ~INPUT_CONTEXT~ to grab the cash");
                     if (PressedE())
                     {
@@ -1129,6 +1282,7 @@ namespace KhmerVoice
             _holdTeller = -1;
             _tellersSpawned = false;
             _bank = null;
+            _bankIndex = -1;
         }
     }
 }

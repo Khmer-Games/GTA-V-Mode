@@ -69,7 +69,7 @@ namespace KhmerVoice
             int ent = player.Handle;
             if (Function.Call<bool>(TP.IS_PED_IN_ANY_VEHICLE, ent, false))
             {
-                Vehicle v = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, ent, false);
+                Vehicle v = CarOf(ent, false);
                 if (v != null && v.Handle != 0) ent = v.Handle;   // take the car (and everyone in it) along
             }
             _tpEntity = ent; _tpX = x; _tpY = y; _tpHint = hint; _tpName = name;

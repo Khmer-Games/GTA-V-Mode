@@ -29,6 +29,7 @@ In the game
   Numpad *   KhmerVoice menu (cheats, police mode, voices on/off)
   Numpad 1   call police (117)      Numpad 2  ambulance (119)      Numpad 3  fire brigade (118)
   Numpad /   police menu (only on police duty)
+  Numpad -   thief menu
   F9         turn the mod's voices on/off
   Insert     reload scripts after changing settings in the Manager
 Num Lock must be ON for the numpad keys.
@@ -85,7 +86,7 @@ GTA Online — សំខាន់
 ចុច "Remove mods for GTA Online" ហើយបើក BattlEye វិញនៅក្នុង Rockstar Games Launcher ។
 វាក៏ផ្លាស់ទីឡានបន្ថែម (ថត "mods") ចេញដែរ ប្រសិនបើអ្នកបានដំឡើង។
 
-What's new in 1.1 - 1.3  (អ្វីថ្មីក្នុង 1.1 - 1.3)
+What's new in 1.1 - 1.4  (អ្វីថ្មីក្នុង 1.1 - 1.4)
 -----------------------
 - Police patrols: Khmer-speaking police cars drive around town (menu: Police & emergency).
 - Police car switch: Jetour T2, Charger (unmarked police4), both, or the game's own cars
@@ -152,6 +153,24 @@ What's new in 1.1 - 1.3  (អ្វីថ្មីក្នុង 1.1 - 1.3)
   armed suspects), a partner officer who rides in your car and helps (on by default), big crimes now (gang shootout,
   robbery crew, murder, mass brawl; backup is sent with the big ones), and the police plate (KHPOLICE, PP 2-1234,
   KK 2-1234, CAMBODIA, or the game's own). Arresting someone who did nothing pays nothing.
+  Partner drives (police menu): your partner takes the wheel and you ride next to them. They chase a fleeing car
+  with the siren on (you can shoot from the window), drive to the callout or your map marker, stop when a suspect runs
+  on foot, and patrol when nothing is going on.
+- Thief menu (Numpad -, the key is set in the Manager): thief mode on/off, ask the boss or pick a job, the GPS, crew,
+  heist, tools and settings. Smash & grab: G at a parking meter, payphone, newspaper box, vending machine or cash
+  register (not in the game's own robbable shops) pries it open; G at a parked car with a bag on the seat smashes the
+  window and grabs it (the alarm may go off); G at a house door kicks it in. Tools (bought with your character's
+  money): crowbar, stethoscope (quiet safes), drill, thermal charges, police scanner (shows a witness calling the
+  police). Shop safe job: open the safe in a shop's back room. Crew: hire a driver (brings a getaway car, waits with
+  the engine running, press F at it and he drives you away), a gunman (fights, keeps a teller covered) and a hacker
+  (faster ATMs, locks and vaults, later alarms); each takes a cut. Heists: go to a hideout (garage blip), press E at
+  the table, pick the target (a Fleeca, an armoured truck, a shop spree, an ATM run), quiet or loud, the crew, the
+  car, armour, masks and the time, then start. Bring the money back to the hideout to split it.
+- Updates: bottom left of the app, "Check for updates". The app also asks GitHub by itself when it starts. When a
+  new version is out, press "Update now": it downloads, checks and installs the new version and starts it again (your
+  settings and cars stay). Then press Install on the Status page with GTA V closed.
+- ការអាប់ដេត៖ ខាងក្រោមខាងឆ្វេងនៃកម្មវិធី ចុច "ពិនិត្យការអាប់ដេត"។ ពេលមានកំណែថ្មី ចុច "អាប់ដេតឥឡូវ" កម្មវិធីនឹងទាញយក
+  ពិនិត្យ ដំឡើង ហើយបើកឡើងវិញ (ការកំណត់ និងឡានរបស់អ្នកនៅដដែល)។ បន្ទាប់មកបិទ GTA V ហើយចុច ដំឡើង នៅទំព័រ ស្ថានភាព។
 - The mod's logs are now in Documents\KhmerVoice (error.log, phone-debug.txt): the game keeps the files in its own
   folder locked while it runs.
 - Khmer script on screen: every Khmer line now also shows in Khmer letters (Koh Santepheap font) above the
@@ -195,6 +214,14 @@ What's new in 1.1 - 1.3  (អ្វីថ្មីក្នុង 1.1 - 1.3)
   ឆែកខ្លួន ពិន័យ ចាប់ខ្លួន ឬអនុញ្ញាតឱ្យទៅ។ ជំនួយ៖ ហៅកម្លាំងបន្ថែម (ឡានប៉ូលីសពីរ ជិះតាមអ្នក ចុះជួយនៅកន្លែងកើតហេតុ)
   ដៃគូប៉ូលីសជិះក្នុងឡានអ្នក និងជួយបង្ក្រាប ឧក្រិដ្ឋកម្មធំ (ក្រុមបាញ់គ្នា ក្រុមចោរប្លន់ ឃាតកម្ម វាយគ្នាច្រើននាក់)
   និងផ្លាកលេខប៉ូលីស (KHPOLICE, PP 2-1234, KK 2-1234, CAMBODIA)។ ចាប់អ្នកគ្មានកំហុស មិនបានលុយទេ។
+  ដៃគូបើកឡាន (ម៉ឺនុយប៉ូលីស)៖ ដៃគូបើកឡាន អ្នកអង្គុយក្បែរ។ គាត់ដេញឡានដែលរត់គេចដោយបើកស៊ីរ៉ែន ទៅកន្លែងហៅ ឬចំណុចលើផែនទី
+  ឈប់ពេលជនល្មើសរត់ដោយថ្មើរជើង និងល្បាតពេលគ្មានអ្វីកើតឡើង។
+- ម៉ឺនុយចោរ (Numpad -)៖ បើក/បិទរបៀបចោរ សុំការងារពីមេក្លោង ឬជ្រើសការងារ ក្រុម ការប្លន់ធំ ឧបករណ៍។ ចុច G នៅម៉ាស៊ីនចតឡាន
+  ទូរស័ព្ទសាធារណៈ ម៉ាស៊ីនលក់ភេសជ្ជៈ ឬកន្លែងដាក់លុយ ដើម្បីគាស់យកលុយ។ ចុច G នៅឡានដែលមានកាបូបលើកៅអី ដើម្បីវាយកញ្ចក់យកកាបូប។
+  ចុច G នៅទ្វារផ្ទះដើម្បីទាត់បើក។ ឧបករណ៍៖ ដែកគាស់ ឧបករណ៍ស្ដាប់ (ទូដែកស្ងាត់) ម៉ាស៊ីនខួង គ្រាប់ដុតកម្ដៅ ម៉ាស៊ីនស្ដាប់ប៉ូលីស។
+  ក្រុម៖ ជួលអ្នកបើកឡាន (យកឡានរត់គេចមក ចុច F ហើយគាត់បើកនាំអ្នករត់) អ្នកកាន់កាំភ្លើង និងអ្នកហែក (បើកទូដែក ATM លឿនជាង)។
+  ការប្លន់ធំ៖ ទៅកន្លែងលាក់ខ្លួន (យានដ្ឋានលើផែនទី) ចុច E នៅតុ ជ្រើសគោលដៅ (ធនាគារ Fleeca ឡានដឹកលុយ ហាងបី ATM បួន)
+  ស្ងាត់ ឬខ្លាំង ក្រុម ឡាន អាវក្រោះ របាំងមុខ និងពេលវេលា រួចចាប់ផ្ដើម។ យកលុយមកកន្លែងលាក់ខ្លួនវិញ ដើម្បីចែកគ្នា។
 - អក្សរខ្មែរលើអេក្រង់៖ ឃ្លាខ្មែរនីមួយៗបង្ហាញជាអក្សរខ្មែរ (ពុម្ពអក្សរ Koh Santepheap) ពីលើអក្សររ៉ូម៉ាំង (ម៉ឺនុយ Voices > Khmer script subtitles)។
 - ឡានដែលបន្ថែមពេល GTA V កំពុងបើក នឹងចូលម៉ឺនុយ Spawn ភ្លាមៗពេលអ្នកបិទហ្គេម។
 - ប្ដូរឡានប៉ូលីស (Jetour / Charger) បាននៅម៉ឺនុយ ឬផ្ទាំង Settings។

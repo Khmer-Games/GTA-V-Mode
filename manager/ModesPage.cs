@@ -32,7 +32,7 @@ namespace KhmerVoiceManager
         /// <summary>A key setting as the keyboard shows it: Multiply = Numpad *, NumPad1 = NumPad 1.</summary>
         private string KeyName(string key)
         {
-            Field f = FieldOf(key == "TalkKey" || key == "ToggleKey" ? "Controls" : key == "MenuKey" ? "Menu" : "Emergency", key);
+            Field f = FieldOf(key == "TalkKey" || key == "ToggleKey" ? "Controls" : key == "MenuKey" ? "Menu" : key == "ThiefMenuKey" ? "Thief" : "Emergency", key);
             var cb = f == null ? null : f.Editor as ComboBox;
             string k = f != null && f.Saved != null ? f.Saved : cb != null && cb.SelectedItem != null ? cb.SelectedItem.ToString() : "";   // the key the game uses
             switch (k)
@@ -93,15 +93,17 @@ namespace KhmerVoiceManager
                                           "៖ Police & emergency > Police duty  ·  " + KeyName("PoliceMenuKey") + "៖ ម៉ឺនុយប៉ូលីស (ឃាត់ឡាន ជំនួយ ដៃគូ)  ·  E៖ ដាក់ខ្នោះ"),
                 Row("Emergency", "DutyUniform", "Wear a police uniform", "ពាក់ឯកសណ្ឋានប៉ូលីស"),
                 Row("Emergency", "DutyPartner", "A partner officer rides with you", "មានដៃគូប៉ូលីសជិះជាមួយ"),
+                Row("Emergency", "PartnerDrives", "The partner drives, you ride", "ដៃគូបើកឡាន អ្នកជិះ"),
                 Row("Emergency", "BigCallouts", "Big callouts (gangs, robbery crews, murders)", "ករណីធំៗ (ក្រុមក្មេងទំនើង ចោរប្លន់ ឃាតកម្ម)")));
             add(ModeCard(titleFont, wraps, "Thief mode", "របៀបចោរ",
-                "Play as a thief: a Khmer boss phones with jobs. Rob shops, ATMs and a Fleeca bank, break into houses and apartments, steal cars and motorbikes to order, pick pockets. Get away with the loot to keep it. Not with police duty.",
-                "លេងជាចោរ៖ មេក្លោងនិយាយខ្មែរទូរស័ព្ទប្រាប់ការងារ។ ប្លន់ហាង ម៉ាស៊ីន ATM និងធនាគារ Fleeca លួចចូលផ្ទះ និងបន្ទប់ លួចឡាន និងម៉ូតូតាមការបញ្ជា លួចកាបូប។ រត់គេចឲ្យផុតទើបបានលុយ។ មិនរួមជាមួយការចូលវេនប៉ូលីសទេ។",
-                () => MenuPath() + L.Pick(": Thief mode > Thief mode  ·  E: pick a pocket or a lock  ·  G: an ATM or the vault",
-                                          "៖ Thief mode > Thief mode  ·  E៖ លួចកាបូប ឬសោ  ·  G៖ ATM ឬទូដែក"),
+                "Play as a thief: a Khmer boss phones with jobs. Rob shops, ATMs and banks, break into houses, pry open meters, tills and safes, grab bags from cars, steal cars to order, pick pockets. Hire a driver, a gunman and a hacker, and plan heists at the hideout. Get away with the loot to keep it. Not with police duty.",
+                "លេងជាចោរ៖ មេក្លោងនិយាយខ្មែរទូរស័ព្ទប្រាប់ការងារ។ ប្លន់ហាង ATM និងធនាគារ លួចចូលផ្ទះ គាស់ម៉ាស៊ីនលុយ ទូដែក យកកាបូបពីឡាន លួចឡានតាមការបញ្ជា លួចកាបូប។ ជួលអ្នកបើកឡាន អ្នកកាន់កាំភ្លើង និងអ្នកហែក ហើយរៀបចំការប្លន់ធំនៅកន្លែងលាក់ខ្លួន។ រត់គេចឲ្យផុតទើបបានលុយ។ មិនរួមជាមួយការចូលវេនប៉ូលីសទេ។",
+                () => KeyName("ThiefMenuKey") + L.Pick(": thief menu (jobs, crew, heist, tools)  ·  E: a pocket or a lock  ·  G: smash, pry, drill",
+                                          "៖ ម៉ឺនុយចោរ (ការងារ ក្រុម ការប្លន់ធំ ឧបករណ៍)  ·  E៖ កាបូប ឬសោ  ·  G៖ វាយ គាស់ ខួង"),
                 Row("Thief", "BossJobs", "The boss phones with jobs", "មេក្លោងទូរស័ព្ទប្រាប់ការងារ"),
                 Row("Thief", "FreeRobbery", "Steal anywhere (E / G)", "លួចគ្រប់ទីកន្លែង (E / G)"),
-                Row("Thief", "Wanted", "The police come after you", "ប៉ូលីសតាមចាប់")));
+                Row("Thief", "Wanted", "The police come after you", "ប៉ូលីសតាមចាប់"),
+                Row("Heist", "Enabled", "Heists at the hideout", "ការប្លន់ធំនៅកន្លែងលាក់ខ្លួន")));
             add(ModeCard(titleFont, wraps, "Phone in Khmer", "ទូរស័ព្ទជាភាសាខ្មែរ",
                 "Call Police 117, Ambulance 119 or Fire 118 from your phone: a Khmer operator answers and help is sent. Story contacts the game doesn't answer reply in Khmer.",
                 "ហៅ Police 117, Ambulance 119 ឬ Fire 118 ពីទូរស័ព្ទ៖ ប្រតិបត្តិករនិយាយខ្មែរឆ្លើយ ហើយបញ្ជូនជំនួយមក។ មិត្តភក្តិក្នុងរឿងឆ្លើយជាភាសាខ្មែរ។",

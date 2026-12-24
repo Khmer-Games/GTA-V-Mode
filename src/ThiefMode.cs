@@ -108,7 +108,7 @@ namespace KhmerVoice
         public const Hash GET_NUMBER_OF_THREADS_RUNNING_THE_SCRIPT_WITH_THIS_HASH = (Hash)0x2C83A9DA6BFFC4F9;
     }
 
-    internal enum ThiefJob { None, Shop, Atm, Car, Bike, Pickpocket, House, Apartment, Bank }
+    internal enum ThiefJob { None, Shop, Atm, Car, Bike, Pickpocket, House, Apartment, Bank, StreetSmash, CarSmash, ShopSafe, Heist }
 
     /// <summary>A spot from the game world: position, heading, and a name for messages.</summary>
     internal struct ThSpot
@@ -144,6 +144,9 @@ namespace KhmerVoice
         private int _jobSince, _jobBlip, _jobBlip2, _jobIndex, _jobStep, _jobUntil, _jobT;
         private Vector3 _jobPos;
         private int _loot;
+        private readonly int[] _lootCuts = new int[3];   // each crew role's cut (%) of the loot in the bag, fixed when it was taken
+
+        private int LootCut() { int s = 0; foreach (int x in _lootCuts) s += x; return Math.Min(60, s); }
         private Vector3 _lootScene;
         private float _lootSafeDist = 150f;
         private readonly Dictionary<int, string> _thRoles = new Dictionary<int, string>();   // ped -> Khmer line category
@@ -157,7 +160,8 @@ namespace KhmerVoice
         private int _thDelayedStars, _thDelayedAt;
         private Vector3 _thDelayedScene;
 
-        private static readonly string[] ThiefJobNames = { "Random", "Shop", "ATM", "Car", "Motorbike", "Pickpocket", "House", "Apartment", "Bank" };
+        // the jobs the player can pick (ThiefJob order; the heist is planned at the hideout, not picked here)
+        private static readonly string[] ThiefJobNames = { "Random", "Shop", "ATM", "Car", "Motorbike", "Pickpocket", "House", "Apartment", "Bank", "Street smash", "Car smash", "Shop safe" };
         private static readonly int ShopKeeperModel = unchecked((int)0x18CE57D0);   // MP_M_ShopKeep_01, the game's own clerk
 
         private void LoadThiefSettings(ScriptSettings s)
@@ -166,6 +170,7 @@ namespace KhmerVoice
             _thFree = s.GetValue("Thief", "FreeRobbery", _thFree);
             _thWanted = s.GetValue("Thief", "Wanted", _thWanted);
             _thJobMs = Math.Max(30, Math.Min(900, s.GetValue("Thief", "JobSeconds", _thJobMs / 1000))) * 1000;
+            LoadHeistSettings(s);
             _thPayPercent = Math.Max(10, Math.Min(500, s.GetValue("Thief", "PayPercent", _thPayPercent)));
         }
 
@@ -179,6 +184,7 @@ namespace KhmerVoice
         private string ThiefJobText()
         {
             if (_job == ThiefJob.None) return _thief ? "~c~no job" : "";
+            if (_job == ThiefJob.Heist) return "Heist";
             return ThiefJobNames[(int)_job];
         }
 
@@ -205,7 +211,9 @@ namespace KhmerVoice
             if (Function.Call<bool>(EN.GET_MISSION_FLAG)) { Notify("Finish or quit the story mission first."); return; }
             if (Function.Call<bool>(EN.IS_PLAYER_SWITCH_IN_PROGRESS) || Function.Call<bool>(EN.IS_CUTSCENE_ACTIVE)) { Notify("Try again in a moment."); return; }
             _thief = true;
-            _thJobs = 0; _thEarned = 0; _loot = 0; _thDied = false; _thNoCopsWarned = false;
+            _thJobs = 0; _thEarned = 0; _loot = 0; Array.Clear(_lootCuts, 0, 3); _thDied = false; _thNoCopsWarned = false;
+            LoadThiefTools();
+            RequestSmashDicts();
             _thNextJob = Game.GameTime + 15000;
             if (_thWanted && Function.Call<int>(TH.GET_MAX_WANTED_LEVEL) == 0)
                 Notify("~y~Never wanted~s~ is on: the police won't come after you.");
@@ -218,13 +226,20 @@ namespace KhmerVoice
         private void EndThief(string why, bool spoken)
         {
             if (!_thief) return;
+            if (_hs != null) HeistFail("~o~The heist is off.", false);
+            CloseHeistPlan();
             if (_loot > 0 && Wanted() == 0 && PlayerPed().Position.DistanceTo(_lootScene) > _lootSafeDist) PayLoot();
             EndJob(false, true);
             _loot = 0;
+            Array.Clear(_lootCuts, 0, 3);
             _thief = false;
+            _tmOpen = false;
             ReleaseCaller();
             _thDelayedStars = 0;
             ReleaseSoldCar();
+            DismissAllCrew();
+            CleanUpSmash();
+            RemoveHideouts();
             _thRoles.Clear();
             if (spoken) BossLine(13, "That's enough for today. Take a break.");
             if (why != null) Notify("~o~" + why + "~s~ " + (_thJobs > 0 ? _thJobs + " job(s), $" + _thEarned.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : ""));
@@ -233,10 +248,14 @@ namespace KhmerVoice
         /// <summary>The script is stopping: put everything back at once, no voices.</summary>
         private void EndThiefNow()
         {
-            if (!_thief && _job == ThiefJob.None && !VehExists(_thSold)) return;
+            _tmOpen = false;
+            HeistAbortNow();
+            if (!_thief && _job == ThiefJob.None && !VehExists(_thSold) && CrewCount() == 0) return;
             EndJob(false, true);
             ReleaseCaller();
             ReleaseSoldCar();
+            DismissAllCrew();
+            CleanUpSmash();
             _thRoles.Clear();
             _thief = false;
         }
@@ -275,10 +294,15 @@ namespace KhmerVoice
                     _thDelayedStars = 0;
                     _work = ThWork.None;      // death or the arrest has already ended the animation
                     _pickVictim = null;
+                    if (CrewCount() > 0) { DismissAllCrew(); Notify("~o~Your crew scattered.~s~ Hire them again from the thief menu."); }
+                    _workCar = null;
+                    DeleteObject(ref _workProp);
+                    CloseHeistPlan();
                     if (_loot > 0 || _job != ThiefJob.None)
                     {
                         Notify("~r~The job's lost~s~" + (_loot > 0 ? " and so is the $" + _loot.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) : "") + ".");
                         _loot = 0;
+                        Array.Clear(_lootCuts, 0, 3);
                         EndJob(false, true);
                         _thLostLine = true;   // the boss says so once the player is back
                     }
@@ -294,7 +318,9 @@ namespace KhmerVoice
             {
                 if (_work != ThWork.None) { StopWork(p); _work = ThWork.None; }
                 if (_job != ThiefJob.None) { EndJob(false, true); Notify("~o~Job cancelled~s~ (character switch)."); }
+                if (CrewCount() > 0) DismissAllCrew();
                 _loot = 0;
+                Array.Clear(_lootCuts, 0, 3);
                 ReleaseCaller();
                 _thDelayedStars = 0;
                 _pickVictim = null;
@@ -302,18 +328,21 @@ namespace KhmerVoice
             }
 
             UpdateCaller(now, p);
+            UpdateCrew(now, p);
+            HeistHideoutTick(now, p);
             if (_thDelayedStars > 0 && now >= _thDelayedAt) { GiveWanted(_thDelayedStars, _thDelayedScene); _thDelayedStars = 0; }
 
             // loot is safe once the player got away
-            if (_loot > 0 && Wanted() == 0 && p.Position.DistanceTo(_lootScene) > _lootSafeDist
+            if (_loot > 0 && Wanted() == 0 && p.Position.DistanceTo(_lootScene) > _lootSafeDist && !HeistHoldsLoot()
                 && Function.Call<int>(TH.GET_INTERIOR_FROM_ENTITY, p.Handle) == 0)
             {
                 PayLoot();
                 if (_job != ThiefJob.None && JobAllDone()) EndJob(true, false);
             }
 
+            if (_hs != null && _hs.Masks && !_hs.MaskOn && _hs.Stage != HeistStage.Escape && p.Position.DistanceTo(_jobPos) < 60f) PutMaskOn(p, _hs);
             if (_job != ThiefJob.None) JobCheck(now, p);
-            else if (_thBossJobs && now >= _thNextJob) TryBossJob(now, p);
+            else if (_thBossJobs && now >= _thNextJob && !_hpOpen && _hs == null) TryBossJob(now, p);
             AmbientThief(now, p);
             return true;
         }
@@ -331,7 +360,8 @@ namespace KhmerVoice
         {
             // cars and pickpocketing more often, the bank least
             ThiefJob[] bag = { ThiefJob.Car, ThiefJob.Car, ThiefJob.Car, ThiefJob.Bike, ThiefJob.Bike, ThiefJob.Pickpocket, ThiefJob.Pickpocket,
-                               ThiefJob.Shop, ThiefJob.Shop, ThiefJob.Atm, ThiefJob.Atm, ThiefJob.House, ThiefJob.House, ThiefJob.Apartment, ThiefJob.Bank };
+                               ThiefJob.Shop, ThiefJob.Shop, ThiefJob.Atm, ThiefJob.Atm, ThiefJob.House, ThiefJob.House, ThiefJob.Apartment, ThiefJob.Bank,
+                               ThiefJob.StreetSmash, ThiefJob.StreetSmash, ThiefJob.CarSmash, ThiefJob.CarSmash, ThiefJob.ShopSafe };
             return bag[_rng.Next(bag.Length)];
         }
 
@@ -413,7 +443,7 @@ namespace KhmerVoice
             }
             if (_thCaller != null && PedExists(_thCaller) && !_thCaller.IsDead) { if (stars > _thCallStars) _thCallStars = stars; return; }
             Ped c = null;
-            if (prefer != null && PedExists(prefer) && !prefer.IsDead) c = prefer;
+            if (prefer != null && GoodWitness(prefer, p)) c = prefer;
             else
                 foreach (Ped w in near)
                 {
@@ -432,6 +462,7 @@ namespace KhmerVoice
             Function.Call(TH.TASK_USE_MOBILE_PHONE_TIMED, c.Handle, 7000);
             if (_enabled && _npcVoices) SayLine(c, "caller_police", 1, true);
             _thCaller = c;
+            ScannerMark(c);
             _thCallUntil = Game.GameTime + 7500;
             _thCallScene = scene;
             _thCallStars = stars;
@@ -460,6 +491,7 @@ namespace KhmerVoice
         {
             Ped c = _thCaller;
             _thCaller = null;
+            RemoveBlip(ref _thCallerBlip);
             if (c == null || !PedExists(c)) return;
             Function.Call(EN.SET_BLOCKING_OF_NON_TEMPORARY_EVENTS, c.Handle, false);
             if (_thCallerKept) WithHandle(EN.SET_PED_AS_NO_LONGER_NEEDED, c.Handle);
@@ -472,6 +504,16 @@ namespace KhmerVoice
         {
             int amount = (int)Math.Min(int.MaxValue, (long)_loot * _thPayPercent / 100);
             _loot = 0;
+            int cut = LootCut();
+            Array.Clear(_lootCuts, 0, 3);
+            if (cut > 0)
+            {
+                int share = (int)((long)amount * cut / 100);
+                amount -= share;
+                Notify("~o~The crew's cut:~s~ " + MoneyText(share) + " (" + cut + "%).");
+                foreach (CrewMember c in _crew)
+                    if (c != null && !c.Down && PedExists(c.Ped) && !c.Ped.IsDead && _enabled && _npcVoices) { SayLine(c.Ped, "crew", 4, true); break; }   // "Thanks for the cut."
+            }
             PayThief(amount, "You got away with it.");
             BossLine(10, "Nice work! Here's your cut.");
         }
@@ -508,10 +550,16 @@ namespace KhmerVoice
         private void AddLoot(int amount, Vector3 scene, float safeDist)
         {
             _loot += amount;
+            for (int r = 0; r < 3; r++)
+            {
+                CrewMember c = _crew[r];
+                if (c != null && !c.Down && !c.Loading) _lootCuts[r] = Math.Max(_lootCuts[r], c.Who.Cut);
+            }
             _lootScene = scene;
             _lootSafeDist = safeDist;
             Notify("~g~+$" + amount.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + "~s~ in the bag ($"
-                + _loot.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + "). Get away" + (Wanted() > 0 ? " and lose the police" : "") + " to keep it.");
+                + _loot.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + "). "
+                + (_hs != null ? "It's split at the hideout." : "Get away" + (Wanted() > 0 ? " and lose the police" : "") + " to keep it."));
         }
 
         // ------------------------------------------------------------ voices

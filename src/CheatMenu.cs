@@ -280,7 +280,7 @@ namespace KhmerVoice
         private Vehicle CurrentVehicle(Ped p)
         {
             if (!PedExists(p) || !p.IsInVehicle()) return null;
-            Vehicle v = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, p.Handle, false);
+            Vehicle v = CarOf(p.Handle, false);
             return VehExists(v) ? v : null;
         }
 
@@ -410,8 +410,10 @@ namespace KhmerVoice
                 ApplySeatbelt(false);
             }
 
-            if (_menuOpen) DrawMenu();
+            if (_hpOpen) DrawHeistPlan();
+            else if (_menuOpen) DrawMenu();
             else if (_pmOpen) DrawPoliceMenu();
+            else if (_tmOpen) DrawThiefMenu();
         }
 
         /// <summary>Script reload/abort: put the game back to normal.</summary>
@@ -437,11 +439,13 @@ namespace KhmerVoice
         /// <summary>Returns true when the key was used by the menu.</summary>
         private bool HandleMenuKey(KeyEventArgs e)
         {
+            if (HandleHeistMenuKey(e)) return true;
             if (HandlePoliceMenuKey(e)) return true;
+            if (HandleThiefMenuKey(e)) return true;
             if (e.KeyCode == _menuKey)
             {
                 _menuOpen = !_menuOpen;
-                if (_menuOpen) _pmOpen = false;
+                if (_menuOpen) { _pmOpen = false; _tmOpen = false; }
                 if (_menuOpen && _menu == null)
                 {
                     _menu = BuildMenu();

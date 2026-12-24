@@ -111,6 +111,7 @@ namespace KhmerVoice
             _policeMenuKey = ReadKey(s, "Emergency", "PoliceMenuKey", _policeMenuKey);
             _dutyPartner = s.GetValue("Emergency", "DutyPartner", _dutyPartner);
             _bigCallouts = s.GetValue("Emergency", "BigCallouts", _bigCallouts);
+            LoadPartnerDriveSettings(s);
             string plate = (s.GetValue("Emergency", "PolicePlate", _policePlate) ?? "").Trim();
             foreach (string st in PlateStyles) if (st.Equals(plate, StringComparison.OrdinalIgnoreCase)) _policePlate = st;
         }
@@ -125,6 +126,7 @@ namespace KhmerVoice
                 if (_pmOpen) { _pmOpen = false; return true; }
                 if (_duty != DutyState.On) { Notify("The police menu is for officers: go on ~b~Police duty~s~ first (Numpad * > Police & emergency)."); return true; }
                 _menuOpen = false;
+                _tmOpen = false;
                 _pm = BuildPoliceMenu();
                 _pmIndex = Math.Min(_pmIndex, _pm.Count - 1);
                 if (_pm[_pmIndex].Header) PmMove(1);
@@ -203,6 +205,7 @@ namespace KhmerVoice
             m.Add(Act("Call backup (2 police cars)", CallBackup, BackupText));
             m.Add(Act("Send the backup away", DismissBackup));
             m.Add(Toggle("Partner officer in your car", () => _dutyPartner, SetPartner));
+            if (_dutyPartner) m.Add(Toggle("Partner drives (you ride)", () => _partnerDrives, SetPartnerDrives));
             m.Add(Act("Ambulance (119)", () => CallService(Service.Ambulance)));
             m.Add(Act("Tow truck (car next to you)", CallTowTruck, TowText));
             m.Add(Act("Checkpoint here (set up / pack up)", ToggleCheckpoint, CheckpointText));
@@ -270,7 +273,7 @@ namespace KhmerVoice
         {
             Ped p = PlayerPed();
             if (_tsCar != null) { Notify("Finish this stop first."); return; }
-            Vehicle mine = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, p.Handle, false);
+            Vehicle mine = CarOf(p.Handle, false);
             if (mine == null || !VehExists(mine)) { Notify("Get in your police car and drive up behind the car first."); return; }
             if (_callout != CalloutKind.None) { Notify("Finish the callout first (or ~y~Next callout now~s~ to drop it)."); return; }
             Vehicle v = CarAhead(p, mine);
@@ -1022,10 +1025,12 @@ namespace KhmerVoice
                 return;
             }
             // left far behind (a long drive): into the player's car
-            Vehicle pv = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, p.Handle, false);
+            Vehicle pv = CarOf(p.Handle, false);
             if (pv != null && _partner.Position.DistanceTo(p.Position) > 120f && !Function.Call<bool>(PM.IS_ENTITY_ON_SCREEN, _partner.Handle))
                 for (int seat = 0; seat < 3; seat++)
                     if (Function.Call<bool>(PM.IS_VEHICLE_SEAT_FREE, pv.Handle, seat, false)) { Function.Call(PM.TASK_WARP_PED_INTO_VEHICLE, _partner.Handle, pv.Handle, seat); break; }
+            // the partner at the wheel (police menu > Partner drives)
+            PartnerDrive(p, pv, now);
             // at a callout: help with the suspects (in the car the group follows the player by itself)
             if (_callout != CalloutKind.None && _callArrived && pv == null) AssistOfficer(_partner, p, 0);
             else if (_assistTask.Remove(_partner.Handle) && !Function.Call<bool>(PM.IS_PED_IN_ANY_VEHICLE, _partner.Handle, false))
@@ -1034,7 +1039,7 @@ namespace KhmerVoice
 
         private void SpawnPartner(Ped p)
         {
-            Vehicle pv = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, p.Handle, false);
+            Vehicle pv = CarOf(p.Handle, false);
             Ped partner = null;
             if (pv != null && Function.Call<bool>(PM.IS_VEHICLE_SEAT_FREE, pv.Handle, 0, false))
                 partner = Function.Call<Ped>(PM.CREATE_PED_INSIDE_VEHICLE, pv.Handle, 6, _partnerModel, 0, false, false);
@@ -1065,6 +1070,10 @@ namespace KhmerVoice
         private void RemovePartner()
         {
             _partnerLoading = false;
+            PartnerLeavesWheel(_partner);   // driving the player's car: the wheel goes back to the player first
+            _pdMode = 0;
+            _pdSwappedCar = 0;
+            _pdParkedAt = Vector3.Zero;
             RemoveBlip(ref _partnerBlip);
             Ped partner = _partner;
             _partner = null;
@@ -1085,7 +1094,7 @@ namespace KhmerVoice
             _policePlate = PlateStyles[((i < 0 ? 0 : i) + dir + PlateStyles.Length) % PlateStyles.Length];
             if (VehExists(_dutyCar)) ApplyPolicePlate(_dutyCar);
             Ped p = PlayerPed();
-            Vehicle pv = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, p.Handle, false);
+            Vehicle pv = CarOf(p.Handle, false);
             if (pv != null && Function.Call<int>(PM.GET_VEHICLE_CLASS, pv.Handle) == 18) ApplyPolicePlate(pv);
         }
 

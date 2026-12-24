@@ -29,11 +29,17 @@ author doesn't allow sharing it): the Manager tells you where to get it.
   the licence, breath-test, search the car, frisk, write a ticket, arrest or let them go; drivers and
   people answer in Khmer. Call backup (two police cars that follow you and fight with you), ride with a
   partner officer, take on big crimes (gang shootouts, robbery crews, murders, mass brawls), and pick
-  Cambodian-style plates for police cars (KHPOLICE, PP 2-1234, KK 2-1234, CAMBODIA).
+  Cambodian-style plates for police cars (KHPOLICE, PP 2-1234, KK 2-1234, CAMBODIA). Your partner can
+  also drive while you ride: they chase fleeing cars with the siren, go to callouts and your map marker.
 - **Thief mode:** the other side of the law. A Khmer boss phones with jobs: rob a shop, an ATM or a
   Fleeca bank (hold up a teller, cut the vault open, grab the cash), break into houses and apartments,
   steal cars and motorbikes to order, pick pockets. Victims, clerks and tellers react in Khmer, witnesses
   call the police, and the loot is yours once you get away.
+- **Thief menu (Numpad -):** jobs, tools and settings in one place. Pry open parking meters, payphones,
+  vending machines and tills, grab bags from parked cars, kick doors in, crack safes (stethoscope, drill or
+  thermal charge). Hire a crew: a driver who brings a getaway car and drives you away, a gunman who fights
+  and covers hostages, and a hacker who opens things faster. Plan heists at a hideout table: a Fleeca with
+  the crew, an armoured truck, a shop spree or an ATM run, quiet or loud, then split the money.
 - **Menu (Numpad \*):** god mode, money, weather and time, teleport, spawn cars (add-on cars
   too), seatbelt, a digital speedometer, story-mission skip / replay tools, and every setting.
 - **Live translate (optional):** game subtitles spoken in Khmer by a local translator

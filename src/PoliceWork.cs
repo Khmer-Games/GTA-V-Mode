@@ -184,7 +184,13 @@ namespace KhmerVoice
         private bool PressedE() { return Function.Call<bool>(PW.IS_CONTROL_JUST_PRESSED, 0, ControlContext); }
         /// <summary>E pressed in a vehicle: the horn (a police car's siren) stays blocked until the key is let go.</summary>
         private bool PressedEInVehicle() { bool e = PressedE(); if (e) _hornHold = true; return e; }
-        private bool PressedG() { return Function.Call<bool>(PW.IS_CONTROL_JUST_PRESSED, 0, 47); }   // INPUT_DETONATE (G)
+        /// <summary>G for the mod's prompt: blocked for the game on this frame, so it doesn't also set off a sticky bomb or throw a grenade.</summary>
+        private bool PressedG()
+        {
+            Function.Call(CM.DISABLE_CONTROL_ACTION, 0, 47, true);   // INPUT_DETONATE (G)
+            Function.Call(CM.DISABLE_CONTROL_ACTION, 0, 58, true);   // INPUT_THROW_GRENADE (G)
+            return Function.Call<bool>(TC.IS_DISABLED_CONTROL_JUST_PRESSED, 0, 47);
+        }
         /// <summary>In a vehicle E is also the horn (and a police car's siren): keep it for the prompt.</summary>
         private static void BlockHorn() { Function.Call(CM.DISABLE_CONTROL_ACTION, 0, 86, true); }
 
@@ -216,7 +222,7 @@ namespace KhmerVoice
         private bool UpdateCustody(Ped p, int now, bool shown)
         {
             if (_custody.Count == 0) { RemoveBlip(ref _stationBlip); _stationIdx = -1; return false; }
-            Vehicle mine = Function.Call<bool>(SB.IS_PED_IN_ANY_VEHICLE, p.Handle, false) ? Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, p.Handle, false) : null;
+            Vehicle mine = Function.Call<bool>(SB.IS_PED_IN_ANY_VEHICLE, p.Handle, false) ? CarOf(p.Handle, false) : null;
             int seatedInMine = 0;
 
             for (int i = _custody.Count - 1; i >= 0; i--)
@@ -357,7 +363,7 @@ namespace KhmerVoice
             seat = -1;
             var cars = new List<Vehicle>();
             if (VehExists(_dutyCar)) cars.Add(_dutyCar);
-            Vehicle last = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, p.Handle, true);
+            Vehicle last = CarOf(p.Handle, true);
             if (VehExists(last)) cars.Add(last);
             foreach (Vehicle v in cars)
             {

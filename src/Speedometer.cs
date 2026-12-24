@@ -58,7 +58,7 @@ namespace KhmerVoice
             if (!Function.Call<bool>(SP.IS_HUD_PREFERENCE_SWITCHED_ON) || Function.Call<bool>(SP.IS_HUD_HIDDEN) || Function.Call<bool>(SP.IS_RADAR_HIDDEN)
                 || Function.Call<bool>(LS.IS_CUTSCENE_PLAYING) || Function.Call<bool>(EN.IS_PLAYER_SWITCH_IN_PROGRESS)
                 || Function.Call<bool>(SP.IS_PED_RUNNING_MOBILE_PHONE_TASK, p.Handle)) return;
-            Vehicle v = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, p.Handle, false);
+            Vehicle v = CarOf(p.Handle, false);
             if (!VehExists(v)) return;
 
             float metresPerSecond = Function.Call<float>(EN.GET_ENTITY_SPEED, v.Handle);

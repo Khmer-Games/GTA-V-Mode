@@ -287,7 +287,7 @@ namespace KhmerVoice
             bool byPlayer = killer == player.Handle;
             if (!byPlayer && player.IsInVehicle())
             {
-                Vehicle v = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, player.Handle, false);
+                Vehicle v = CarOf(player.Handle, false);
                 byPlayer = VehExists(v) && killer == v.Handle;
             }
             if (_wanted == 0 && !byPlayer) TryAutoDispatch(Service.Police, where, false);

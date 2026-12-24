@@ -297,3 +297,19 @@ Light	ភ្លឺ
 Wait for the running task to finish, then switch the look.	សូមរង់ចាំការងារដែលកំពុងដំណើរការឲ្យចប់សិន ទើបប្ដូររូបរាង។
 The Manager adds it to the Spawn menu as soon as it can (close GTA V).	កម្មវិធីនឹងបន្ថែមវាទៅម៉ឺនុយ Spawn ភ្លាមៗនៅពេលអាចធ្វើបាន (សូមបិទ GTA V)។
 It couldn't be added to the Spawn menu yet - see Activity; the Manager tries again.	មិនទាន់អាចបន្ថែមវាទៅម៉ឺនុយ Spawn បានទេ - មើល សកម្មភាព; កម្មវិធីនឹងព្យាយាមម្ដងទៀត។
+Checking GitHub for a new version...	កំពុងពិនិត្យ GitHub រកកំណែថ្មី...
+Couldn't reach GitHub: 	មិនអាចភ្ជាប់ GitHub បានទេ៖ 
+KhmerVoice Manager {0} is out (you have {1}). Press Update now in the sidebar.	KhmerVoice Manager {0} ចេញហើយ (អ្នកមាន {1})។ ចុច អាប់ដេតឥឡូវ នៅខាងឆ្វេង។
+You have the newest version ({0}).	អ្នកមានកំណែថ្មីបំផុតហើយ ({0})។
+This is the developer copy: the release page is open in your browser.	នេះជាកំណែអ្នកអភិវឌ្ឍ៖ ទំព័រចេញផ្សាយបានបើកក្នុងកម្មវិធីរុករករបស់អ្នក។
+Wait for the running task to finish first.	សូមរង់ចាំការងារដែលកំពុងដំណើរការឲ្យចប់សិន។
+Download KhmerVoice Manager {0}{1} from GitHub and install it now?\n\nThe app restarts when it's done. Your settings and cars stay. Then press Install on the Status page to put the new mod into the game.	ទាញយក KhmerVoice Manager {0}{1} ពី GitHub ហើយដំឡើងឥឡូវនេះ?\n\nកម្មវិធីនឹងបើកឡើងវិញពេលរួចរាល់។ ការកំណត់ និងឡានរបស់អ្នកនៅដដែល។ បន្ទាប់មកចុច ដំឡើង នៅទំព័រ ស្ថានភាព ដើម្បីដាក់ម៉ូដថ្មីចូលហ្គេម។
+Downloading KhmerVoice Manager {0}...	កំពុងទាញយក KhmerVoice Manager {0}...
+Downloading... {0}%	កំពុងទាញយក... {0}%
+Downloaded and checked. Installing...	ទាញយក និងពិនិត្យរួចហើយ។ កំពុងដំឡើង...
+The update didn't work: 	ការអាប់ដេតមិនបានសម្រេច៖ 
+ Nothing was changed. You can download it from GitHub instead.	 គ្មានអ្វីត្រូវបានផ្លាស់ប្ដូរទេ។ អ្នកអាចទាញយកពី GitHub ជំនួសវិញ។
+Couldn't replace 	មិនអាចជំនួសបាន៖ 
+KhmerVoice Manager {0} is installed. Starting it...	KhmerVoice Manager {0} បានដំឡើងហើយ។ កំពុងបើក...
+Start the app again yourself: 	សូមបើកកម្មវិធីឡើងវិញដោយខ្លួនឯង៖ 
+Updated to KhmerVoice Manager {0}. Press Install on the Status page to put the new mod into the game.	បានអាប់ដេតទៅ KhmerVoice Manager {0}។ ចុច ដំឡើង នៅទំព័រ ស្ថានភាព ដើម្បីដាក់ម៉ូដថ្មីចូលហ្គេម។

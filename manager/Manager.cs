@@ -13,6 +13,7 @@ using System.Linq;
 using System.Net.NetworkInformation;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
@@ -128,7 +129,7 @@ namespace KhmerVoiceManager
             "ScriptHookVDotNet2.dll", "ScriptHookVDotNet3.dll", "MinHook.x64.dll", "NativeTrainer.asi",
         };
         private static readonly string[] CoreCategories = { "greet", "chat", "fear", "angry", "pain", "thanks" };
-        internal const string AppVersion = "1.3";
+        internal const string AppVersion = "1.4";
         // Launch-option files GTA V reads; only their BattlEye-off flags belong to the mods.
         private static readonly string[] ArgFiles = { "args.txt", "commandline.txt" };
         // Marker files mod installers leave (rpf.cache.disable makes Enhanced read the mods folder).
@@ -225,6 +226,7 @@ namespace KhmerVoiceManager
             var sidebar = new Panel { Dock = DockStyle.Left, Width = 212, BackColor = Theme.Panel, Padding = new Padding(0, 16, 0, 16) };
             _nav = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, BackColor = Theme.Panel, Margin = new Padding(0) };
             var note = new FlowLayoutPanel { Dock = DockStyle.Bottom, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, BackColor = Theme.Panel, Padding = new Padding(24, 0, 12, 0) };
+            note.Controls.Add(BuildUpdateBox());   // the version, and "Check for updates" / "Update now"
             note.Controls.Add(Text1(L.Pick("Story Mode only", "សម្រាប់ Story Mode តែប៉ុណ្ណោះ"), _quietFont, Theme.Muted, 176));
             sidebar.Controls.Add(_nav);
             sidebar.Controls.Add(note);
@@ -261,6 +263,13 @@ namespace KhmerVoiceManager
                 _gameWasRunning = running;
             };
             Shown += (s, e) => { _gameWasRunning = GameRunning(); _gameWatch.Start(); };
+            Shown += (s, e) =>
+            {
+                if (Program.Preview) return;
+                if (Environment.GetCommandLineArgs().Contains("--updated")) Log(string.Format(L.T("Updated to KhmerVoice Manager {0}. Press Install on the Status page to put the new mod into the game."), AppVersion));
+                if (!DevMode) Task.Run(() => Updater.CleanUpOld(AppFolder));
+                if (!_updateChecked && ManagerSetting("UpdateCheck") != "0") CheckForUpdates(false);   // once per run, quietly
+            };
             FormClosed += (s, e) => _gameWatch.Dispose();
             FormClosing += (s, e) => { if (_task != null && !_task.HasExited && MessageBox.Show(this, L.T("A task is still running. Stop it and close?"), Text, MessageBoxButtons.YesNo) == DialogResult.No) e.Cancel = true; else KillTask(); };
         }
@@ -667,6 +676,7 @@ namespace KhmerVoiceManager
                 new[] { "jetour", "police4", "jetour,police4", "game" });
             Add("Emergency", "PoliceMenuKey", "Police menu key (on duty)", "គ្រាប់ចុចម៉ឺនុយប៉ូលីស (ពេលចូលវេន)", "key", keys);
             Add("Emergency", "DutyPartner", "Police duty: a partner officer rides with you", "ចូលវេនប៉ូលីស៖ មានដៃគូប៉ូលីសជិះជាមួយ", "bool");
+            Add("Emergency", "PartnerDrives", "Police duty: the partner drives, you ride", "ចូលវេនប៉ូលីស៖ ដៃគូបើកឡាន អ្នកជិះ", "bool");
             Add("Emergency", "BigCallouts", "Police duty: big callouts (gangs, robbery crews, murders)", "ចូលវេនប៉ូលីស៖ ករណីធំៗ (ក្រុមក្មេងទំនើង ចោរប្លន់ ឃាតកម្ម)", "bool");
             Add("Emergency", "PolicePlate", "Police car plates", "ផ្លាកលេខឡានប៉ូលីស", "choice", new[] { "KHPOLICE", "PP", "KK", "CAMBODIA", "game" });
             Add("Thief", "BossJobs", "Thief mode: the boss phones with jobs", "របៀបចោរ៖ មេក្លោងទូរស័ព្ទប្រាប់ការងារ", "bool");
@@ -674,6 +684,10 @@ namespace KhmerVoiceManager
             Add("Thief", "FreeRobbery", "Thief mode: steal anywhere (E behind people, G at ATMs)", "របៀបចោរ៖ លួចគ្រប់ទីកន្លែង (E ពីក្រោយមនុស្ស G នៅ ATM)", "bool");
             Add("Thief", "Wanted", "Thief mode: crimes bring the police", "របៀបចោរ៖ ប៉ូលីសតាមចាប់", "bool");
             Add("Thief", "PayPercent", "Thief mode: loot (%)", "របៀបចោរ៖ ប្រាក់លួចបាន (%)", "int", null, 10, 500);
+            Add("Thief", "ThiefMenuKey", "Thief menu key", "គ្រាប់ចុចម៉ឺនុយចោរ", "key", keys);
+            Add("Heist", "Enabled", "Heists planned at the hideout", "ការប្លន់ធំដែលរៀបចំនៅកន្លែងលាក់ខ្លួន", "bool");
+            Add("Heist", "BossCut", "Heists: the boss's cut (%)", "ការប្លន់ធំ៖ ចំណែករបស់មេក្លោង (%)", "int", null, 0, 50);
+            Add("Heist", "CooldownMinutes", "Heists: minutes before the next heist", "ការប្លន់ធំ៖ នាទីមុនការប្លន់បន្ទាប់", "int", null, 0, 240);
             Add("Missions", "SkipOnFirstFail", "Story missions: offer Skip on the first fail", "បេសកកម្មរឿង៖ អាចរំលងតាំងពីចាញ់លើកទីមួយ", "bool");
             Add("Phone", "EmergencyNumbers", "Phone: dial 117 / 119 / 118 for a Khmer operator", "ទូរស័ព្ទ៖ ហៅលេខ ១១៧ / ១១៩ / ១១៨ ជាភាសាខ្មែរ", "bool");
             Add("Phone", "ContactsKhmer", "Phone: contacts answer in Khmer", "ទូរស័ព្ទ៖ មិត្តភក្តិឆ្លើយជាភាសាខ្មែរ", "bool");
@@ -810,7 +824,7 @@ namespace KhmerVoiceManager
                 case "Player": return "Your character";
                 case "Missions": return "Story missions";
                 case "Phone": return "Phone";
-                case "Thief": return "Thief mode";
+                case "Thief": case "Heist": return "Thief mode";
                 default: return "Other";
             }
         }

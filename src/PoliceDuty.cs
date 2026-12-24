@@ -228,7 +228,7 @@ namespace KhmerVoice
         {
             v = null; seat = -1;
             if (!Function.Call<bool>(SB.IS_PED_IN_ANY_VEHICLE, p.Handle, false)) return;
-            v = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, p.Handle, false);
+            v = CarOf(p.Handle, false);
             if (!VehExists(v)) { v = null; return; }
             for (int s = -1; s < 8; s++)
                 if (Function.Call<int>(PD.GET_PED_IN_VEHICLE_SEAT, v.Handle, s, 0) == p.Handle) { seat = s; return; }
@@ -746,7 +746,7 @@ namespace KhmerVoice
             int src = Function.Call<int>(EN.GET_PED_SOURCE_OF_DEATH, victim.Handle);
             if (src == 0) return false;
             if (src == player.Handle) return true;
-            Vehicle v = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, player.Handle, true);
+            Vehicle v = CarOf(player.Handle, true);
             return VehExists(v) && src == v.Handle;
         }
 
