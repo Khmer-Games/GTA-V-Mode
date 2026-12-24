@@ -57,3 +57,77 @@ thanks	សូមអរគុណ!	Som orkun!	Thank you!
 thanks	ជួបគ្នាពេលក្រោយ!	Chuob knea pel kraoy!	See you later!
 thanks	លាហើយ!	Lea haey!	Goodbye!
 thanks	សំណាងល្អ!	Samnang l'or!	Good luck!
+# --- police & emergency mode (new categories; existing numbering unchanged) ---
+police_shout	ឈប់! ប៉ូលីស!	Chhob! Polis!	Stop! Police!
+police_shout	ដាក់អាវុធចុះ!	Dak avut choh!	Drop the weapon!
+police_shout	លើកដៃឡើង!	Leuk dai laeng!	Hands up!
+police_shout	កុំរត់!	Kom rot!	Don't run!
+police_shout	ចុះពីឡានមក!	Choh pi lan mok!	Get out of the car!
+police_shout	អ្នកត្រូវបានចាប់ខ្លួនហើយ!	Neak trov ban chab khluon haey!	You're under arrest!
+police_radio	មជ្ឈមណ្ឌលបញ្ជា យើងកំពុងពិនិត្យស្ថានការណ៍។	Mochhamondol banhchea, yeung kampung pinit sthanakar.	Dispatch, we're assessing the situation.
+police_radio	យើងមកដល់កន្លែងកើតហេតុហើយ។	Yeung mok dol konlaeng kaeut haet haey.	We've arrived at the scene.
+police_radio	ស្ថានការណ៍ស្ថិតក្រោមការគ្រប់គ្រង។	Sthanakar sthet kraom ka krup krong.	The situation is under control.
+police_radio	សូមបញ្ជូនកម្លាំងបន្ថែមមក!	Som banhchoun kamlang bonthaem mok!	Send backup!
+police_calm	មិនអីទេ យើងនៅទីនេះហើយ។	Min ey te, yeung nov ti nih haey.	It's okay, we're here now.
+police_calm	តើមានរឿងអ្វីកើតឡើង?	Tae mean roeung avey kaeut laeng?	What happened?
+police_calm	សូមនៅឲ្យឆ្ងាយពីកន្លែងនេះ។	Som nov aoy chhngay pi konlaeng nih.	Please stay away from this area.
+police_check	សូមបង្ហាញអត្តសញ្ញាណប័ណ្ណ។	Som banghanh attasanhnhan bann.	Show me your ID, please.
+medic	ខ្ញុំជាគ្រូពេទ្យ សូមបើកផ្លូវ!	Khnhom chea kru pet, som baek phlov!	I'm a medic, make way!
+medic	តើគាត់នៅដកដង្ហើមទេ?	Tae koat nov dok dangheum te?	Is he still breathing?
+medic	យើងត្រូវនាំគាត់ទៅមន្ទីរពេទ្យ។	Yeung trov noam koat tov montipet.	We need to take him to hospital.
+medic	កុំបារម្ភ អ្នកនឹងមិនអីទេ។	Kom barom, neak nung min ey te.	Don't worry, you'll be okay.
+fire	ភ្លើងឆេះ! ថយក្រោយ!	Phleung chheh! Thoy kraoy!	Fire! Stand back!
+fire	ពន្លត់ភ្លើងឲ្យលឿន!	Ponlot phleung aoy loeun!	Put out the fire, fast!
+fire	ចេញពីទីនេះទៅ!	Chenh pi ti nih tov!	Get away from here!
+fire_out	ភ្លើងរលត់ហើយ។	Phleung rolot haey.	The fire is out.
+fire_out	កន្លែងនេះមានសុវត្ថិភាពហើយ។	Konlaeng nih mean sovatthephiep haey.	This place is safe now.
+caller_police	ជួយផង! ខ្ញុំត្រូវការប៉ូលីស!	Chuoy phong! Khnhom trov ka polis!	Help! I need the police!
+caller_police	ហៅប៉ូលីសមកភ្លាម!	Hav polis mok phleam!	Call the police now!
+caller_ambulance	សូមបញ្ជូនឡានពេទ្យមកភ្លាម!	Som banhchoun lan pet mok phleam!	Send an ambulance right away!
+caller_ambulance	មានមនុស្សរងរបួសនៅទីនេះ!	Mean monus rong robuos nov ti nih!	Someone is hurt here!
+caller_fire	មានភ្លើងឆេះនៅទីនេះ!	Mean phleung chheh nov ti nih!	There's a fire here!
+caller_fire	ហៅពន្លត់អគ្គិភ័យមកភ្លាម!	Hav ponlot akkiphey mok phleam!	Call the fire brigade now!
+# --- police duty mode (new categories; existing numbering unchanged) ---
+dispatch	អ្នកចូលវេនហើយ។ សូមរង់ចាំការហៅពីមជ្ឈមណ្ឌល។	Neak chol ven haey. Som rongcham ka hav pi mochhamondol.	You're on duty. Stand by for calls.
+dispatch	មានឡានលួចកំពុងរត់គេចខ្លួន! អង្គភាពណាដែលនៅជិត សូមដេញតាម!	Mean lan luoch kampung rot kech khluon! Angkaphiep na dael nov chit, som denh tam!	A stolen car is fleeing! Any unit nearby, pursue!
+dispatch	មានការវាយតប់គ្នានៅតាមផ្លូវ។ សូមទៅបញ្ឈប់ពួកគេ!	Mean ka veay tob knea nov tam phlov. Som tov banhchhob puok ke!	There's a street fight. Go and stop them!
+dispatch	មានការប្លន់ប្រដាប់អាវុធ! ប្រយ័ត្នខ្លួន ជនសង្ស័យមានកាំភ្លើង!	Mean ka plon prodap avut! Prayat khluon, chun sangsay mean kamphleung!	Armed robbery! Be careful, the suspect has a gun!
+dispatch	ទទួលបាន។ ធ្វើការបានល្អណាស់!	Totuol ban. Thveu ka ban l'or nas!	Copy that. Good work!
+dispatch	ជនសង្ស័យរត់គេចខ្លួនបាត់ហើយ។ ត្រឡប់ទៅល្បាតវិញ។	Chun sangsay rot kech khluon bat haey. Tralob tov lbat vinh.	The suspect got away. Return to patrol.
+surrender	ខ្ញុំចុះចាញ់! កុំបាញ់!	Khnhom choh chanh! Kom banh!	I give up! Don't shoot!
+surrender	មិនអីទេ ខ្ញុំមិនរត់ទៀតទេ!	Min ey te, khnhom min rot tiet te!	Okay, I won't run anymore!
+surrender	ខ្ញុំគ្មានអាវុធទេ! កុំធ្វើបាបខ្ញុំ!	Khnhom kmean avut te! Kom thveu bab khnhom!	I'm unarmed! Don't hurt me!
+# police duty, more work: thief callout, station, booking, tow truck, checkpoint (dispatch 7-12), officer lines (police_shout 7-10), drivers at a checkpoint
+dispatch	មានចោរលួចឥវ៉ាន់ពីហាង ហើយកំពុងរត់គេចខ្លួន! សូមទៅចាប់វា!	Mean chaor luoch eivan pi hang haey kampung rot kech khluon! Som tov chab vea!	A thief stole from a shop and is running away! Go and catch them!
+dispatch	សូមនាំជនសង្ស័យទៅប៉ុស្តិ៍ប៉ូលីសដែលនៅជិតបំផុត។	Som noam chun sangsay tov posd polis dael nov chit bamphot.	Take the suspect to the nearest police station.
+dispatch	ជនសង្ស័យត្រូវបានឃុំខ្លួនហើយ។ ធ្វើការបានល្អ!	Chun sangsay trov ban khum khluon haey. Thveu ka ban l'or!	The suspect is booked. Good work!
+dispatch	ឡានស្ទូចកំពុងធ្វើដំណើរមក។	Lan stuoch kampung thveu damnaeu mok.	A tow truck is on its way.
+dispatch	ឡានត្រូវបានយកទៅទីធ្លាឃុំឡានហើយ។ អរគុណ។	Lan trov ban yok tov tirthlea khum lan haey. Arkun.	The car is at the impound. Thank you.
+dispatch	ប៉ុស្តិ៍ត្រួតពិនិត្យរួចរាល់ហើយ។ សូមពិនិត្យអ្នកបើកបរម្នាក់ៗ។	Posd truot pinit ruoch roal haey. Som pinit neak baek bor mneak mneak.	The checkpoint is ready. Check each driver.
+police_shout	ចូលឡានទៅ!	Chol lan tov!	Get in the car!
+police_shout	សូមបង្ហាញប័ណ្ណបើកបរ និងឯកសារឡាន។	Som bonghanh ban baek bor ning eksar lan.	Licence and papers, please.
+police_shout	អ្នកអាចទៅបានហើយ។ បើកបរដោយប្រុងប្រយ័ត្ន។	Neak ach tov ban haey. Baek bor daoy prung proyat.	You can go. Drive carefully.
+police_shout	អ្នកត្រូវបង់ប្រាក់ពិន័យ។	Neak trov bong prak pinoy.	You have to pay a fine.
+driver	នេះប័ណ្ណបើកបររបស់ខ្ញុំ លោកប៉ូលីស។	Nih ban baek bor robos khnhom, lok polis.	Here's my licence, officer.
+driver	ខ្ញុំធ្វើខុសអ្វី?	Khnhom thveu khos avei?	What did I do wrong?
+driver	សូមអភ័យទោស លោក។	Som aphey tos, lok.	I'm sorry, sir.
+# phone calls: emergency operators (117 police, 119 ambulance, 118 fire), contacts answering, the player on the phone
+operator_police	ប៉ូលីសលេខ ១១៧ សួស្តី។ តើមានរឿងអ្វីកើតឡើង?	Polis lekh muoy muoy prampil, suosdei. Tae mean roeung avei kaeut laeng?	Police, 117. What happened?
+operator_police	យល់ហើយ។ ប៉ូលីសកំពុងធ្វើដំណើរទៅហើយ។ សូមនៅទីនោះ ហើយប្រយ័ត្នខ្លួន។	Yol haey. Polis kampung thveu damnaeu tov haey. Som nov ti noh, haey proyat khluon.	Understood. The police are on their way. Stay there and be careful.
+operator_ambulance	សេវាសង្គ្រោះបន្ទាន់ ១១៩ សួស្តី។ តើមាននរណារងរបួសទេ?	Sevea songkruoh bontoan muoy muoy prambuon, suosdei. Tae mean norona rong robuos te?	Emergency medical service, 119. Is someone hurt?
+operator_ambulance	ឡានពេទ្យកំពុងមកហើយ។ សូមនៅជាមួយអ្នករបួស។	Lan pet kampung mok haey. Som nov cheamuoy neak robuos.	The ambulance is on its way. Please stay with the injured person.
+operator_fire	ពន្លត់អគ្គិភ័យ ១១៨ សួស្តី។ តើភ្លើងឆេះនៅឯណា?	Ponlot akkiphey muoy muoy prambei, suosdei. Tae phleung chheh nov ae na?	Fire brigade, 118. Where is the fire?
+operator_fire	ឡានពន្លត់អគ្គិភ័យកំពុងមកហើយ។ សូមនៅឲ្យឆ្ងាយពីភ្លើង។	Lan ponlot akkiphey kampung mok haey. Som nov aoy chhngay pi phleung.	The fire engine is on its way. Please keep away from the fire.
+phone_answer	អាឡូ! មានការអីដែរ?	Alo! Mean ka ey dae?	Hello! What's up?
+phone_answer	បាទ អាឡូ? និយាយមក។	Bat, alo? Niyeay mok.	Yes, hello? Go ahead.
+phone_chat	សុខសប្បាយទេ? យូរហើយមិនបានជួបគ្នា។	Sok sabay te? Yu haey min ban chuob knea.	How are you? Long time no see.
+phone_chat	ឥឡូវខ្ញុំរវល់បន្តិច ចាំខ្ញុំតេទៅវិញណា។	Eilov khnhom roveal bontech, cham khnhom te tov vinh na.	I'm a bit busy now, I'll call you back.
+phone_chat	ថ្ងៃនេះមានរឿងអីល្អៗទេ?	Thngai nih mean roeung ey l'or l'or te?	Anything good going on today?
+phone_bye	ល្អណាស់! ចាំជួបគ្នាពេលក្រោយ។	L'or nas! Cham chuob knea pel kraoy.	Great! See you later.
+phone_bye	អូខេ បាយ!	OK, bai!	OK, bye!
+phone_me	អាឡូ?	Alo?	Hello?
+phone_me	អាឡូ ខ្ញុំត្រូវការជំនួយនៅទីនេះ!	Alo, khnhom trov ka chomnuoy nov ti nih!	Hello, I need help here!
+phone_me	សុខសប្បាយទេ?	Sok sabay te?	How are you?
+phone_me	បាទ អរគុណច្រើន។	Bat, arkun chraen.	Yes, thank you very much.
+phone_me	អូខេ ជួបគ្នាពេលក្រោយ។	OK, chuob knea pel kraoy.	OK, see you later.
+phone_me	ជម្រាបលា!	Chumreab lea!	Goodbye!

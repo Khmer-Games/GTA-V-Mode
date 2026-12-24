@@ -1,6 +1,24 @@
-﻿dist/
+dist/
 lib/
 bin/
 obj/
 *.part
+*.log
+*.exe
 __pycache__/
+# personal: voice cloning (tools, voices, work files), translation models, caches
+.venv-voice/
+.venv-vc/
+.venv-live/
+models/
+hf-cache/
+voice_work/
+tools/clone_*.py
+tools/pilot_page.py
+KhmerVoice/voices/male_somleng*/
+# third-party files that are not ours to publish here
+manager/loaders/
+manager/fonts_unused/
+ScriptHookV*.zip
+gta_backup/
+Repaired cars/

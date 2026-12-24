@@ -4,7 +4,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading;
 using System.Windows.Forms;
 using GTA;
 using GTA.Native;
@@ -32,9 +34,21 @@ namespace KhmerVoice
         public const Hash PLAY_FACIAL_ANIM = (Hash)0xE1E65CA8AC9C00ED;
         public const Hash REQUEST_ANIM_DICT = (Hash)0xD3BD40951412FEF6;
         public const Hash HAS_ANIM_DICT_LOADED = (Hash)0xD031A9162D01088C;
+        // Used instead of Game.Player.Character / Ped.CurrentVehicle, which read game
+        // memory by pattern in ScriptHookVDotNet Enhanced and can crash on a newer game build.
+        public const Hash PLAYER_PED_ID = (Hash)0xD80958FC74E988A6;
+        public const Hash PLAYER_ID = (Hash)0x4F8644AF03D0E0D6;
+        public const Hash GET_VEHICLE_PED_IS_IN = (Hash)0x9A9112A0FE9A4713;
+        // Ped.Exists()/Vehicle.Exists() also read memory in SHVDN Enhanced; check with natives instead.
+        public const Hash DOES_ENTITY_EXIST = (Hash)0x7239B21A38F536BA;
+        public const Hash IS_ENTITY_A_PED = (Hash)0x524AC5ECEA15343E;
+        public const Hash IS_ENTITY_A_VEHICLE = (Hash)0x6AC7003FA6E5575E;
+        // Native fallback for World.GetNearbyPeds (which scans the ped pool by memory pattern).
+        public const Hash GET_PED_NEARBY_PEDS = (Hash)0x23F8F5FC7E8C4A6B;
+        public const Hash GET_PED_INDEX_FROM_ENTITY_INDEX = (Hash)0x04A2A40C73395041;
     }
 
-    public class KhmerVoiceScript : Script
+    public partial class KhmerVoiceScript : Script
     {
         private const string TalkDict = "mp_facial";
         private const string TalkAnim = "mic_chatter";
@@ -52,6 +66,7 @@ namespace KhmerVoice
         private int _ambientIntervalMs = 7000;
         private int _ambientChance = 60;           // percent
         private bool _muteOriginal = true;
+        private bool _npcVoices = true;            // pedestrians speak Khmer (chatter, reactions, replies)
         private bool _lipSync = true;
         private bool _playerSpeaks = true;
         private string _playerVoice = "male_a";
@@ -76,19 +91,36 @@ namespace KhmerVoice
         private bool _wasPaused;
         private Phrase _lastPhrase;
         private int _lastTalkPed, _lastTalkTime = int.MinValue / 2;
+        private const int MaxNearby = 64;
+        private IntPtr _nearBuf;               // script-array buffer for GET_PED_NEARBY_PEDS
+        private readonly HashSet<Keys> _heldKeys = new HashSet<Keys>();
 
         public KhmerVoiceScript()
         {
             _root = Path.Combine(BaseDirectory, "KhmerVoice");
-            LoadSettings();
-            LoadPhrases();
-            FindVoices();
+            // A broken file must not stop the script from starting; log it instead.
+            try { LoadSettings(); } catch (Exception ex) { LogError("settings", ex); }
+            try { LoadPhrases(); } catch (Exception ex) { LogError("phrases", ex); }
+            try { FindVoices(); } catch (Exception ex) { LogError("voices", ex); }
             _audio = new AudioEngine();
+            _nearBuf = Marshal.AllocHGlobal(8 * (MaxNearby + 1));
+            _handleBuf = Marshal.AllocHGlobal(8);
 
             Interval = 0;
             Tick += OnTick;
             KeyDown += OnKeyDown;
-            Aborted += (s, e) => { if (_audio != null) { _audio.StopAll(); _audio.Dispose(); _audio = null; } };
+            KeyUp += (s, e) => _heldKeys.Remove(e.KeyCode);
+            Aborted += (s, e) =>
+            {
+                if (_audio != null) { _audio.StopAll(); _audio.Dispose(); _audio = null; }
+                try { EndDutyNow(); } catch { }        // off duty: the story character, outfit and weapons come back
+                try { EndPhoneNow(); } catch { }       // a Khmer phone call of the mod's is hung up
+                try { ReleaseAllUnits(); } catch { }   // hand emergency units back to the game
+                try { ResetCheats(); } catch { }       // god mode, slow motion, weather... back to normal
+                try { if (_udp != null) { _udp.Close(); _udp = null; } } catch { }
+                if (_nearBuf != IntPtr.Zero) { Marshal.FreeHGlobal(_nearBuf); _nearBuf = IntPtr.Zero; }
+                if (_handleBuf != IntPtr.Zero) { Marshal.FreeHGlobal(_handleBuf); _handleBuf = IntPtr.Zero; }
+            };
 
             RequestDict(TalkDict);
             RequestDict(IdleDictMale);
@@ -107,13 +139,23 @@ namespace KhmerVoice
             _masterVolume = s.GetValue("General", "Volume", _masterVolume);
             _hearDistance = s.GetValue("General", "HearDistance", _hearDistance);
             _muteOriginal = s.GetValue("General", "MuteOriginalVoices", _muteOriginal);
+            _npcVoices = s.GetValue("General", "NpcVoices", _npcVoices);
             _lipSync = s.GetValue("General", "LipSync", _lipSync);
             _subtitles = (s.GetValue("General", "Subtitles", _subtitles) ?? "both").Trim().ToLowerInvariant();
             _ambientRadius = s.GetValue("Ambient", "Radius", _ambientRadius);
             _ambientIntervalMs = s.GetValue("Ambient", "IntervalMs", _ambientIntervalMs);
             _ambientChance = s.GetValue("Ambient", "ChancePercent", _ambientChance);
             _playerSpeaks = s.GetValue("Player", "PlayerSpeaks", _playerSpeaks);
+            LoadSeatbeltSettings(s);
+            LoadSpeedometerSettings(s);
             _playerVoice = s.GetValue("Player", "PlayerVoice", _playerVoice);
+            LoadEmergencySettings(s);
+            LoadDutySettings(s);
+            LoadMissionSettings(s);
+            LoadPhoneSettings(s);
+            LoadKhmerTextSettings(s);
+            LoadMenuSettings(s);
+            LoadLiveSettings(s);
         }
 
         private static Keys ReadKey(ScriptSettings s, string section, string name, Keys fallback)
@@ -127,7 +169,14 @@ namespace KhmerVoice
         {
             string file = Path.Combine(_root, "phrases.tsv");
             if (!File.Exists(file)) return;
-            foreach (string line in File.ReadAllLines(file, Encoding.UTF8))
+            var lines = new List<string>();
+            // FileShare.ReadWrite: still readable while an editor has the file open.
+            using (var reader = new StreamReader(new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite), Encoding.UTF8))
+            {
+                string l;
+                while ((l = reader.ReadLine()) != null) lines.Add(l);
+            }
+            foreach (string line in lines)
             {
                 if (line.Length == 0 || line[0] == '#') continue;
                 string[] p = line.Split('\t');
@@ -162,16 +211,34 @@ namespace KhmerVoice
 
         private void OnKeyDown(object sender, KeyEventArgs e)
         {
+            try { HandleKey(e); }
+            catch (Exception ex) { LogError("key", ex); }
+        }
+
+        private void HandleKey(KeyEventArgs e)
+        {
+            if (_audio == null) return;
+            if (!_heldKeys.Add(e.KeyCode)) return;   // ignore key auto-repeat while held
+            if (Game.IsPaused) return;               // keys in GTA's pause menu are not for the mod
             if (e.KeyCode == _toggleKey)
             {
                 _enabled = !_enabled;
-                if (!_enabled) _audio.StopAll();
-                GTA.UI.Notification.Show("KhmerVoice: " + (_enabled ? "~g~ON" : "~r~OFF"));
+                if (!_enabled) { _audio.StopAll(); DismissAllUnits(); }
+                try { GTA.UI.Notification.Show("KhmerVoice: " + (_enabled ? "~g~ON" : "~r~OFF")); }
+                catch (Exception ex) { LogError("notification", ex); }
                 return;
             }
-            if (!_enabled || e.KeyCode != _talkKey) return;
+            if (HandleMenuKey(e)) return;   // menu works even with voices off
+            if (!_enabled) return;
+            if (IsEmergencyKey(e.KeyCode))
+            {
+                if (e.Modifiers == Keys.None) HandleEmergencyKey(e.KeyCode);
+                return;
+            }
+            if (e.KeyCode != _talkKey) return;
 
-            Ped player = Game.Player.Character;
+            Ped player = PlayerPed();
+            if (!PedExists(player)) return;
             Ped target = FindTalkTarget(player);
             if (target == null) return;
 
@@ -199,12 +266,12 @@ namespace KhmerVoice
                 int delay = Math.Max(900, len + 250);
                 _delayed.Add(new KeyValuePair<int, Action>(now + delay, () =>
                 {
-                    if (target.Exists() && target.IsAlive) Say(target, reply, null, true);
+                    if (_npcVoices && PedExists(target) && target.IsAlive) Say(target, RoleCat(target, reply), null, true);
                 }));
             }
             else
             {
-                Say(target, reply, null, true);
+                if (_npcVoices) Say(target, RoleCat(target, reply), null, true);
             }
         }
 
@@ -212,7 +279,7 @@ namespace KhmerVoice
         {
             Ped best = null;
             float bestDist = 5f;
-            foreach (Ped p in World.GetNearbyPeds(player, 5f))
+            foreach (Ped p in NearbyPeds(player, 5f))
             {
                 if (!IsCandidate(p)) continue;
                 if (IsAimedAt(p)) return p;
@@ -226,6 +293,12 @@ namespace KhmerVoice
 
         private void OnTick(object sender, EventArgs e)
         {
+            try { Update(); }
+            catch (Exception ex) { LogError("tick", ex); }
+        }
+
+        private void Update()
+        {
             if (_audio == null) return;
 
             bool paused = Game.IsPaused;
@@ -234,15 +307,22 @@ namespace KhmerVoice
                 if (paused) _audio.PauseAll(); else _audio.ResumeAll();
                 _wasPaused = paused;
             }
-            if (paused) return;
+            if (paused) { _menuOpen = false; return; }   // never leave the menu open while it can't be drawn
 
             int now = Game.GameTime;
             UpdateChannels(now);
             RunDelayed(now);
+            UpdateCheats(now);
+            try { UpdateSpeedometer(); } catch (Exception ex) { LogError("speedometer", ex); }
+            try { UpdateDuty(now); } catch (Exception ex) { LogError("duty", ex); }
+            try { UpdateMissions(now); } catch (Exception ex) { LogError("missions", ex); }
+            try { UpdatePhone(now); } catch (Exception ex) { LogError("phone", ex); }
+            try { DrawKhmerText(now); } catch (Exception ex) { LogError("khmer-text", ex); }
+            UpdateLive(now);
             if (!_enabled) return;
 
-            Ped player = Game.Player.Character;
-            if (player == null || !player.Exists()) return;
+            Ped player = PlayerPed();
+            if (!PedExists(player)) return;
 
             if (now >= _nextScan)
             {
@@ -255,6 +335,8 @@ namespace KhmerVoice
                 _nextAmbient = now + _ambientIntervalMs + _rng.Next(-1500, 1500);
                 if (_rng.Next(100) < _ambientChance) AmbientLine(player);
             }
+
+            UpdateEmergency(player, now);
         }
 
         private void RunDelayed(int now)
@@ -279,11 +361,18 @@ namespace KhmerVoice
                 _nextAllowed.Clear();
             }
 
-            Entity bumper = player.IsInVehicle() ? (Entity)player.CurrentVehicle : player;
+            UpdateWanted();
 
-            foreach (Ped p in World.GetNearbyPeds(player, _hearDistance))
+            Entity bumper = player;
+            if (player.IsInVehicle())
             {
-                if (p == null || !p.Exists() || !p.IsHuman || p.IsPlayer) continue;
+                Vehicle v = Function.Call<Vehicle>(N.GET_VEHICLE_PED_IS_IN, player.Handle, false);
+                if (VehExists(v)) bumper = v;
+            }
+
+            foreach (Ped p in NearbyPeds(player, _hearDistance))
+            {
+                if (!PedExists(p) || !p.IsHuman || p.IsPlayer) continue;
                 int h = p.Handle;
 
                 if (_muteOriginal)
@@ -296,33 +385,49 @@ namespace KhmerVoice
                     }
                 }
 
-                if (p.IsDead) { _lastHealth.Remove(h); continue; }
+                if (p.IsDead)
+                {
+                    // It was alive at the last scan, so it has just died: maybe call an ambulance/police.
+                    if (_lastHealth.Remove(h)) OnPedDied(p);
+                    continue;
+                }
 
                 int hp = p.Health;
                 int oldHp;
                 bool hurt = _lastHealth.TryGetValue(h, out oldHp) && hp < oldHp - 2;
                 _lastHealth[h] = hp;
 
+                if (!_npcVoices) continue;   // NPC Khmer voices switched off (deaths are still tracked above)
+
                 if (hurt) { Say(p, "pain", null, false, 1200); continue; }
                 if (IsSpeaking(p) || !CanSpeak(h, now)) continue;
 
-                if (IsAimedAt(p)) { Say(p, "fear", null, false, 4500); continue; }
+                // Police mode: while the player is wanted, nearby police shout at them in Khmer.
+                if (_emEnabled && _wanted > 0 && now >= _nextPoliceShout && IsCop(p))
+                {
+                    _nextPoliceShout = now + 2500;
+                    Say(p, "police_shout", null, false, 6000);
+                    continue;
+                }
 
-                if (bumper != null && p.IsTouching(bumper)) { Say(p, "angry", null, false, 4000); continue; }
+                if (IsAimedAt(p)) { Say(p, RoleCat(p, "fear"), null, false, 4500); continue; }
+
+                if (bumper != null && p.IsTouching(bumper)) { Say(p, RoleCat(p, "angry"), null, false, 4000); continue; }
 
                 if (Function.Call<bool>(N.IS_PED_FLEEING, h) && _rng.Next(100) < 15)
-                    Say(p, "fear", null, false, 7000);
+                    Say(p, RoleCat(p, "fear"), null, false, 7000);
             }
         }
 
         private void AmbientLine(Ped player)
         {
+            if (!_npcVoices) return;
             var list = new List<Ped>();
-            foreach (Ped p in World.GetNearbyPeds(player, _ambientRadius))
+            foreach (Ped p in NearbyPeds(player, _ambientRadius))
                 if (IsCandidate(p) && !IsSpeaking(p) && CanSpeak(p.Handle, Game.GameTime)) list.Add(p);
             if (list.Count == 0) return;
             Ped who = list[_rng.Next(list.Count)];
-            Say(who, Function.Call<bool>(N.IS_PED_FLEEING, who.Handle) ? "fear" : "chat", null, false, 15000);
+            Say(who, RoleCat(who, Function.Call<bool>(N.IS_PED_FLEEING, who.Handle) ? "fear" : "chat"), null, false, 15000);
         }
 
         // ------------------------------------------------------------ speech
@@ -332,13 +437,35 @@ namespace KhmerVoice
         {
             List<Phrase> list;
             if (!_phrases.TryGetValue(category, out list) || list.Count == 0) return 0;
-            if (voiceDir == null) voiceDir = VoiceFor(ped);
-            if (voiceDir == null) return 0;
-
             Phrase phrase = list[_rng.Next(list.Count)];
             if (list.Count > 1 && phrase == _lastPhrase) phrase = list[(phrase.Index) % list.Count];
-            string file = Path.Combine(voiceDir, phrase.Category + "_" + phrase.Index + ".mp3");
-            if (!File.Exists(file)) return 0;
+            return SayPhrase(ped, phrase, voiceDir, force, cooldownMs);
+        }
+
+        /// <summary>Plays one specific phrase on the ped. Returns clip length in ms (estimate).</summary>
+        private int SayPhrase(Ped ped, Phrase phrase, string voiceDir, bool force, int cooldownMs)
+        {
+            if (!PedExists(ped)) return 0;
+            if (voiceDir == null) voiceDir = VoiceFor(ped);
+            if (voiceDir == null) return 0;
+            string clip = phrase.Category + "_" + phrase.Index + ".mp3";
+            string file = Path.Combine(voiceDir, clip);
+            if (!File.Exists(file))
+            {
+                // This voice doesn't have the line yet: use another voice of the same gender, then any voice.
+                bool female = _femaleVoices.Contains(voiceDir) || (!_maleVoices.Contains(voiceDir) && ped.Gender == Gender.Female);
+                file = null;
+                foreach (List<string> pool in female ? new[] { _femaleVoices, _maleVoices } : new[] { _maleVoices, _femaleVoices })
+                {
+                    foreach (string v in pool)
+                    {
+                        string f = Path.Combine(v, clip);
+                        if (File.Exists(f)) { file = f; break; }
+                    }
+                    if (file != null) break;
+                }
+                if (file == null) return 0;
+            }
 
             int ch = FreeChannel(force);
             if (ch < 0) return 0;
@@ -391,7 +518,7 @@ namespace KhmerVoice
                     continue;
                 }
                 if (!doVolume) continue;
-                int vol = p.Exists() ? VolumeFor(p) : 0;
+                int vol = PedExists(p) ? VolumeFor(p) : 0;
                 if (Math.Abs(vol - _chanVol[i]) > 15)
                 {
                     _chanVol[i] = vol;
@@ -402,8 +529,8 @@ namespace KhmerVoice
 
         private int VolumeFor(Ped ped)
         {
-            Ped player = Game.Player.Character;
-            if (ped == player) return _masterVolume;
+            Ped player = PlayerPed();
+            if (ped.Handle == player.Handle) return _masterVolume;
             float d = ped.Position.DistanceTo(player.Position);
             if (d >= _hearDistance) return 0;
             float f = 1f - (d / _hearDistance);
@@ -436,20 +563,96 @@ namespace KhmerVoice
 
         private bool IsCandidate(Ped p)
         {
-            return p != null && p.Exists() && p.IsHuman && p.IsAlive && !p.IsPlayer;
+            return PedExists(p) && p.IsHuman && p.IsAlive && !p.IsPlayer && !IsParkedStoryPed(p);
         }
 
         private bool IsAimedAt(Ped p)
         {
-            int pl = Game.Player.Handle;
+            int pl = Function.Call<int>(N.PLAYER_ID);
             return Function.Call<bool>(N.IS_PLAYER_FREE_AIMING_AT_ENTITY, pl, p.Handle)
                 || Function.Call<bool>(N.IS_PLAYER_TARGETTING_ENTITY, pl, p.Handle);
         }
 
+        // ------------------------------------------------------------ safety helpers
+
+        /// <summary>The player's ped, read through a native (safe on any game build).</summary>
+        private static Ped PlayerPed() { return Function.Call<Ped>(N.PLAYER_PED_ID); }
+
+        /// <summary>Ped exists and is still a ped (handles get reused), checked with natives only.</summary>
+        private static bool PedExists(Ped p)
+        {
+            return !ReferenceEquals(p, null) && p.Handle != 0
+                && Function.Call<bool>(N.DOES_ENTITY_EXIST, p.Handle)
+                && Function.Call<bool>(N.IS_ENTITY_A_PED, p.Handle);
+        }
+
+        private static bool VehExists(Vehicle v)
+        {
+            return !ReferenceEquals(v, null) && v.Handle != 0
+                && Function.Call<bool>(N.DOES_ENTITY_EXIST, v.Handle)
+                && Function.Call<bool>(N.IS_ENTITY_A_VEHICLE, v.Handle);
+        }
+
+        /// <summary>
+        /// Peds near <paramref name="center"/>. Uses World.GetNearbyPeds (full radius scan of the
+        /// ped pool); if that throws or finds nobody, falls back to the GET_PED_NEARBY_PEDS native,
+        /// which needs no memory patterns but only sees the ped's own short nearby list (~16 peds).
+        /// Note: on official ScriptHookVDotNet 3.6.0 a crash inside the pool scan still aborts the
+        /// script (it runs on SHVDN's own thread); the real cause is then in ScriptHookVDotNet.log.
+        /// </summary>
+        private Ped[] NearbyPeds(Ped center, float radius)
+        {
+            Ped[] found = null;
+            try { found = World.GetNearbyPeds(center, radius); }
+            catch (Exception ex) { LogError("GetNearbyPeds", ex); }
+            if (found != null && found.Length > 0) return found;
+            try { return NativeNearbyPeds(center, radius); }
+            catch (Exception ex) { LogError("GET_PED_NEARBY_PEDS", ex); return new Ped[0]; }
+        }
+
+        private Ped[] NativeNearbyPeds(Ped center, float radius)
+        {
+            if (_nearBuf == IntPtr.Zero) return new Ped[0];
+            // Script arrays: slot 0 = capacity, then one 8-byte slot per entry.
+            Marshal.WriteInt64(_nearBuf, MaxNearby);
+            for (int i = 1; i <= MaxNearby; i++) Marshal.WriteInt64(_nearBuf, 8 * i, 0);
+            int n = Function.Call<int>(N.GET_PED_NEARBY_PEDS, center.Handle, _nearBuf, -1);
+            var c = center.Position;
+            var result = new List<Ped>();
+            for (int i = 0; i < n && i < MaxNearby; i++)
+            {
+                int h = Marshal.ReadInt32(_nearBuf, 8 + 8 * i);
+                if (h == 0 || h == center.Handle) continue;
+                Ped p = Function.Call<Ped>(N.GET_PED_INDEX_FROM_ENTITY_INDEX, h);
+                if (PedExists(p) && p.Position.DistanceTo(c) <= radius) result.Add(p);
+            }
+            return result.ToArray();
+        }
+
+        private readonly HashSet<string> _loggedErrors = new HashSet<string>();
+
+        /// <summary>Writes each kind of error once to scripts\KhmerVoice\error.log.</summary>
+        private void LogError(string where, Exception ex)
+        {
+            // A script reload/abort is not an error; the runtime re-throws it after the catch anyway.
+            if (ex is ThreadAbortException) return;
+            string key = where + ":" + ex.GetType().FullName;
+            if (!_loggedErrors.Add(key)) return;
+            try
+            {
+                File.AppendAllText(Path.Combine(_root, "error.log"),
+                    DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " [" + where + "] " + ex + Environment.NewLine, Encoding.UTF8);
+            }
+            catch { }
+        }
+
         private void ShowSubtitle(Phrase phrase, Ped ped)
         {
+            Ped player = PlayerPed();
+            bool isPlayer = ped.Handle == player.Handle;
+            if (!isPlayer && ped.Position.DistanceTo(player.Position) > 12f) return;
+            if (_probeState == 0) ShowKhmerText(phrase, Math.Max(2000, EstimateMs(phrase) + 800));   // the Khmer script picture
             if (_subtitles == "off") return;
-            if (ped != Game.Player.Character && ped.Position.DistanceTo(Game.Player.Character.Position) > 12f) return;
             // GTA's fonts cannot draw Khmer script, so show the romanized line and/or English.
             string text;
             switch (_subtitles)
@@ -458,8 +661,11 @@ namespace KhmerVoice
                 case "english": text = phrase.English; break;
                 default: text = phrase.Roman + " ~c~(" + phrase.English + ")"; break;
             }
-            string who = ped == Game.Player.Character ? "~b~You:~w~ " : "~y~NPC:~w~ ";
-            GTA.UI.Screen.ShowSubtitle(who + text, Math.Max(2000, EstimateMs(phrase) + 800));
+            string who = isPlayer ? "~b~You:~w~ " : "~y~NPC:~w~ ";
+            if (_probeState != 0) return;   // "Find subtitle reader" is using the subtitle line right now
+            int showMs = Math.Max(2000, EstimateMs(phrase) + 800);
+            try { GTA.UI.Screen.ShowSubtitle(who + text, showMs); }
+            catch (Exception ex) { LogError("subtitle", ex); }
         }
 
         // ------------------------------------------------------------ lip sync
@@ -476,7 +682,7 @@ namespace KhmerVoice
 
         private void StopTalking(Ped p)
         {
-            if (!_lipSync || p == null || !p.Exists() || p.IsDead) return;
+            if (!_lipSync || !PedExists(p) || p.IsDead) return;
             string dict = p.Gender == Gender.Female ? IdleDictFemale : IdleDictMale;
             if (!DictReady(dict)) { RequestDict(dict); return; }
             Function.Call(N.PLAY_FACIAL_ANIM, p.Handle, IdleAnim, dict);

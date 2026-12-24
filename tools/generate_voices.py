@@ -59,11 +59,11 @@ async def make(text, voice, rate, pitch, out: Path):
     tmp.replace(out)
 
 
-async def main(force: bool, only: set):
+async def main(force: bool, only: set, jobs: int = 4):
     phrases = load_phrases()
     if not phrases:
         sys.exit(f"No phrases found in {PHRASES}")
-    sem = asyncio.Semaphore(4)
+    sem = asyncio.Semaphore(max(1, jobs))
     done = skipped = failed = 0
 
     async def job(name, cat, idx, text):
@@ -96,5 +96,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="regenerate existing files")
     ap.add_argument("--voice", action="append", default=[], help="only this voice (repeatable)")
+    ap.add_argument("--jobs", type=int, default=4, help="parallel requests (lower it if many fail)")
     args = ap.parse_args()
-    asyncio.run(main(args.force, set(args.voice)))
+    asyncio.run(main(args.force, set(args.voice), args.jobs))

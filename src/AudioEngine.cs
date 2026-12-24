@@ -88,6 +88,12 @@ namespace KhmerVoice
 
         public void StopAll() { Post(CloseAll); }
 
+        /// <summary>Stops one channel now (e.g. a phone call that was hung up).</summary>
+        public void Stop(int ch)
+        {
+            Post(() => { Send("close " + Alias(ch)); _active[ch] = false; Volatile.Write(ref _finished[ch], 1); });
+        }
+
         private void ForActive(Action<string> act)
         {
             for (int i = 0; i < ChannelCount; i++) if (_active[i]) act(Alias(i));

@@ -1,98 +1,91 @@
-# KhmerVoice — NPCs speak Khmer in GTA V (story mode)
+# KhmerVoice — GTA V in Khmer (story mode)
 
-A ScriptHookVDotNet script mod. Pedestrians greet you, chat, panic, get angry and
-cry out in pain in **Khmer (ភាសាខ្មែរ)**, with male/female voices, distance-based
-volume, lip movement and romanized + English subtitles. The game's own English
-ambient lines for nearby NPCs are muted.
+A ScriptHookVDotNet mod that makes GTA V's story mode speak **Khmer (ភាសាខ្មែរ)**, plus
+**KhmerVoice Manager**, a Windows app (Khmer / English, dark / light) that installs and sets it all up.
 
-> Story mode / single player only. Never go into GTA Online with script mods installed.
+> Story mode / single player only. Never go into GTA Online with script mods installed
+> (the Manager's **GTA Online** page sets the mods aside and puts them back).
 
-## What's in this folder
+**Download:** the newest `KhmerVoice_Manager.zip` is on the
+[Releases page](https://github.com/Khmer-Games/GTA-V-Mode/releases). Unzip it, run
+`KhmerVoiceManager.exe` and follow the Status page. Script Hook V is not included (its
+author doesn't allow sharing it): the Manager tells you where to get it.
+
+## What it does
+
+- **Khmer people:** pedestrians greet you, chat, panic, get angry and cry out in pain in
+  Khmer, with male and female voices, lip movement and distance-based volume. The
+  game's own English ambient lines nearby are muted. Press **T** to talk to someone.
+- **Khmer-script subtitles:** GTA V's fonts have no Khmer letters, so every line also shows
+  as a picture of the Khmer text (Koh Santepheap), above the romanized + English subtitle.
+- **Phone in Khmer:** Contacts has **Police 117**, **Ambulance 119** and **Fire 118** at the
+  end of the list (or dial them on the keypad). A Khmer operator answers, your character
+  explains in Khmer and help is sent. Story contacts that no game script answers reply in
+  Khmer, and story calls can be heard in Khmer through the live translator.
+- **Police & emergency:** police, ambulance and fire units (NumPad 1/2/3), patrols, and a
+  police duty mode with callouts, arrests, taking suspects to the station, traffic
+  checkpoints and tow trucks to the impound, with a Khmer dispatcher on the radio.
+- **Menu (Numpad \*):** god mode, money, weather and time, teleport, spawn cars (add-on cars
+  too), seatbelt, a digital speedometer, story-mission skip / replay tools, and every setting.
+- **Live translate (optional):** game subtitles spoken in Khmer by a local translator
+  (`live/khmerlive.py`; its models are not part of this repository).
+
+## KhmerVoice Manager
+
+| Page | What it does |
+|---|---|
+| Status | Checks the game, Script Hook V, ScriptHookVDotNet, BattlEye and the mod; installs / updates KhmerVoice |
+| Settings | Every `KhmerVoice.ini` setting, with switches |
+| Cars | Paste a gta5-mods.com car or paint job link: the Manager catches the download, checks it against the page's VirusTotal hash, finds the spawn name, adds it to the in-game Spawn menu, and installs it with ModDropV's installer (a separate free download) |
+| Voices | The voices that are installed |
+| GTA Online | Sets every mod aside for online play, and puts them back |
+
+The header switches the app between **ខ្មែរ / English** and **Dark / Light**.
+
+## Build from source
+
+Needs Visual Studio Build Tools (C# compiler) and .NET Framework 4.8.
+
+```powershell
+.\build.ps1 -Enhanced -Install      # the mod: dist\KhmerVoice.dll, installed into GTA V Enhanced\scripts (game closed)
+.\manager\build_manager.ps1         # the app: KhmerVoiceManager.exe
+.\manager\make_share_zip.ps1        # the release zip: dist\KhmerVoice_Manager.zip
+```
+
+`make_share_zip.ps1` also bundles ScriptHookVDotNet Enhanced (zlib licence) from
+`manager\loaders\ScriptHookVDotNet-Enhanced` — download it from
+github.com/Chiheb-Bacha/ScriptHookVDotNetEnhanced and unzip it there first.
+The DLL is compiled against the official ScriptHookVDotNet v3.6.0 API, so the same file
+loads on GTA V Legacy and Enhanced.
 
 | Path | What it is |
 |---|---|
 | `src/` | C# source of the mod |
-| `KhmerVoice/phrases.tsv` | All Khmer lines (Khmer, romanized, English), by category |
-| `KhmerVoice/voices/<voice>/` | Generated MP3s, 3 male + 3 female voice variants |
-| `tools/generate_voices.py` | Makes the MP3s from `phrases.tsv` (Microsoft Khmer neural TTS) |
-| `KhmerVoice.ini` | Settings (keys, volume, subtitles…) |
-| `build.ps1` | Builds `dist\KhmerVoice.dll` and can install everything |
-
-## 1. Install the script loaders (once)
-
-1. **ScriptHookV** (by Alexander Blade) — copy `ScriptHookV.dll` and `dinput8.dll`
-   into your GTA V folder
-   (`C:\Program Files (x86)\Steam\steamapps\common\Grand Theft Auto V`).
-   It must match your game version; after a game update wait for a new ScriptHookV.
-2. **ScriptHookVDotNet v3** (from its GitHub releases page) — copy
-   `ScriptHookVDotNet.asi`, `ScriptHookVDotNet2.dll`, `ScriptHookVDotNet3.dll`
-   into the same GTA V folder. Requires .NET Framework 4.8.
-3. Your game folder has BattlEye. In Steam: GTA V → Properties → Launch options →
-   add `-nobattleye`, then pick **Story Mode** only.
-
-## 2. Build and install the mod
-
-```powershell
-cd D:\GameMode
-.\build.ps1 -Install
-```
-
-This compiles `dist\KhmerVoice.dll` and copies into `GTA V\scripts\`:
-
-```
-scripts\KhmerVoice.dll
-scripts\KhmerVoice.ini
-scripts\KhmerVoice\phrases.tsv
-scripts\KhmerVoice\voices\male_a\greet_1.mp3 ...
-```
-
-(Different game folder? `.\build.ps1 -GtaDir "E:\Games\GTAV" -Install`.)
-
-## 3. Play
-
-| Key | Action |
-|---|---|
-| **T** | Talk to the nearest NPC (or the one you aim at). You greet them in Khmer, they answer. |
-| **F9** | Turn the mod on/off |
-
-Automatic reactions:
-
-- **Aim a gun at someone** → `កុំបាញ់ខ្ញុំ!` (Don't shoot me!), `ជួយផង!` (Help!)
-- **Bump into / hit someone with a car** → `មើលផ្លូវផង!` (Watch where you're going!)
-- **Hurt someone** → `អូយ!` / `ឈឺណាស់!`
-- **Fleeing NPCs** scream in Khmer
-- **Nearby NPCs chat** on their own every few seconds
-
-Change keys, volume, distances and subtitle mode in `scripts\KhmerVoice.ini`.
+| `KhmerVoice/phrases.tsv` | Every Khmer line (category, Khmer, romanized, English) |
+| `KhmerVoice/voices/<voice>/` | MP3s for 3 male + 3 female voices; `phone/` holds phone-line WAVs |
+| `KhmerVoice/text/` | The Khmer-script subtitle pictures |
+| `tools/generate_voices.py` | Makes the MP3s from `phrases.tsv` (Microsoft Khmer neural TTS, `pip install edge-tts`) |
+| `tools/make_phone_clips.py` | Makes the phone-line WAVs |
+| `tools/make_khmer_text.ps1` | Makes the subtitle pictures (needs the Koh Santepheap font and Edge or Chrome) |
+| `manager/` | KhmerVoice Manager (C# WinForms); `lang/km.tsv` holds its Khmer text, `fonts/` its OFL fonts |
+| `live/` | The optional live translator companion |
+| `KhmerVoice.ini` | Default settings |
 
 ## Add or change lines
 
-1. Edit `KhmerVoice/phrases.tsv` — one line per phrase:
-   `category<TAB>Khmer<TAB>romanized<TAB>English`.
-   Categories: `greet`, `chat`, `fear`, `angry`, `pain`, `thanks`.
-2. Regenerate the audio:
-   ```powershell
-   pip install edge-tts
-   python tools\generate_voices.py --force
-   ```
-3. Run `.\build.ps1 -Install` again (copies the new audio).
+1. Edit `KhmerVoice/phrases.tsv`: `category<TAB>Khmer<TAB>romanized<TAB>English`.
+2. `python tools\generate_voices.py`, `python tools\make_phone_clips.py` and
+   `powershell -File tools\make_khmer_text.ps1`.
+3. `.\build.ps1 -Enhanced -Install` again. In the game, **Insert** reloads the scripts.
 
-**Real voice actors:** record your own MP3s and save them with the same names
-(e.g. `voices\male_a\greet_3.mp3`). Add more voices by creating new folders whose
-name starts with `male_` or `female_`; the mod picks one per NPC by gender.
-
-## Limitations
-
-- GTA V's fonts can't draw Khmer script, so subtitles are romanized Khmer + English.
-- Only ambient pedestrian speech is replaced. Story mission cutscenes and phone calls
-  keep their original audio (that would need replacing the game's `.awc` audio
-  archives with OpenIV, which is a much larger project).
-- The voices come from text-to-speech; for the most natural result, record real voices.
+You can also record real voices: save MP3s with the same names (e.g.
+`voices\male_a\greet_3.mp3`), or add a folder whose name starts with `male_` or `female_`.
 
 ## Troubleshooting
 
-- Nothing happens: check `GTA V\ScriptHookVDotNet.log` for errors, and that
-  `scripts\KhmerVoice\voices\` contains the MP3 folders.
-- Game crashes on start right after an update: ScriptHookV is out of date for your
-  game version.
-- Press **Insert** in-game to reload all .NET scripts after changing the ini.
+- Nothing happens: check `ScriptHookVDotNet.log` in the game folder, and
+  `scripts\KhmerVoice\error.log`.
+- The game crashes on start right after a game update: Script Hook V is out of date for
+  your game version; wait for its author's update.
+- A car isn't in the Spawn menu: close GTA V and open the Manager's Cars page; it adds
+  entries it couldn't write while the game was running.

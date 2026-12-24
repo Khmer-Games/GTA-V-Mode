@@ -1,0 +1,299 @@
+# KhmerVoice Manager - Khmer text for the app (built into KhmerVoiceManager.exe).
+# One line per text: the English exactly as in the code, a TAB, then the Khmer. {0} {1} are filled in by the app.
+# Escapes: \n new line, \t tab, \\ backslash. Text without a line here shows in English.
+(developer build)	(កំណែសម្រាប់អ្នកអភិវឌ្ឍ)
+(developer)	(អ្នកអភិវឌ្ឍ)
+({0} core lines not made yet)	(ឃ្លាសំខាន់ៗចំនួន {0} មិនទាន់បានបង្កើតនៅឡើយ)
+.	។
+A file arrived: {0} - checking it…	មានឯកសារមកដល់៖ {0} - កំពុងពិនិត្យវា…
+A mods folder is already saved for GTA Online ({0}), so the game's mods folder stays. Press 'Put mods back' first, then remove again.	មានថត mods មួយត្រូវបានរក្សាទុកសម្រាប់ GTA Online រួចហើយ ({0}) ដូច្នេះថត mods របស់ហ្គេមនៅដដែល។ សូមចុច "ដាក់ម៉ូដវិញ" ជាមុនសិន រួចដកម៉ូដចេញម្តងទៀត។
+A task is still running. Stop it and close?	ការងារមួយកំពុងដំណើរការនៅឡើយ។ បញ្ឈប់វា ហើយបិទកម្មវិធីនេះឬ?
+Added setting {0}	បានបន្ថែមការកំណត់ {0}
+Added {0}, but its spawn name couldn't be found - check the car's page for it.	បានបន្ថែម {0} ប៉ុន្តែរកមិនឃើញឈ្មោះ spawn របស់វាទេ - សូមពិនិត្យមើលវានៅលើទំព័ររបស់ឡាន។
+Added {0}. Spawn name: {1}.	បានបន្ថែម {0}។ ឈ្មោះ spawn៖ {1}។
+All files	ឯកសារទាំងអស់
+Another task is still running.	ការងារមួយទៀតកំពុងដំណើរការនៅឡើយ។
+BattlEye off (needed for mods)	BattlEye បិទ (ចាំបាច់សម្រាប់ម៉ូដ)
+BattlEye still off	BattlEye នៅតែបិទ
+Busy with another car - one moment, then try again.	កំពុងរវល់ជាមួយឡានមួយទៀត - សូមរង់ចាំបន្តិច រួចសាកម្តងទៀត។
+Can't reach {0} - press 'Check again' or use Browse…	មិនអាចចូលទៅ {0} បានទេ - ចុច "ពិនិត្យឡើងវិញ" ឬចុច "រក"
+Car & add-on mods	ម៉ូដឡាន និងម៉ូដ Add-On
+Car mods	ម៉ូដឡាន
+Car page: {0}	ទំព័រឡាន៖ {0}
+Checking and unpacking {0}…	កំពុងពិនិត្យ និងពន្លា {0}…
+Clone voices - resume (dev, game closed)	ចម្លងសំឡេង - បន្ត (dev, បិទហ្គេម)
+Close the game before you install or change mods.	សូមបិទហ្គេមសិន មុនពេលដំឡើង ឬប្តូរម៉ូដ។
+Close {0} first - it keeps the mods folder open.	សូមបិទ {0} ជាមុនសិន - វាកំពុងបើកថត mods ទុក។
+Complete	ពេញលេញ
+Copied KhmerVoice.dll	បានចម្លង KhmerVoice.dll
+Copied KhmerVoice.ini	បានចម្លង KhmerVoice.ini
+Couldn't add the car to the Spawn menu: {0}	មិនអាចបន្ថែមឡានទៅម៉ឺនុយ Spawn បានទេ៖ {0}
+Couldn't add the car: {0}	មិនអាចបន្ថែមឡានបានទេ៖ {0}
+Couldn't create the backup folder {0}: {1}	មិនអាចបង្កើតថតបម្រុងទុក {0} បានទេ៖ {1}
+Couldn't find the car in this file: {0} of its files have names (Khmer, Russian, Chinese…) that Windows' unpacker can't read. Re-pack it as .zip, or install it straight with ModDropV.	រកមិនឃើញឡាននៅក្នុងឯកសារនេះទេ៖ ឯកសារចំនួន {0} នៅក្នុងវាមានឈ្មោះ (ខ្មែរ រុស្ស៊ី ចិន…) ដែលកម្មវិធីពន្លារបស់ Windows អានមិនបាន។ សូមខ្ចប់វាឡើងវិញជា .zip ឬដំឡើងវាដោយផ្ទាល់តាម ModDropV។
+Couldn't fully remove {0} - delete it by hand.	មិនអាចដក {0} ចេញទាំងស្រុងបានទេ - សូមលុបវាដោយដៃ។
+Couldn't install Script Hook V: {0}	មិនអាចដំឡើង Script Hook V បានទេ៖ {0}
+Couldn't move: {0}. Close any program using these files (or run this app as administrator) and press 'Remove mods' again.	មិនអាចផ្លាស់ទីបានទេ៖ {0}។ សូមបិទកម្មវិធីណាដែលកំពុងប្រើឯកសារទាំងនេះ (ឬបើកកម្មវិធីនេះជា administrator) ហើយចុច "ដកម៉ូដចេញ" ម្តងទៀត។
+Couldn't open ModDropV: {0}	មិនអាចបើក ModDropV បានទេ៖ {0}
+Couldn't put back: {0}. Close any program using these files and press 'Put mods back' again.	មិនអាចដាក់មកវិញបានទេ៖ {0}។ សូមបិទកម្មវិធីណាដែលកំពុងប្រើឯកសារទាំងនេះ ហើយចុច "ដាក់ម៉ូដវិញ" ម្តងទៀត។
+Couldn't read it: {0}	មិនអាចអានវាបានទេ៖ {0}
+Couldn't read the archive	មិនអាចអានឯកសារបង្ហាប់បានទេ
+Couldn't read the page ({0}). The file will be recognised by where it came from.	មិនអាចអានទំព័របានទេ ({0})។ កម្មវិធីនេះនឹងស្គាល់ឯកសារតាមកន្លែងដែលវាត្រូវបានទាញយកមក។
+Couldn't restore all mods: {0} - the rest is still in {1}	មិនអាចដាក់ម៉ូដទាំងអស់មកវិញបានទេ៖ {0} - អ្វីដែលនៅសល់ នៅក្នុង {1} នៅឡើយ
+Couldn't save settings: {0}	មិនអាចរក្សាទុកការកំណត់បានទេ៖ {0}
+Couldn't start the game: {0}	មិនអាចចាប់ផ្តើមហ្គេមបានទេ៖ {0}
+Couldn't start the task: {0}	មិនអាចចាប់ផ្តើមការងារបានទេ៖ {0}
+Couldn't take {0} out of the Spawn menu or note it for later (the drive may be full or locked), so it stays in your Cars list. Try Remove again.	មិនអាចដក {0} ចេញពីម៉ឺនុយ Spawn ឬកត់ទុកដើម្បីធ្វើពេលក្រោយបានទេ (ដ្រាយអាចពេញ ឬត្រូវបានចាក់សោ) ដូច្នេះវានៅតែស្ថិតក្នុងបញ្ជីឡានរបស់អ្នក។ សូមចុច "ដកចេញ" ម្តងទៀត។
+Couldn't unpack it	មិនអាចពន្លាវាបានទេ
+Couldn't unpack it: {0}	មិនអាចពន្លាវាបានទេ៖ {0}
+Couldn't update the Spawn menu in {0} now ({1}); the Manager will do it later.	ឥឡូវនេះមិនអាចធ្វើបច្ចុប្បន្នភាពម៉ឺនុយ Spawn នៅក្នុង {0} បានទេ ({1})។ កម្មវិធីនេះនឹងធ្វើវានៅពេលក្រោយ។
+Couldn't write args.txt: {0} - run this app as administrator and try again.	មិនអាចសរសេរ args.txt បានទេ៖ {0} - សូមបើកកម្មវិធីនេះជា administrator ហើយសាកម្តងទៀត។
+Don't play GTA Online yet. {0}: {1}	សូមកុំលេង GTA Online សិន។ {0}៖ {1}
+Each voice is a set of recorded Khmer lines. The game uses a voice once all its core lines are there.	សំឡេងនីមួយៗ គឺជាសំណុំឃ្លាសំឡេងខ្មែរដែលបានថតទុក។ ហ្គេមប្រើសំឡេងមួយ នៅពេលឃ្លាសំខាន់ៗរបស់វាមានគ្រប់។
+Enhanced format	ទម្រង់ Enhanced
+Example: https://www.gta5-mods.com/vehicles/jetour-t2-2024-add-on-fivem-tuning-debadged	ឧទាហរណ៍៖ https://www.gta5-mods.com/vehicles/jetour-t2-2024-add-on-fivem-tuning-debadged
+Extra loader	កម្មវិធីផ្ទុកដែលលើស
+Fill missing Microsoft clips (dev)	បំពេញឃ្លាសំឡេង Microsoft ដែលខ្វះ (dev)
+For GTA V Enhanced you need a Script Hook V version that lists the Enhanced edition.	សម្រាប់ GTA V Enhanced អ្នកត្រូវការកំណែ Script Hook V ដែលបញ្ជាក់ថាគាំទ្រកំណែ Enhanced។
+GTA V folder	ថត GTA V
+GTA V is already running.	GTA V កំពុងដំណើរការរួចហើយ។
+GTA V wasn't found automatically. Use Browse… to pick the folder that has GTA5.exe or GTA5_Enhanced.exe.	រកមិនឃើញ GTA V ដោយស្វ័យប្រវត្តិទេ។ ចុច "រក" ដើម្បីជ្រើសថតដែលមាន GTA5.exe ឬ GTA5_Enhanced.exe។
+Game folder	ថតហ្គេម
+Game running	ហ្គេមកំពុងដំណើរការ
+If ModDropV asks which version, pick Add-On.	បើ ModDropV សួរថាយកកំណែណា សូមជ្រើស Add-On។
+If ModDropV asks which version, pick FiveM.	បើ ModDropV សួរថាយកកំណែណា សូមជ្រើស FiveM។
+In the game: {0}	មាននៅក្នុងហ្គេម៖ {0}
+Incomplete (missing {0}) - 'Install / update KhmerVoice' repairs it	មិនពេញលេញ (ខ្វះ {0}) - ប៊ូតុង "ដំឡើងម៉ូដ" នឹងជួសជុលវា
+Install KhmerVoice first (or put the mods back if they're set aside for GTA Online); then the car can be added to the in-game Spawn menu.	សូមដំឡើង KhmerVoice ជាមុនសិន (ឬដាក់ម៉ូដវិញ ប្រសិនបើវាត្រូវបានដកចេញសម្រាប់ GTA Online)។ បន្ទាប់មកទើបអាចបន្ថែមឡានទៅម៉ឺនុយ Spawn ក្នុងហ្គេមបាន។
+Install KhmerVoice first - its settings file is created by the install.	សូមដំឡើង KhmerVoice ជាមុនសិន - ឯកសារការកំណត់របស់វាត្រូវបានបង្កើតពេលដំឡើង។
+Install failed: {0}	ការដំឡើងបរាជ័យ៖ {0}
+Installed ScriptHookV.dll and {0} (nothing else from the zip)	បានដំឡើង ScriptHookV.dll និង {0} (មិនយកអ្វីផ្សេងពីឯកសារ zip ទេ)
+Installed ScriptHookVDotNet Enhanced {0}	បានដំឡើង ScriptHookVDotNet Enhanced {0}
+Installed {0}	បានដំឡើង {0}
+It's in the game's Spawn menu ({0}) once installed.	វានឹងមាននៅក្នុងម៉ឺនុយ Spawn របស់ហ្គេម ({0}) នៅពេលដំឡើងរួច។
+It's in the game's Spawn menu ({0}).	វាមាននៅក្នុងម៉ឺនុយ Spawn របស់ហ្គេម ({0})។
+Kept the game's mods folder. Your saved one is now {0} (the game doesn't load it).	បានទុកថត mods របស់ហ្គេម។ ថតដែលអ្នកបានរក្សាទុកឥឡូវនៅ {0} (ហ្គេមមិនផ្ទុកវាទេ)។
+Kept the newer {0} already in the game folder	បានទុក {0} ដែលថ្មីជាង និងមាននៅក្នុងថតហ្គេមរួចហើយ
+Kept the saved {0} (the backup's copy is newer or holds your settings)	បានទុក {0} ដែលនៅក្នុងកន្លែងបម្រុងទុកដដែល (ច្បាប់ចម្លងបម្រុងទុកថ្មីជាង ឬមានការកំណត់របស់អ្នក)
+KhmerVoice installed into {0}	បានដំឡើង KhmerVoice ទៅក្នុង {0}
+KhmerVoice mod	ម៉ូដ KhmerVoice
+KhmerVoice.dll is missing next to this app: {0}	រកមិនឃើញ KhmerVoice.dll នៅក្បែរកម្មវិធីនេះទេ៖ {0}
+Live translator	កម្មវិធីបកប្រែផ្ទាល់
+Manual	ជ្រើសដោយដៃ
+Missing {0} - download the zip from the website, then 'Install Script Hook V from zip…'	ខ្វះ {0} - ទាញយកឯកសារ zip ពីគេហទំព័រ រួចចុច "ដំឡើង Script Hook V"
+ModDropV is opening (the first start takes about a minute). Drag {0} from the Explorer window into ModDropV, then press Install into GTA V.	ModDropV កំពុងបើក (ការបើកលើកដំបូងចំណាយពេលប្រហែលមួយនាទី)។ អូស {0} ពីផ្ទាំង Explorer ចូលទៅក្នុង ModDropV រួចចុច "Install into GTA V"។
+Mods are already removed for GTA Online.	ម៉ូដត្រូវបានដកចេញសម្រាប់ GTA Online រួចហើយ។
+Mods folder in the game	ថត mods នៅក្នុងហ្គេម
+Mods removed for GTA Online	បានដកម៉ូដចេញសម្រាប់ GTA Online
+Move these out of the game folder for GTA Online?\r\n\r\n{0}\r\n\r\nThey go to:\r\n{1}	ផ្លាស់ទីឯកសារទាំងនេះចេញពីថតហ្គេម សម្រាប់ GTA Online ឬ?\r\n\r\n{0}\r\n\r\nវានឹងទៅកាន់៖\r\n{1}
+Moved the mods folder (add-on cars) to {0}	បានផ្លាស់ទីថត mods (ឡានបន្ថែម) ទៅ {0}
+Moved {0} mod item(s) out of the game folder. Backup: {1}	បានផ្លាស់ទីម៉ូដចំនួន {0} ចេញពីថតហ្គេម។ កន្លែងបម្រុងទុក៖ {1}
+No	ទេ
+No GTA Online backup found for this game.	រកមិនឃើញកន្លែងបម្រុងទុកសម្រាប់ GTA Online របស់ហ្គេមនេះទេ។
+No mod files found in the game folder.	រកមិនឃើញឯកសារម៉ូដនៅក្នុងថតហ្គេមទេ។
+No mod log yet.	មិនទាន់មានកំណត់ហេតុម៉ូដនៅឡើយទេ។
+No place to move {0}	គ្មានកន្លែងសម្រាប់ផ្លាស់ទី {0} ទេ
+No voices found next to this app. Unzip the whole KhmerVoice_Manager folder, then press Check again.	រកមិនឃើញសំឡេងនៅក្បែរកម្មវិធីនេះទេ។ សូមពន្លាថត KhmerVoice_Manager ទាំងមូល រួចចុច "ពិនិត្យឡើងវិញ"។
+Not found - use Browse…	រកមិនឃើញ - ចុច "រក"
+Not in the game	មិនមាននៅក្នុងហ្គេម
+Not installed - 'Install / update KhmerVoice' installs it	មិនទាន់ដំឡើង - ប៊ូតុង "ដំឡើងម៉ូដ" នឹងដំឡើងវា
+Not installed - press 'Install / update KhmerVoice'	មិនទាន់ដំឡើង - ចុច "ដំឡើងម៉ូដ"
+Not ready: {0} core lines missing	មិនទាន់រួចរាល់៖ ខ្វះឃ្លាសំខាន់ៗចំនួន {0}
+Not running (starts from the in-game menu)	មិនកំពុងដំណើរការ (បើកពីម៉ឺនុយក្នុងហ្គេម)
+Note: it is inside the game folder - uninstalling or reinstalling the game would delete it.	ចំណាំ៖ វានៅក្នុងថតហ្គេម - បើលុប ឬដំឡើងហ្គេមឡើងវិញ វានឹងត្រូវលុបចោល។
+Official version - Enhanced needs ScriptHookVDotNet Enhanced ('Install / update KhmerVoice' installs it)	កំណែផ្លូវការ - Enhanced ត្រូវការ ScriptHookVDotNet Enhanced (ប៊ូតុង "ដំឡើងម៉ូដ" នឹងដំឡើងវា)
+Open error log	បើកកំណត់ហេតុកំហុស
+Open game folder	បើកថតហ្គេម
+Open page	បើកទំព័រ
+Opened ModDropV for {0}. The file is selected in Explorer and its path is on the clipboard.	បានបើក ModDropV សម្រាប់ {0}។ ឯកសារត្រូវបានជ្រើសនៅក្នុង Explorer ហើយផ្លូវរបស់វាត្រូវបានចម្លងទុករួចហើយ។
+Paste a car link from gta5-mods.com	បិទភ្ជាប់តំណឡានពី gta5-mods.com
+Pick a car mod you downloaded	ជ្រើសម៉ូដឡានដែលអ្នកបានទាញយក
+Pick the GTA V folder (it has GTA5.exe or GTA5_Enhanced.exe)	ជ្រើសថត GTA V (ថតដែលមាន GTA5.exe ឬ GTA5_Enhanced.exe)
+Pick the Script Hook V zip you downloaded from dev-c.com	ជ្រើសឯកសារ zip របស់ Script Hook V ដែលអ្នកបានទាញយកពី dev-c.com
+Press 'Put mods back' on the GTA Online tab to play Story Mode with mods again.	ចុច "ដាក់ម៉ូដវិញ" នៅទំព័រ "លេងអនឡាញ" ដើម្បីលេង Story Mode ជាមួយម៉ូដម្តងទៀត។
+Press Browse… and pick the folder that has GTA5_Enhanced.exe or GTA5.exe.	ចុច "រក" ហើយជ្រើសថតដែលមាន GTA5_Enhanced.exe ឬ GTA5.exe។
+Programs	កម្មវិធី
+Put back {0} mod item(s). BattlEye must be off for Story Mode mods (args.txt does that).	បានដាក់ម៉ូដចំនួន {0} មកវិញ។ BattlEye ត្រូវតែបិទសម្រាប់ម៉ូដ Story Mode (args.txt ធ្វើការនេះ)។
+Put the mods folder (add-on cars) back.	បានដាក់ថត mods (ឡានបន្ថែម) មកវិញ។
+Put your saved mods folder back. The other one is now {0} (the game doesn't load it).	បានដាក់ថត mods ដែលអ្នកបានរក្សាទុកមកវិញ។ ថតមួយទៀតឥឡូវនៅ {0} (ហ្គេមមិនផ្ទុកវាទេ)។
+Reading the car's page…	កំពុងអានទំព័ររបស់ឡាន…
+Rebuild mod	បង្កើតម៉ូដឡើងវិញ
+Remove	ដកចេញ
+Remove mods moves Script Hook V, every .asi plugin with its settings, ScriptHookVDotNet, the scripts folder, the mods folder with your add-on cars, and the mod logs into a safe backup (%LOCALAPPDATA%\\KhmerVoiceManager). When the game is on another drive, the mods folder is set aside next to the game folder instead. It also takes -nobattleye out of args.txt and commandline.txt. Put mods back restores everything and never replaces anything newer.	ប៊ូតុង "ដកម៉ូដចេញ" ផ្លាស់ទី Script Hook V, កម្មវិធីជំនួយ .asi នីមួយៗ រួមទាំងការកំណត់របស់វា, ScriptHookVDotNet, ថត scripts, ថត mods ដែលមានឡានបន្ថែមរបស់អ្នក និងកំណត់ហេតុរបស់ម៉ូដ ទៅទុកក្នុងកន្លែងបម្រុងទុកដែលមានសុវត្ថិភាព (%LOCALAPPDATA%\\KhmerVoiceManager)។ បើហ្គេមនៅលើដ្រាយផ្សេង ថត mods នឹងត្រូវដាក់ដោយឡែកនៅក្បែរថតហ្គេមជំនួសវិញ។ វាក៏ដក -nobattleye ចេញពី args.txt និង commandline.txt ផងដែរ។ ប៊ូតុង "ដាក់ម៉ូដវិញ" ដាក់អ្វីៗទាំងអស់មកវិញ ហើយមិនដែលជំនួសឯកសារណាដែលថ្មីជាងនោះទេ។
+Remove {0} from your Cars list?\r\n\r\nThis doesn't take it out of the game - use ModDropV's Library for that.	តើចង់ដក {0} ចេញពីបញ្ជីឡានរបស់អ្នកមែនទេ?\r\n\r\nការនេះមិនដកវាចេញពីហ្គេមទេ - ដើម្បីដកវាចេញពីហ្គេម សូមប្រើ Library របស់ ModDropV។
+Removed {0} from your Cars list.	បានដក {0} ចេញពីបញ្ជីឡានរបស់អ្នកហើយ។
+Replacement	ម៉ូដជំនួស
+Replaces the game's own {0}.	ជំនួសឡាន {0} ដែលមានស្រាប់ក្នុងហ្គេម។
+Running	កំពុងដំណើរការ
+Saved into KhmerVoice.ini in the game's scripts folder.	ការកំណត់ត្រូវបានរក្សាទុកក្នុង KhmerVoice.ini នៅក្នុងថត scripts របស់ហ្គេម។
+Saved mods from a moved game	ម៉ូដដែលបានរក្សាទុកពីហ្គេមដែលបានផ្លាស់ទី
+Script Hook V website	គេហទំព័រ Script Hook V
+ScriptHookVDotNet Enhanced isn't (fully) bundled with this app - download it from github.com/Chiheb-Bacha/ScriptHookVDotNetEnhanced.	ScriptHookVDotNet Enhanced មិនមានមកជាមួយកម្មវិធីនេះ ឬមានមិនគ្រប់ទេ - សូមទាញយកវាពី github.com/Chiheb-Bacha/ScriptHookVDotNetEnhanced ។
+ScriptHookVDotNet OK: {0}	ScriptHookVDotNet ដំណើរការល្អ៖ {0}
+Set-aside mods folders	ថត mods ដែលដាក់ដោយឡែក
+Show file	បង្ហាញឯកសារ
+Spawn menu: added {0}. In the game, press Insert to reload.	ម៉ឺនុយ Spawn៖ បានបន្ថែម {0}។ នៅក្នុងហ្គេម សូមចុច Insert ដើម្បីផ្ទុកឡើងវិញ។
+Spawn name: unknown	ឈ្មោះ spawn៖ មិនស្គាល់
+Spawn name: {0}	ឈ្មោះ spawn៖ {0}
+Start GTA V and choose Story Mode. In the game, {0} opens the KhmerVoice menu.	ចាប់ផ្តើមហ្គេម ហើយជ្រើស Story Mode។ នៅក្នុងហ្គេម ចុច {0} ដើម្បីបើកម៉ឺនុយ KhmerVoice។
+Started: {0} {1}	បានចាប់ផ្តើម៖ {0} {1}
+Starting GTA V {0} - choose Story Mode.	កំពុងចាប់ផ្តើម GTA V {0} - សូមជ្រើស Story Mode។
+Still in the backup: {0}  -  {1}	នៅក្នុងកន្លែងបម្រុងទុកនៅឡើយ៖ {0}  -  {1}
+Still in the game folder	នៅក្នុងថតហ្គេមនៅឡើយ
+Stop task	បញ្ឈប់ការងារ
+Stopped waiting for the download.	បានឈប់រង់ចាំការទាញយកហើយ។
+Stopped waiting: no download arrived in 30 minutes. Press Get car to try again, or use Import a file…	បានឈប់រង់ចាំ៖ គ្មានឯកសារទាញយកណាមកដល់ក្នុងរយៈពេល 30 នាទីទេ។ ចុច "យកឡាន" ដើម្បីសាកម្តងទៀត ឬប្រើ "ជ្រើសឯកសារ"។
+Task finished (exit code {0}).	ការងារបានបញ្ចប់ (exit code {0})។
+That file isn't this car - still waiting for the download…	ឯកសារនោះមិនមែនជាឡាននេះទេ - នៅតែរង់ចាំការទាញយក…
+That folder doesn't contain GTA5.exe or GTA5_Enhanced.exe.	ថតនោះគ្មាន GTA5.exe ឬ GTA5_Enhanced.exe ទេ។
+That isn't a gta5-mods.com car link. Open the car's page in your browser and copy its address - it starts with https://www.gta5-mods.com/vehicles/	នោះមិនមែនជាតំណឡានពី gta5-mods.com ទេ។ សូមបើកទំព័ររបស់ឡាននៅក្នុងកម្មវិធីរុករក ហើយចម្លងអាសយដ្ឋានរបស់វា - វាចាប់ផ្តើមដោយ https://www.gta5-mods.com/vehicles/
+That's an older version of this car - still waiting for the current one…	នោះជាកំណែចាស់នៃឡាននេះ - នៅតែរង់ចាំកំណែបច្ចុប្បន្ន…
+The Manager opens car mods packed as .zip, .rar or .7z - this is a {0}.	កម្មវិធីនេះបើកម៉ូដឡានដែលខ្ចប់ជា .zip, .rar ឬ .7z - នេះជា {0}។
+The archive has a file that points outside its folder - not unpacked.	ឯកសារបង្ហាប់មានឯកសារដែលចង្អុលទៅក្រៅថតរបស់វា - មិនបានពន្លាទេ។
+The archive has a file with a very long path - not unpacked.	ឯកសារបង្ហាប់មានឯកសារដែលមានផ្លូវ (path) វែងខ្លាំង - មិនបានពន្លាទេ។
+The archive has a special file in it - not unpacked.	ឯកសារបង្ហាប់មានឯកសារពិសេសនៅខាងក្នុង - មិនបានពន្លាទេ។
+The archive has an entry the Manager can't check - not unpacked.	ឯកសារបង្ហាប់មានធាតុមួយដែលកម្មវិធីនេះមិនអាចពិនិត្យបាន - មិនបានពន្លាទេ។
+The archive has links in it - not unpacked.	ឯកសារបង្ហាប់មានតំណ (link) នៅខាងក្នុង - មិនបានពន្លាទេ។
+The archive has links in it - stopped.	ឯកសារបង្ហាប់មានតំណ (link) នៅខាងក្នុង - បានបញ្ឈប់។
+The archive has too many files ({0}) - not unpacked.	ឯកសារបង្ហាប់មានឯកសារច្រើនពេក ({0}) - មិនបានពន្លាទេ។
+The archive has too many files - not unpacked.	ឯកសារបង្ហាប់មានឯកសារច្រើនពេក - មិនបានពន្លាទេ។
+The archive has too many files - stopped.	ឯកសារបង្ហាប់មានឯកសារច្រើនពេក - បានបញ្ឈប់។
+The archive is damaged (or its contents are password-protected), so the Manager can't open it. Download it again.	ឯកសារបង្ហាប់ខូច (ឬខ្លឹមសារខាងក្នុងមានពាក្យសម្ងាត់ការពារ) ដូច្នេះកម្មវិធីនេះមិនអាចបើកវាបានទេ។ សូមទាញយកវាម្តងទៀត។
+The archive needs too much memory to open - not unpacked.	ឯកសារបង្ហាប់ត្រូវការអង្គចងចាំ (memory) ច្រើនពេកដើម្បីបើក - មិនបានពន្លាទេ។
+The archive needs {0} MB to unpack - more than is free on drive {1} (keeping 2 GB free).	ឯកសារបង្ហាប់ត្រូវការ {0} MB ដើម្បីពន្លា - លើសទំហំទំនេរលើដ្រាយ {1} (ដោយទុកទំនេរ 2 GB)។
+The archive unpacks to more than is allowed - not unpacked.	ឯកសារបង្ហាប់ពន្លាចេញលើសពីកម្រិតដែលអនុញ្ញាត - មិនបានពន្លាទេ។
+The archive unpacks to more than is allowed or free on the drive - stopped.	ឯកសារបង្ហាប់ពន្លាចេញលើសពីកម្រិតដែលអនុញ្ញាត ឬលើសទំហំទំនេរលើដ្រាយ - បានបញ្ឈប់។
+The archive unpacks to more than it says - not unpacked.	ឯកសារបង្ហាប់ពន្លាចេញធំជាងទំហំដែលវាបានបញ្ជាក់ - មិនបានពន្លាទេ។
+The archive would need {0} MB to unpack - more than allowed or free on the drive.	ឯកសារបង្ហាប់នឹងត្រូវការ {0} MB ដើម្បីពន្លា - លើសពីកម្រិតដែលអនុញ្ញាត ឬលើសទំហំទំនេរលើដ្រាយ។
+The archive would unpack to more than {0} GB - not unpacked.	ឯកសារបង្ហាប់នឹងពន្លាចេញលើសពី {0} GB - មិនបានពន្លាទេ។
+The car's file is missing from the Cars folder; remove it and add it again.	ឯកសាររបស់ឡានបាត់ពីថត Cars។ សូមដកវាចេញ ហើយបន្ថែមវាម្តងទៀត។
+The file {0} is read-only.	ឯកសារ {0} អាចអានបានតែប៉ុណ្ណោះ (read-only)។
+The game already has a mods folder ({0} add-on pack(s)).\r\nYour saved mods folder has {1} add-on pack(s).\r\n\r\nYes = use your saved one\r\nNo = keep the one in the game\r\n\r\nThe other one is set aside next to the game folder ("{2} - {3}<date>"). Nothing is deleted.	ហ្គេមមានថត mods រួចហើយ (កញ្ចប់ Add-On ចំនួន {0})។\r\nថត mods ដែលអ្នកបានរក្សាទុកមានកញ្ចប់ Add-On ចំនួន {1}។\r\n\r\nYes = ប្រើថតដែលអ្នកបានរក្សាទុក\r\nNo = ទុកថតដែលមាននៅក្នុងហ្គេម\r\n\r\nថតមួយទៀតនឹងត្រូវដាក់ដោយឡែកនៅក្បែរថតហ្គេម ("{2} - {3}<កាលបរិច្ឆេទ>")។ គ្មានអ្វីត្រូវបានលុបទេ។
+The mods folder (your add-on cars) goes to:\r\n{0}	ថត mods (ឡានបន្ថែមរបស់អ្នក) នឹងទៅកាន់៖\r\n{0}
+The pack is encrypted, so its spawn name can't be read here.	កញ្ចប់នេះត្រូវបានអ៊ិនគ្រីប ដូច្នេះមិនអាចអានឈ្មោះ spawn របស់វានៅទីនេះបានទេ។
+The spawn name is a guess - check the car's page.	ឈ្មោះ spawn នេះគ្រាន់តែជាការស្មាន - សូមពិនិត្យមើលទំព័ររបស់ឡាន។
+There isn't enough free space on drive {0} to check this car (keep at least 2 GB free).	ដ្រាយ {0} មិនមានទំហំទំនេរគ្រប់គ្រាន់ដើម្បីពិនិត្យឡាននេះទេ (សូមទុកទំហំទំនេរយ៉ាងហោចណាស់ 2 GB)។
+This RAR uses a feature Windows can't read (a recovery record, or an old solid RAR). Re-save it as .zip or .7z, or install it straight with ModDropV.	RAR នេះប្រើមុខងារដែល Windows មិនអាចអានបាន (recovery record ឬ solid RAR ចាស់)។ សូមរក្សាទុកវាឡើងវិញជា .zip ឬ .7z ឬដំឡើងវាដោយផ្ទាល់តាម ModDropV។
+This app has a newer KhmerVoice - press 'Install / update KhmerVoice'	កម្មវិធីនេះមាន KhmerVoice ថ្មីជាង - ចុច "ដំឡើងម៉ូដ"
+This app is inside the game folder. Move the KhmerVoice_Manager folder somewhere else (e.g. Desktop) first.	កម្មវិធីនេះនៅក្នុងថតហ្គេម។ សូមផ្លាស់ទីថត KhmerVoice_Manager ទៅកន្លែងផ្សេង (ឧ. Desktop) ជាមុនសិន។
+This archive is password-protected, so the Manager can't open it.	ឯកសារបង្ហាប់នេះមានពាក្យសម្ងាត់ការពារ ដូច្នេះកម្មវិធីនេះមិនអាចបើកវាបានទេ។
+This backup came from\r\n{0}\r\nPut it into\r\n{1} anyway?	កន្លែងបម្រុងទុកនេះមកពី\r\n{0}\r\nនៅតែដាក់វាចូលទៅក្នុង\r\n{1} ឬ?
+This file doesn't look like a car mod: no dlc.rpf, no FiveM folder and no .yft model files.	ឯកសារនេះមើលទៅមិនដូចម៉ូដឡានទេ៖ គ្មាន dlc.rpf គ្មានថត FiveM និងគ្មានឯកសារម៉ូដែល .yft ទេ។
+This file doesn't match the car's page (different fingerprint), so it wasn't added.	ឯកសារនេះមិនត្រូវនឹងទំព័ររបស់ឡានទេ (ស្នាមសម្គាល់ឯកសារខុសគ្នា) ដូច្នេះវាមិនត្រូវបានបន្ថែមទេ។
+This file is a self-extracting program, not a plain archive - the Manager never runs or unpacks those. Download the .rar, .zip or .7z version.	ឯកសារនេះជាកម្មវិធីពន្លាខ្លួនឯង មិនមែនជាឯកសារបង្ហាប់ធម្មតាទេ - កម្មវិធីនេះមិនដែលដំណើរការ ឬពន្លាឯកសារបែបនេះទេ។ សូមទាញយកកំណែ .rar, .zip ឬ .7z វិញ។
+This is one part of a multi-part RAR. Join the parts first (open part 1 in WinRAR and save it as one .rar, .zip or .7z).	នេះគ្រាន់តែជាផ្នែកមួយនៃ RAR ដែលបំបែកជាច្រើនផ្នែក។ សូមភ្ជាប់ផ្នែកទាំងអស់ជាមុនសិន (បើកផ្នែកទី 1 ក្នុង WinRAR ហើយរក្សាទុកវាជា .rar, .zip ឬ .7z តែមួយ)។
+This zip doesn't contain ScriptHookV.dll and {0}.	ឯកសារ zip នេះគ្មាន ScriptHookV.dll និង {0} ទេ។
+To put it in the game, press Install with ModDropV.	ដើម្បីដាក់វាចូលហ្គេម សូមចុច "ដំឡើងតាម ModDropV"។
+Too old (v3 API {0}) - 'Install / update KhmerVoice' replaces it	ចាស់ពេក (v3 API {0}) - ប៊ូតុង "ដំឡើងម៉ូដ" នឹងដាក់កំណែថ្មីជំនួស
+Turn BattlEye off in the Rockstar Games Launcher, or add args.txt when installing Script Hook V	បិទ BattlEye នៅក្នុង Rockstar Games Launcher ឬបន្ថែម args.txt ពេលដំឡើង Script Hook V
+Turn BattlEye off with args.txt (-nobattleye)?\r\nMods can't load while BattlEye is on. The GTA Online page removes it again before GTA Online.	បិទ BattlEye ដោយប្រើ args.txt (-nobattleye) ឬ?\r\nម៉ូដមិនអាចដំណើរការបានទេ ពេល BattlEye បើក។ ទំព័រ "លេងអនឡាញ" នឹងដកវាចេញវិញ មុនលេង GTA Online។
+Turn BattlEye off with args.txt (-nobattleye)?\r\nMods can't load while BattlEye is on. The GTA Online tab removes it again before GTA Online.	បិទ BattlEye ដោយប្រើ args.txt (-nobattleye) ឬ?\r\nម៉ូដមិនអាចដំណើរការបានទេ ពេល BattlEye បើក។ ទំព័រ "លេងអនឡាញ" នឹងដកវាចេញវិញ មុនលេង GTA Online។
+Turn BattlEye on in the Rockstar Games Launcher, then play online. Put the mods back for Story Mode.	បើក BattlEye វិញនៅក្នុង Rockstar Games Launcher រួចលេងអនឡាញ។ ពេលចង់លេង Story Mode សូមដាក់ម៉ូដវិញ។
+Unpacking took longer than {0} minutes - stopped.	ការពន្លាចំណាយពេលលើសពី {0} នាទី - បានបញ្ឈប់។
+Update available	មានកំណែថ្មី
+Voice cloning isn't set up on this PC (.venv-voice missing).	ការចម្លងសំឡេង (voice cloning) មិនទាន់បានរៀបចំនៅលើកុំព្យូទ័រនេះទេ (ខ្វះ .venv-voice)។
+Voice {0}: {1} clips	សំឡេង {0}៖ ឃ្លាសំឡេងចំនួន {1}
+WARNING - still in the game folder, remove before GTA Online: {0}	ប្រយ័ត្ន - នៅក្នុងថតហ្គេមនៅឡើយ សូមដកចេញមុនលេង GTA Online៖ {0}
+WARNING - your saved mods folder was recorded at {0} but isn't there now. Look for it (or a '{1}' folder) and name it 'mods' in the game folder.	ប្រយ័ត្ន - ថត mods ដែលអ្នកបានរក្សាទុកត្រូវបានកត់ទុកថានៅ {0} ប៉ុន្តែឥឡូវមិននៅទីនោះទេ។ សូមរកវា (ឬថត '{1}') ហើយដាក់ឈ្មោះវាថា 'mods' នៅក្នុងថតហ្គេម។
+Where is ModDropV.exe?	តើ ModDropV.exe នៅឯណា?
+Windows blocked writing to the game folder. Right-click KhmerVoiceManager.exe > Run as administrator, then try again.	Windows មិនអនុញ្ញាតឲ្យសរសេរចូលថតហ្គេមទេ។ ចុចកណ្តុរស្តាំលើ KhmerVoiceManager.exe > Run as administrator រួចសាកម្តងទៀត។
+Windows blocked writing to the game folder. Run this app as administrator and try again.	Windows មិនអនុញ្ញាតឲ្យសរសេរចូលថតហ្គេមទេ។ សូមបើកកម្មវិធីនេះជា administrator ហើយសាកម្តងទៀត។
+Windows' tar.exe wasn't found, so .rar and .7z files can't be unpacked here (it comes with Windows 10 1803 and newer).	រកមិនឃើញ tar.exe របស់ Windows ទេ ដូច្នេះមិនអាចពន្លាឯកសារ .rar និង .7z នៅទីនេះបានទេ (វាមានភ្ជាប់មកជាមួយ Windows 10 1803 និងថ្មីជាងនេះ)។
+Yes - close it before installing	មែន - សូមបិទហ្គេមមុនពេលដំឡើង
+Your Downloads has an older version of this car - download the new one.	នៅក្នុង Downloads របស់អ្នកមានកំណែចាស់នៃឡាននេះ - សូមទាញយកកំណែថ្មី។
+Your add-on cars are saved for GTA Online and a new mods folder appeared - press 'Put mods back' to choose which to keep	ឡានបន្ថែមរបស់អ្នកត្រូវបានរក្សាទុកសម្រាប់ GTA Online ហើយមានថត mods ថ្មីមួយលេចឡើង - ចុច "ដាក់ម៉ូដវិញ" ដើម្បីជ្រើសថតដែលត្រូវទុក
+Your mods are in an older backup ({0}). Press 'Put mods back' first.	ម៉ូដរបស់អ្នកនៅក្នុងកន្លែងបម្រុងទុកចាស់ ({0})។ សូមចុច "ដាក់ម៉ូដវិញ" ជាមុនសិន។
+Your mods are in the GTA Online backup - press 'Put mods back' (GTA Online tab) first.	ម៉ូដរបស់អ្នកនៅក្នុងកន្លែងបម្រុងទុកសម្រាប់ GTA Online - សូមចុច "ដាក់ម៉ូដវិញ" (ទំព័រ "លេងអនឡាញ") ជាមុនសិន។
+Your mods were saved from {0} - press 'Put mods back' (GTA Online tab) to put them here	ម៉ូដរបស់អ្នកត្រូវបានរក្សាទុកពី {0} - ចុច "ដាក់ម៉ូដវិញ" (ទំព័រ "លេងអនឡាញ") ដើម្បីដាក់វានៅទីនេះ
+Your saved add-on cars are on another drive: {0}. Move that folder into {1} yourself and name it 'mods' (or move the game back), then press 'Put mods back' again.	ឡានបន្ថែមដែលអ្នកបានរក្សាទុកនៅលើដ្រាយផ្សេង៖ {0}។ សូមផ្លាស់ទីថតនោះចូលទៅក្នុង {1} ដោយខ្លួនឯង ហើយដាក់ឈ្មោះវាថា 'mods' (ឬផ្លាស់ទីហ្គេមត្រឡប់ទៅកន្លែងដើមវិញ) រួចចុច "ដាក់ម៉ូដវិញ" ម្តងទៀត។
+Zip files	ឯកសារ zip
+args.txt: BattlEye off (-nobattleye -noBE)	args.txt៖ បានបិទ BattlEye (-nobattleye -noBE)
+but no mods-folder loader (RageOpenV.asi), so the game ignores them	ប៉ុន្តែគ្មានកម្មវិធីផ្ទុកថត mods (RageOpenV.asi) ទេ ដូច្នេះហ្គេមមិនប្រើពួកវាឡើយ
+by {0}	ដោយ {0}
+dinput8.dll is the Legacy loader; Enhanced doesn't use it (can be deleted)	dinput8.dll ជាកម្មវិធីផ្ទុកសម្រាប់ Legacy។ Enhanced មិនប្រើវាទេ (អាចលុបចោលបាន)
+file without a type	ឯកសារដែលគ្មានប្រភេទ
+mods folder ({0})	ថត mods ({0})
+mods\\ - {0} before GTA Online	mods\\ - {0} មុនលេង GTA Online
+older format (ModDropV converts it)	ទម្រង់ចាស់ (ModDropV បំប្លែងវា)
+press 'Put mods back' first	ចុច "ដាក់ម៉ូដវិញ" ជាមុនសិន
+press 'Remove mods for GTA Online' again	ចុច "ដកម៉ូដចេញ" ម្តងទៀត
+the game was updated after them: reinstall them with your mod installer, or the game may crash	ហ្គេមត្រូវបានធ្វើបច្ចុប្បន្នភាពក្រោយពួកវា៖ សូមដំឡើងពួកវាឡើងវិញដោយកម្មវិធីដំឡើងម៉ូដរបស់អ្នក បើមិនដូច្នោះទេ ហ្គេមអាចគាំង
+the new line wouldn't be readable by the game	ហ្គេមនឹងមិនអាចអានបន្ទាត់ថ្មីបានទេ
+the site may be asking for a browser check	គេហទំព័រប្រហែលជាកំពុងសុំពិនិត្យកម្មវិធីរុករក
+version {0}	កំណែ {0}
+{0} - the game doesn't load these; rename one to 'mods' to use it	{0} - ហ្គេមមិនផ្ទុកថតទាំងនេះទេ។ សូមប្តូរឈ្មោះថតមួយទៅជា 'mods' ដើម្បីប្រើវា
+{0} - {1} before GTA Online	{0} - {1} មុនលេង GTA Online
+{0} It's already in your Downloads - checking it.	{0} វាមាននៅក្នុង Downloads របស់អ្នករួចហើយ - កំពុងពិនិត្យវា។
+{0} add-on pack(s) in the mods folder	មានកញ្ចប់ Add-On ចំនួន {0} នៅក្នុងថត mods
+{0} file(s) in {1} have names Windows' unpacker can't read; they were left out of the check (the car file itself is kept whole).	ឯកសារចំនួន {0} នៅក្នុង {1} មានឈ្មោះដែលកម្មវិធីពន្លារបស់ Windows អានមិនបាន។ ពួកវាមិនត្រូវបានរាប់បញ្ចូលក្នុងការពិនិត្យទេ (ឯកសារឡានផ្ទាល់នៅតែត្រូវបានរក្សាទុកទាំងមូល)។
+{0} has -nobattleye	{0} មាន -nobattleye
+{0} is already in your Cars list.	{0} មាននៅក្នុងបញ្ជីឡានរបស់អ្នករួចហើយ។
+{0} of {1} lines in this app	{0} ក្នុងចំណោម {1} ឃ្លា នៅក្នុងកម្មវិធីនេះ
+{0} police and extra lines still missing	នៅខ្វះឃ្លាប៉ូលីស និងឃ្លាបន្ថែមចំនួន {0}
+{0} still has -nobattleye - {1}	{0} នៅតែមាន -nobattleye - {1}
+{0}.	{0}។
+{0}: it has a link or a name Windows can't create.	{0}៖ វាមានតំណ (link) ឬឈ្មោះដែល Windows មិនអាចបង្កើតបាន។
+{0}: {1}	{0}៖ {1}
+A car is being installed or taken out of the game. Wait until it's done, then close the Manager.	កំពុងដំឡើងឡាន ឬដកឡានចេញពីហ្គេម។ សូមរង់ចាំឲ្យចប់សិន ទើបបិទកម្មវិធីនេះ។
+Car installer (ModDropV)	កម្មវិធីដំឡើងឡាន (ModDropV)
+Checking how {0} goes into the game…	កំពុងពិនិត្យមើលរបៀបដំឡើង {0} ចូលហ្គេម…
+Install {0} into GTA V?	តើចង់ដំឡើង {0} ចូល GTA V មែនទេ?
+Installing {0} didn't finish (code {1}). ModDropV puts back what it changed; its report is in Activity.	ការដំឡើង {0} មិនបានចប់ទេ (លេខកូដ {1})។ ModDropV ធ្វើឲ្យអ្វីៗដែលវាបានប្ដូរ ត្រឡប់ទៅដូចដើមវិញ។ របាយការណ៍របស់វាមាននៅក្នុងផ្នែក "សកម្មភាព"។
+Installing {0} into the game…	កំពុងដំឡើង {0} ចូលហ្គេម…
+Installing {0} with ModDropV's installer…	កំពុងដំឡើង {0} ដោយប្រើកម្មវិធីដំឡើងរបស់ ModDropV…
+Installing {0}…	កំពុងដំឡើង {0}…
+ModDropV couldn't plan the install of {0} (code {1}). Its report is in Activity.	ModDropV មិនអាចរៀបចំការដំឡើង {0} បានទេ (លេខកូដ {1})។ របាយការណ៍របស់វាមាននៅក្នុងផ្នែក "សកម្មភាព"។
+ModDropV couldn't take {0} out of the game (code {1}). Its report is in Activity.	ModDropV មិនអាចដក {0} ចេញពីហ្គេមបានទេ (លេខកូដ {1})។ របាយការណ៍របស់វាមាននៅក្នុងផ្នែក "សកម្មភាព"។
+ModDropV {0} - the Cars tab uses it to put cars into the game	ModDropV {0} - ទំព័រ "ឡាន" ប្រើវាដើម្បីដំឡើងឡានចូលហ្គេម
+ModDropV's own window is open. Close it first, so the two don't change the game at the same time.	ផ្ទាំង ModDropV ផ្ទាល់កំពុងបើក។ សូមបិទវាសិន ដើម្បីកុំឲ្យកម្មវិធីទាំងពីរកែប្រែហ្គេមក្នុងពេលតែមួយ។
+Not found - only needed to put cars into the game (see the Cars tab)	រកមិនឃើញ - ត្រូវការតែពេលដំឡើងឡានចូលហ្គេមប៉ុណ្ណោះ (មើលទំព័រ "ឡាន")
+Not installed.	មិនបានដំឡើងទេ។
+Pick your GTA V first (top of the window).	សូមជ្រើស GTA V របស់អ្នកសិន (នៅខាងលើផ្ទាំង)។
+Remove {0} from your Cars list?	តើចង់ដក {0} ចេញពីបញ្ជីឡានរបស់អ្នកមែនទេ?
+Remove {0} from your Cars list?\r\n\r\nIt stays in the game. To take it out of the game, press Remove from game first.	តើចង់ដក {0} ចេញពីបញ្ជីឡានរបស់អ្នកមែនទេ?\r\n\r\nវានៅតែមាននៅក្នុងហ្គេម។ បើចង់ដកវាចេញពីហ្គេម សូមចុច "ដកចេញពីហ្គេម" ជាមុនសិន។
+Take {0} out of the game?\r\n\r\nIt stays in your Cars list, so you can install it again any time.	តើចង់ដក {0} ចេញពីហ្គេមមែនទេ?\r\n\r\nវានៅតែមាននៅក្នុងបញ្ជីឡានរបស់អ្នក ដូច្នេះអ្នកអាចដំឡើងវាម្ដងទៀតនៅពេលណាក៏បាន។
+Taking {0} out of the game…	កំពុងដក {0} ចេញពីហ្គេម…
+This ModDropV has no command-line installer (mdvctl.exe) next to it: {0}. Get the newest ModDropV from its page.	ModDropV នេះមិនមានកម្មវិធីដំឡើងតាមបន្ទាត់ពាក្យបញ្ជា (mdvctl.exe) នៅក្បែរវាទេ៖ {0}។ សូមទាញយកកំណែថ្មីបំផុតរបស់ ModDropV ពីទំព័ររបស់វា។
+This can take a minute or two. Keep the Manager open until it says it's done.	ការនេះអាចចំណាយពេលមួយ ឬពីរនាទី។ សូមទុកកម្មវិធីនេះឲ្យបើក រហូតដល់វាប្រាប់ថារួចរាល់។
+To put cars into the game, the Manager uses ModDropV's installer. ModDropV is free and made by its own author, so it is a separate download.\r\n\r\nYes: open ModDropV's page (download it, unzip it anywhere, then press Install into game again).\r\nNo: show the Manager where ModDropV.exe is.	ដើម្បីដំឡើងឡានចូលហ្គេម កម្មវិធីនេះប្រើកម្មវិធីដំឡើងរបស់ ModDropV។ ModDropV ជាកម្មវិធីឥតគិតថ្លៃ ដែលមានអ្នកបង្កើតផ្ទាល់ខ្លួន ដូច្នេះត្រូវទាញយកវាដាច់ដោយឡែក។\r\n\r\nYes៖ បើកទំព័ររបស់ ModDropV (ទាញយកវា ពន្លាវានៅកន្លែងណាក៏បាន រួចចុច "ដំឡើងចូលហ្គេម" ម្ដងទៀត)។\r\nNo៖ ប្រាប់កម្មវិធីនេះថា ModDropV.exe នៅឯណា។
+{0} can't be installed from this file: ModDropV finds nothing to install in it. If it's a 'fix' or extra file, download the car's main file from its page.	{0} មិនអាចដំឡើងពីឯកសារនេះបានទេ៖ ModDropV រកមិនឃើញអ្វីត្រូវដំឡើងនៅក្នុងវាទេ។ បើវាជាឯកសារ 'fix' ឬឯកសារបន្ថែម សូមទាញយកឯកសារមេរបស់ឡាននោះពីទំព័ររបស់វា។
+{0} is in the game. Start GTA V and spawn it from the Spawn menu ({2}): {1}.	{0} មាននៅក្នុងហ្គេមហើយ។ សូមបើក GTA V ហើយហៅវាចេញពីម៉ឺនុយ Spawn ({2})៖ {1}។
+{0} is out of the game. It's still in your Cars list.	{0} ត្រូវបានដកចេញពីហ្គេមហើយ។ វានៅតែមាននៅក្នុងបញ្ជីឡានរបស់អ្នក។
+Install into game	ដំឡើងចូលហ្គេម
+Remove from game	ដកចេញពីហ្គេម
+Remove from list	ដកចេញពីបញ្ជី
+To put it in the game, press Install into game.	ដើម្បីដាក់វាចូលហ្គេម សូមចុច "ដំឡើងចូលហ្គេម"។
+Its spawn name is in the game as {0}	ឈ្មោះ spawn របស់វាមាននៅក្នុងហ្គេម ជា {0}
+Windows wouldn't start ModDropV's installer: {0}	Windows មិនព្រមបើកកម្មវិធីដំឡើងរបស់ ModDropV ទេ៖ {0}
+ModDropV's installer is already busy (maybe from another Manager window). Wait until it's done.	កម្មវិធីដំឡើងរបស់ ModDropV កំពុងធ្វើការរួចហើយ (ប្រហែលពីផ្ទាំងកម្មវិធីនេះមួយទៀត)។ សូមរង់ចាំឲ្យវាចប់សិន។
+…and {0} more step(s)	…និងជំហានចំនួន {0} ទៀត
+ModDropV's plan for {0} couldn't be read, so nothing was installed. Its output is in Activity.	មិនអាចអានផែនការរបស់ ModDropV សម្រាប់ {0} បានទេ ដូច្នេះមិនបានដំឡើងអ្វីទេ។ លទ្ធផលរបស់វាមាននៅក្នុងផ្នែក "សកម្មភាព"។
+Install {0} into GTA V {1}?	តើចង់ដំឡើង {0} ចូល GTA V {1} មែនទេ?
+The chosen GTA V changed, so nothing was installed. Press Install into game again.	GTA V ដែលបានជ្រើសបានប្ដូរ ដូច្នេះមិនបានដំឡើងអ្វីទេ។ សូមចុច "ដំឡើងចូលហ្គេម" ម្ដងទៀត។
+{0} isn't in the game any more.	{0} លែងមាននៅក្នុងហ្គេមទៀតហើយ។
+Take {0} out of the game?\r\n\r\nModDropV mod: {1} ({2})\r\nIt stays in your Cars list, so you can install it again any time.	តើចង់ដក {0} ចេញពីហ្គេមមែនទេ?\r\n\r\nម៉ូដក្នុង ModDropV៖ {1} ({2})\r\nវានៅតែមាននៅក្នុងបញ្ជីឡានរបស់អ្នក ដូច្នេះអ្នកអាចដំឡើងវាម្ដងទៀតនៅពេលណាក៏បាន។
+ModDropV found, but without its installer (mdvctl.exe) - get the newest ModDropV	រកឃើញ ModDropV ប៉ុន្តែគ្មានកម្មវិធីដំឡើងរបស់វា (mdvctl.exe) - សូមទាញយកកំណែថ្មីបំផុតរបស់ ModDropV
+A vehicle's model name is one word of letters, numbers and _ (for example police4 or i8).	ឈ្មោះម៉ូដែលឡាន ត្រូវជាពាក្យតែមួយ ដែលផ្សំឡើងពីអក្សរ លេខ និង _ ប៉ុណ្ណោះ (ឧទាហរណ៍ police4 ឬ i8)។
+Added the paint job {0} for {1}. To put it in the game, press Install into game.	បានបន្ថែមពណ៌ឡាន {0} សម្រាប់ {1}។ ដើម្បីដាក់វាចូលហ្គេម សូមចុច "ដំឡើងចូលហ្គេម"។
+Added the paint job {0}. When you install it, the Manager asks which vehicle it is for if ModDropV can't tell.	បានបន្ថែមពណ៌ឡាន {0}។ ពេលអ្នកដំឡើងវា បើ ModDropV មិនដឹងថាវាសម្រាប់ឡានណា កម្មវិធីនេះនឹងសួរអ្នក។
+Paint job	ពណ៌ឡាន
+Paint job - which vehicle isn't known yet	ពណ៌ឡាន - មិនទាន់ដឹងថាសម្រាប់ឡានណា
+Paint job for {0}	ពណ៌ឡានសម្រាប់ {0}
+Paste a car or paint job link from gta5-mods.com	បិទភ្ជាប់តំណឡាន ឬតំណពណ៌ឡាន (paint job) ពី gta5-mods.com
+Pick one of your cars, or type a game vehicle's model name (for example police4). The paint job's page usually says which car it needs.	ជ្រើសឡានមួយរបស់អ្នក ឬវាយឈ្មោះម៉ូដែលរបស់ឡានក្នុងហ្គេម (ឧទាហរណ៍ police4)។ ជាធម្មតា ទំព័ររបស់ពណ៌ឡាននោះប្រាប់ថាវាត្រូវការឡានណា។
+That isn't a gta5-mods.com car or paint job link. Open its page in your browser and copy the address - it starts with https://www.gta5-mods.com/vehicles/ or https://www.gta5-mods.com/paintjobs/	នោះមិនមែនជាតំណឡាន ឬតំណពណ៌ឡានពី gta5-mods.com ទេ។ សូមបើកទំព័ររបស់វានៅក្នុងកម្មវិធីរុករក ហើយចម្លងអាសយដ្ឋានរបស់វា - វាចាប់ផ្តើមដោយ https://www.gta5-mods.com/vehicles/ ឬ https://www.gta5-mods.com/paintjobs/
+This file doesn't look like a paint job: no textures (.ytd), pictures or OIV package in it.	ឯកសារនេះមើលទៅមិនដូចពណ៌ឡានទេ៖ គ្មានឯកសារ texture (.ytd) រូបភាព ឬកញ្ចប់ OIV នៅក្នុងវាទេ។
+Which vehicle is the paint job {0} for?	តើពណ៌ឡាន {0} សម្រាប់ឡានណា?
+{0} can't be installed from this file: ModDropV finds nothing to install in it. Check the paint job's page: it may need its car installed first, or be for the Legacy game.	{0} មិនអាចដំឡើងពីឯកសារនេះបានទេ៖ ModDropV រកមិនឃើញអ្វីត្រូវដំឡើងនៅក្នុងវាទេ។ សូមពិនិត្យមើលទំព័ររបស់ពណ៌ឡាន៖ ប្រហែលជាត្រូវដំឡើងឡានរបស់វាជាមុនសិន ឬវាសម្រាប់ GTA V Legacy។
+{0} is in the game{1}. In GTA V, pick it in the vehicle's livery options (Los Santos Customs, or a trainer).	{0}{1} មាននៅក្នុងហ្គេមហើយ។ នៅក្នុង GTA V សូមជ្រើសវានៅក្នុងម៉ឺនុយ Livery របស់ឡាន (នៅ Los Santos Customs ឬក្នុង trainer)។
+{0} is now set for {1}.	ឥឡូវ {0} ត្រូវបានកំណត់សម្រាប់ {1} ហើយ។
+{0} is for {1}, which isn't in the game yet. Install that car first (or press Pick the vehicle).	{0} សម្រាប់ {1} ដែលមិនទាន់មាននៅក្នុងហ្គេមនៅឡើយ។ សូមដំឡើងឡាននោះជាមុនសិន (ឬចុច "ជ្រើសឡាន")។
+The paint job {0} doesn't fit {1}. Its page says which car it is for.	ពណ៌ឡាន {0} មិនត្រូវនឹង {1} ទេ។ ទំព័ររបស់វាប្រាប់ថាវាសម្រាប់ឡានណា។
+{0} is in the game: the car's paint is replaced, there's nothing to pick.	{0} មាននៅក្នុងហ្គេមហើយ៖ ពណ៌របស់ឡានត្រូវបានប្ដូររួច មិនចាំបាច់ជ្រើសអ្វីទៀតទេ។
+{0} is in the game.	{0} មាននៅក្នុងហ្គេមហើយ។
+(not in the game yet)	(មិនទាន់នៅក្នុងហ្គេម)
+Dark	ងងឹត
+Light	ភ្លឺ
+Wait for the running task to finish, then switch the look.	សូមរង់ចាំការងារដែលកំពុងដំណើរការឲ្យចប់សិន ទើបប្ដូររូបរាង។
+The Manager adds it to the Spawn menu as soon as it can (close GTA V).	កម្មវិធីនឹងបន្ថែមវាទៅម៉ឺនុយ Spawn ភ្លាមៗនៅពេលអាចធ្វើបាន (សូមបិទ GTA V)។
+It couldn't be added to the Spawn menu yet - see Activity; the Manager tries again.	មិនទាន់អាចបន្ថែមវាទៅម៉ឺនុយ Spawn បានទេ - មើល សកម្មភាព; កម្មវិធីនឹងព្យាយាមម្ដងទៀត។
