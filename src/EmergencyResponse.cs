@@ -79,6 +79,9 @@ namespace KhmerVoice
         public bool BailOut;             // stuck on the way: get out and walk
         public bool HandOver;            // police unit handed to the game's wanted-level AI
         public bool SceneTaskDone, FireDone;
+        public bool Backup;              // police backup for the officer on duty (PoliceMenu.cs StepBackup)
+        public bool Escorting;           // backup driving along with the player's car
+        public int BoardSince;           // backup getting back in to follow the player: since then
     }
 
     public partial class KhmerVoiceScript
@@ -195,6 +198,8 @@ namespace KhmerVoice
         /// </summary>
         private string RoleCat(Ped p, string cat)
         {
+            string thief = ThiefRoleCat(p, cat);   // clerks, tellers and victims of thief mode (works with police mode off too)
+            if (thief != null) return thief;
             if (!_emEnabled || (cat != "chat" && cat != "fear" && cat != "angry")) return cat;
             int t = PedType(p);
             if (t == 6 || t == 27) return cat == "chat" ? "police_calm" : "police_shout";
@@ -232,7 +237,7 @@ namespace KhmerVoice
         /// <summary>A unit of this service can be sent now (the checks CallService makes, without sending one).</summary>
         private bool CanDispatch(Service s)
         {
-            if (!_enabled || !_emEnabled || HasUnit(s) || _units.Count >= _emMaxUnits) return false;
+            if (!_enabled || !_emEnabled || HasUnit(s) || BusyUnits() >= _emMaxUnits) return false;
             if (s == Service.Police) { UpdateWanted(); if (_wanted > 0) return false; }
             return true;
         }
@@ -341,7 +346,7 @@ namespace KhmerVoice
                 if (byPlayer) Notify(ServiceLabel(s) + " ~w~is already on the way.");
                 return;
             }
-            if (_units.Count >= _emMaxUnits)
+            if (BusyUnits() >= _emMaxUnits)
             {
                 if (byPlayer) Notify("~r~All emergency units are busy.");
                 return;
@@ -377,6 +382,31 @@ namespace KhmerVoice
                 string pv = System.IO.Path.Combine(System.IO.Path.Combine(_root, "voices"), _playerVoice);
                 Say(PlayerPed(), cat, System.IO.Directory.Exists(pv) ? pv : null, true);
             }
+        }
+
+        /// <summary>One police car of backup for the officer on duty (any number of them, unlike the 117 unit).</summary>
+        /// <summary>Units that count toward MaxUnits: police backup for the officer on duty doesn't.</summary>
+        private int BusyUnits()
+        {
+            int n = 0;
+            foreach (Unit x in _units) if (!x.Backup) n++;
+            return n;
+        }
+
+        private bool DispatchBackup(Vector3 target)
+        {
+            if (!_enabled) { Notify("Turn ~y~All mod voices (F9)~w~ on first."); return false; }
+            if (!_emEnabled) { Notify("Backup needs ~b~Police mode~s~ on (Numpad * > Police & emergency)."); return false; }
+            var u = new Unit { Kind = Service.Police, Target = target, State = UnitState.Loading, Created = Game.GameTime, Backup = true };
+            u.StateSince = u.Created;
+            u.VehModel = PickPoliceCar();
+            u.PedModels = new[] { HashKey("s_m_y_cop_01"), HashKey(_rng.Next(4) == 0 ? "s_f_y_cop_01" : "s_m_y_cop_01") };
+            if (!Function.Call<bool>(EN.IS_MODEL_VALID, u.VehModel)) return false;
+            Function.Call(EN.REQUEST_MODEL, u.VehModel);
+            foreach (int m in u.PedModels) Function.Call(EN.REQUEST_MODEL, m);
+            _units.Add(u);
+            Notify("~b~Backup~s~ unit dispatched.");
+            return true;
         }
 
         private static string ServiceLabel(Service s)
@@ -443,6 +473,8 @@ namespace KhmerVoice
             if (!VehExists(u.Car) || u.Car.IsDead) return false;
             Ped driver = u.Crew.Count > 0 ? u.Crew[0] : null;
             if (!PedExists(driver) || driver.IsDead) return false;
+
+            if (u.Backup) return StepBackup(u, player, now);
 
             // The player became wanted: hand mod police over to the game's police AI.
             if (u.Kind == Service.Police && _wanted > 0 && u.State != UnitState.Leaving)
@@ -612,6 +644,7 @@ namespace KhmerVoice
             if (!VehExists(u.Car)) { ReleaseModels(u); return false; }
             Function.Call(EN.SET_VEHICLE_ON_GROUND_PROPERLY, u.Car.Handle, 5f);
             Function.Call(EN.SET_VEHICLE_SIREN, u.Car.Handle, true);
+            if (u.Kind == Service.Police) ApplyPolicePlate(u.Car);
 
             int pedType = u.Kind == Service.Police ? 6 : (u.Kind == Service.Ambulance ? 20 : 21);
             for (int i = 0; i < u.PedModels.Length; i++)
@@ -620,6 +653,13 @@ namespace KhmerVoice
                 Ped p = Function.Call<Ped>(EN.CREATE_PED_INSIDE_VEHICLE, u.Car.Handle, pedType, u.PedModels[i], seat, false, false);
                 if (!PedExists(p)) continue;
                 Function.Call(EN.SET_BLOCKING_OF_NON_TEMPORARY_EVENTS, p.Handle, true);
+                if (u.Backup)
+                {
+                    Function.Call(EN.GIVE_WEAPON_TO_PED, p.Handle, HashKey("WEAPON_CARBINERIFLE"), 400, false, true);
+                    Function.Call(PM.SET_PED_ARMOUR, p.Handle, 100);
+                    Function.Call(PM.SET_PED_RELATIONSHIP_GROUP_HASH, p.Handle, CopGroup);
+                    Function.Call(PM.SET_PED_COMBAT_ABILITY, p.Handle, 2);
+                }
                 if (u.Kind == Service.Fire)   // fire-proof suits
                     Function.Call(EN.SET_ENTITY_PROOFS, p.Handle, false, true, false, false, false, false, false, false);
                 u.Crew.Add(p);

@@ -192,6 +192,16 @@ namespace KhmerVoice
                 Act("Call ambulance (119)", () => CallService(Service.Ambulance)),
                 Act("Call fire brigade (118)", () => CallService(Service.Fire)),
 
+                Head("Thief mode"),
+                Toggle("Thief mode (be a thief)", () => _thief, SetThief),
+                new MenuItem { Label = "Job", Value = () => "< " + ThiefPickText() + " >",
+                    Run = dir => { if (dir == 0) StartPickedJob(); else StepThiefPick(dir); } },
+                Act("Cancel this job", CancelThiefJob, ThiefJobText),
+                Act("Boss: next job now", NextThiefJobNow, ThiefStatusText),
+                Toggle("Boss sends jobs", () => _thBossJobs, v => _thBossJobs = v),
+                Toggle("Steal anywhere (E / G)", () => _thFree, v => _thFree = v),
+                Toggle("Police come after you", () => _thWanted, v => _thWanted = v),
+
                 Head("Phone"),
                 Toggle("Khmer emergency numbers 117/119/118", () => _phoneEmergency, v => _phoneEmergency = v),
                 Act("How to call", () => Notify("Phone > ~y~Contacts~s~ > go to the end of the list: ~y~Police 117~s~, ~y~Ambulance 119~s~ or ~y~Fire 118~s~ > ~y~Enter~s~. Or the keypad: Contacts > ~y~Space~s~ > ~y~Enter~s~ adds the highlighted digit (arrows move) > ~y~Space~s~ calls."), PhoneHelpText),
@@ -401,6 +411,7 @@ namespace KhmerVoice
             }
 
             if (_menuOpen) DrawMenu();
+            else if (_pmOpen) DrawPoliceMenu();
         }
 
         /// <summary>Script reload/abort: put the game back to normal.</summary>
@@ -426,9 +437,11 @@ namespace KhmerVoice
         /// <summary>Returns true when the key was used by the menu.</summary>
         private bool HandleMenuKey(KeyEventArgs e)
         {
+            if (HandlePoliceMenuKey(e)) return true;
             if (e.KeyCode == _menuKey)
             {
                 _menuOpen = !_menuOpen;
+                if (_menuOpen) _pmOpen = false;
                 if (_menuOpen && _menu == null)
                 {
                     _menu = BuildMenu();
@@ -473,24 +486,29 @@ namespace KhmerVoice
 
         private const int MenuRows = 14;
 
-        private void DrawMenu()
+        private void DrawMenu() { DrawMenuList(_menu, ref _menuIndex, ref _menuTop, "KhmerVoice Menu", 160, 20, 30); }
+
+        /// <summary>Draws a menu (the cheat menu, the police menu) with its title bar in the given colour.</summary>
+        private void DrawMenuList(List<MenuItem> menu, ref int menuIndex, ref int menuTop, string title, int tr, int tg, int tb)
         {
+            if (menu == null || menu.Count == 0) return;
             foreach (int c in MenuBlockedControls) Function.Call(CM.DISABLE_CONTROL_ACTION, 0, c, true);
 
             const float x = 0.14f, w = 0.24f, titleH = 0.05f, rowH = 0.032f;
             float y = 0.12f;
-            Function.Call(CM.DRAW_RECT, x, y + titleH / 2, w, titleH, 160, 20, 30, 235, false);
-            DrawText("KhmerVoice Menu", x - w / 2 + 0.008f, y + 0.008f, 0.6f, 255, 255, 255, 255, false, 0f);
+            Function.Call(CM.DRAW_RECT, x, y + titleH / 2, w, titleH, tr, tg, tb, 235, false);
+            DrawText(title, x - w / 2 + 0.008f, y + 0.008f, 0.6f, 255, 255, 255, 255, false, 0f);
             y += titleH;
 
-            if (_menuIndex < _menuTop) _menuTop = _menuIndex;
-            if (_menuIndex >= _menuTop + MenuRows) _menuTop = _menuIndex - MenuRows + 1;
-            if (_menuTop > 0 && _menu[_menuTop - 1].Header && _menuIndex - (_menuTop - 1) < MenuRows) _menuTop--;
+            if (menuIndex >= menu.Count) menuIndex = menu.Count - 1;
+            if (menuIndex < menuTop) menuTop = menuIndex;
+            if (menuIndex >= menuTop + MenuRows) menuTop = menuIndex - MenuRows + 1;
+            if (menuTop > 0 && menu[menuTop - 1].Header && menuIndex - (menuTop - 1) < MenuRows) menuTop--;
 
-            for (int i = _menuTop; i < Math.Min(_menu.Count, _menuTop + MenuRows); i++)
+            for (int i = menuTop; i < Math.Min(menu.Count, menuTop + MenuRows); i++)
             {
-                MenuItem it = _menu[i];
-                bool sel = i == _menuIndex;
+                MenuItem it = menu[i];
+                bool sel = i == menuIndex;
                 float cy = y + rowH / 2;
                 if (it.Header)
                 {
@@ -511,7 +529,7 @@ namespace KhmerVoice
                 }
                 y += rowH;
             }
-            Function.Call(CM.DRAW_RECT, x, y + rowH / 2, w, rowH, 160, 20, 30, 235, false);
+            Function.Call(CM.DRAW_RECT, x, y + rowH / 2, w, rowH, tr, tg, tb, 235, false);
             DrawText("Arrows move/change  Enter select  Backspace close", x - w / 2 + 0.008f, y + 0.006f, 0.28f, 255, 255, 255, 255, false, 0f);
         }
 

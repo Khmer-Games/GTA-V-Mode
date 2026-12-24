@@ -28,6 +28,7 @@ In the game
   T          talk to the nearest person
   Numpad *   KhmerVoice menu (cheats, police mode, voices on/off)
   Numpad 1   call police (117)      Numpad 2  ambulance (119)      Numpad 3  fire brigade (118)
+  Numpad /   police menu (only on police duty)
   F9         turn the mod's voices on/off
   Insert     reload scripts after changing settings in the Manager
 Num Lock must be ON for the numpad keys.
@@ -84,8 +85,8 @@ GTA Online — សំខាន់
 ចុច "Remove mods for GTA Online" ហើយបើក BattlEye វិញនៅក្នុង Rockstar Games Launcher ។
 វាក៏ផ្លាស់ទីឡានបន្ថែម (ថត "mods") ចេញដែរ ប្រសិនបើអ្នកបានដំឡើង។
 
-What's new in 1.1  (អ្វីថ្មីក្នុង 1.1)
------------------
+What's new in 1.1 - 1.3  (អ្វីថ្មីក្នុង 1.1 - 1.3)
+-----------------------
 - Police patrols: Khmer-speaking police cars drive around town (menu: Police & emergency).
 - Police car switch: Jetour T2, Charger (unmarked police4), both, or the game's own cars
   (menu: Police & emergency > Police car, or the Manager's Settings tab).
@@ -129,11 +130,30 @@ What's new in 1.1  (អ្វីថ្មីក្នុង 1.1)
   mission gets no gold medal. Strangers and Freaks missions that the game lets you skip work too. Play any mission:
   replay any story mission with the game's own Replay Mission (it saves first and puts your progress back afterwards;
   press Enter twice). Missions you haven't played yet start as if the story were new and may not work. Before the mod
-  changes anything, your story saves are copied to scripts\KhmerVoice\save-backup.
+  changes anything, your story saves are copied to Documents\KhmerVoice\save-backup.
 - New look: dark design, bigger buttons, Khmer text in the Kantumruy Pro font.
 - Two languages: press ខ្មែរ or English at the top of the app. The whole app switches (Khmer is the default)
   and remembers your choice.
 - Dark or light: press Dark or Light at the top of the app (dark is the default; it remembers your choice).
+- Game modes page in the app: every mode on one page with how to start it in the game and its switches.
+- Thief mode (menu: Thief mode > Thief mode): a Khmer boss phones with jobs. Shop: aim at the clerk and take the bag
+  (the game's own hold-up), then get away for the boss's cut. ATM: press G at an ATM to smash it open - the alarm calls
+  the police. Car or motorbike to order: find the wanted model in the yellow area, steal it, drive it to the drop-off and
+  press E. Pickpocket: walk up right behind someone and press E (crouch for a better chance). House or apartment: press E
+  at the door to pick the lock, the place is searched while the screen is dark, the owner may be home. Bank: bring a gun,
+  aim at a teller until the bag is full, press G at the vault door to cut it open, E at the cash to grab it, then escape.
+  Witnesses phone the police; loot is paid once you have no stars and are away from the scene, and it is lost if you die
+  or get arrested. Not together with police duty, and it switches off when a story mission starts.
+- Police menu (Numpad /, only on police duty; the key is set in the Manager): a separate blue menu to control your
+  police work. Traffic stop: drive up behind a car and choose Pull over the car ahead; it pulls to the kerb, then walk
+  up and check the licence, do a breath test, search the car, order the driver out, write a ticket, arrest or let
+  them go. Person: Stop the person ahead, then check their ID, frisk, fine, arrest or let them go. Some run, some are
+  drunk, wanted or armed. Help: call backup (two police cars that drive with you, get out at the scene and fight
+  armed suspects), a partner officer who rides in your car and helps (on by default), big crimes now (gang shootout,
+  robbery crew, murder, mass brawl; backup is sent with the big ones), and the police plate (KHPOLICE, PP 2-1234,
+  KK 2-1234, CAMBODIA, or the game's own). Arresting someone who did nothing pays nothing.
+- The mod's logs are now in Documents\KhmerVoice (error.log, phone-debug.txt): the game keeps the files in its own
+  folder locked while it runs.
 - Khmer script on screen: every Khmer line now also shows in Khmer letters (Koh Santepheap font) above the
   romanized subtitle (menu: Voices > Khmer script subtitles).
 - A car added while GTA V was running now gets its Spawn menu entry as soon as you close the game (the Manager
@@ -159,9 +179,22 @@ What's new in 1.1  (អ្វីថ្មីក្នុង 1.1)
   Skip this part now / Skip whole mission - តួអង្គរបស់អ្នកចាញ់ដោយចេតនា ហើយ mod ជ្រើស Skip របស់ហ្គេមឲ្យអ្នក ម្ដង ឬរហូតដល់ជាប់បេសកកម្ម
   (រង្វាន់ និងរឿងបន្តដូចធម្មតា ប៉ុន្តែបេសកកម្មនោះមិនបានមេដាយមាសទេ)។ Strangers and Freaks ដែលហ្គេមអនុញ្ញាតឲ្យរំលងក៏ប្រើបានដែរ។
   Play any mission - លេងបេសកកម្មណាមួយឡើងវិញ ដោយប្រើ Replay Mission របស់ហ្គេម (ហ្គេមរក្សាទុកមុន ហើយដាក់វឌ្ឍនភាពរបស់អ្នកមកវិញក្រោយ; ចុច Enter ពីរដង)។
-  បេសកកម្មដែលអ្នកមិនទាន់លេង ចាប់ផ្ដើមដូចរឿងថ្មី ហើយអាចមិនដំណើរការ។ មុនពេល mod ប្ដូរអ្វីមួយ វាចម្លងឯកសាររក្សាទុករបស់អ្នកទៅ scripts\KhmerVoice\save-backup។
+  បេសកកម្មដែលអ្នកមិនទាន់លេង ចាប់ផ្ដើមដូចរឿងថ្មី ហើយអាចមិនដំណើរការ។ មុនពេល mod ប្ដូរអ្វីមួយ វាចម្លងឯកសាររក្សាទុករបស់អ្នកទៅ Documents\KhmerVoice\save-backup។
 - ពីរភាសា៖ ចុច ខ្មែរ ឬ English នៅខាងលើកម្មវិធី ដើម្បីប្ដូរភាសាទាំងមូល (ភាសាខ្មែរជាលំនាំដើម)។
 - ងងឹត ឬ ភ្លឺ៖ ចុច ងងឹត ឬ ភ្លឺ នៅខាងលើកម្មវិធី (ងងឹតជាលំនាំដើម ហើយវាចាំការជ្រើសរើសរបស់អ្នក)។
+- ទំព័រ របៀបលេង៖ របៀបលេងទាំងអស់នៅលើទំព័រតែមួយ ព្រមទាំងរបៀបចាប់ផ្ដើមក្នុងហ្គេម និងប៊ូតុងបិទ/បើក។
+- របៀបចោរ (ម៉ឺនុយ Thief mode > Thief mode)៖ មេក្លោងនិយាយខ្មែរទូរស័ព្ទប្រាប់ការងារ។ ហាង៖ តម្រង់កាំភ្លើងទៅអ្នកលក់ យកកាបូបលុយ
+  រួចរត់គេច។ ATM៖ ចុច G នៅម៉ាស៊ីន ATM ដើម្បីវាយបំបែក (សំឡេងរោទិ៍ហៅប៉ូលីស)។ ឡាន ឬម៉ូតូតាមការបញ្ជា៖ រកឡានក្នុងតំបន់ពណ៌លឿង
+  លួចវា បើកទៅកន្លែងប្រគល់ ហើយចុច E។ លួចកាបូប៖ ដើរទៅពីក្រោយមនុស្ស ហើយចុច E។ ផ្ទះ ឬបន្ទប់៖ ចុច E នៅមាត់ទ្វារដើម្បីសៀតសោ
+  ម្ចាស់ផ្ទះអាចនៅផ្ទះ។ ធនាគារ៖ យកកាំភ្លើងទៅ តម្រង់ទៅបុគ្គលិកធនាគាររហូតកាបូបពេញ ចុច G នៅទ្វារទូដែកដើម្បីកាត់ ចុច E នៅលុយ
+  ដើម្បីយក រួចរត់គេច។ សាក្សីទូរស័ព្ទហៅប៉ូលីស។ លុយបានទៅអ្នកលុះត្រាតែគ្មានផ្កាយ និងនៅឆ្ងាយពីកន្លែងកើតហេតុ - ស្លាប់ ឬត្រូវចាប់
+  គឺបាត់លុយ។ មិនរួមជាមួយការចូលវេនប៉ូលីសទេ។
+- ម៉ឺនុយប៉ូលីស (Numpad / ពេលចូលវេនប៉ូលីសប៉ុណ្ណោះ)៖ ម៉ឺនុយពណ៌ខៀវដាច់ដោយឡែក សម្រាប់គ្រប់គ្រងការងារប៉ូលីស។ បញ្ឈប់ឡាន៖
+  បើកទៅពីក្រោយឡាន ហើយជ្រើស Pull over the car ahead ឡាននឹងចតក្បែរផ្លូវ រួចដើរទៅពិនិត្យប័ណ្ណបើកបរ តេស្តជាតិអាល់កុល
+  ឆែកឡាន បញ្ជាឱ្យអ្នកបើកចុះ ចេញវិក្កយបត្រពិន័យ ចាប់ខ្លួន ឬអនុញ្ញាតឱ្យទៅ។ មនុស្ស៖ Stop the person ahead រួចពិនិត្យអត្តសញ្ញាណប័ណ្ណ
+  ឆែកខ្លួន ពិន័យ ចាប់ខ្លួន ឬអនុញ្ញាតឱ្យទៅ។ ជំនួយ៖ ហៅកម្លាំងបន្ថែម (ឡានប៉ូលីសពីរ ជិះតាមអ្នក ចុះជួយនៅកន្លែងកើតហេតុ)
+  ដៃគូប៉ូលីសជិះក្នុងឡានអ្នក និងជួយបង្ក្រាប ឧក្រិដ្ឋកម្មធំ (ក្រុមបាញ់គ្នា ក្រុមចោរប្លន់ ឃាតកម្ម វាយគ្នាច្រើននាក់)
+  និងផ្លាកលេខប៉ូលីស (KHPOLICE, PP 2-1234, KK 2-1234, CAMBODIA)។ ចាប់អ្នកគ្មានកំហុស មិនបានលុយទេ។
 - អក្សរខ្មែរលើអេក្រង់៖ ឃ្លាខ្មែរនីមួយៗបង្ហាញជាអក្សរខ្មែរ (ពុម្ពអក្សរ Koh Santepheap) ពីលើអក្សររ៉ូម៉ាំង (ម៉ឺនុយ Voices > Khmer script subtitles)។
 - ឡានដែលបន្ថែមពេល GTA V កំពុងបើក នឹងចូលម៉ឺនុយ Spawn ភ្លាមៗពេលអ្នកបិទហ្គេម។
 - ប្ដូរឡានប៉ូលីស (Jetour / Charger) បាននៅម៉ឺនុយ ឬផ្ទាំង Settings។

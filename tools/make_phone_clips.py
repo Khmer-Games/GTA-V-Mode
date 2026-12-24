@@ -18,7 +18,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 VOICES = ROOT / "KhmerVoice" / "voices"
 RATE = 22050
-PHONE_CATEGORIES = ("operator_police", "operator_ambulance", "operator_fire", "phone_answer", "phone_chat", "phone_bye")
+PHONE_CATEGORIES = ("operator_police", "operator_ambulance", "operator_fire", "phone_answer", "phone_chat", "phone_bye", "boss")
 
 
 def phone_band(x):

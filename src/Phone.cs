@@ -198,7 +198,7 @@ namespace KhmerVoice
         {
             if (!_phoneDebug || _phoneDebugLines > 600) return;
             _phoneDebugLines++;
-            try { File.AppendAllText(Path.Combine(_root, "phone-debug.txt"), DateTime.Now.ToString("HH:mm:ss.fff") + " " + msg + Environment.NewLine); }
+            try { File.AppendAllText(Path.Combine(MissionDir(), "phone-debug.txt"), DateTime.Now.ToString("HH:mm:ss.fff") + " " + msg + Environment.NewLine); }   // Documents\KhmerVoice (the game holds its own folder's files)
             catch { }
         }
 

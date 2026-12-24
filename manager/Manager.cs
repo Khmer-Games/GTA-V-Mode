@@ -128,7 +128,7 @@ namespace KhmerVoiceManager
             "ScriptHookVDotNet2.dll", "ScriptHookVDotNet3.dll", "MinHook.x64.dll", "NativeTrainer.asi",
         };
         private static readonly string[] CoreCategories = { "greet", "chat", "fear", "angry", "pain", "thanks" };
-        internal const string AppVersion = "1.2";
+        internal const string AppVersion = "1.3";
         // Launch-option files GTA V reads; only their BattlEye-off flags belong to the mods.
         private static readonly string[] ArgFiles = { "args.txt", "commandline.txt" };
         // Marker files mod installers leave (rpf.cache.disable makes Enhanced read the mods folder).
@@ -665,6 +665,15 @@ namespace KhmerVoiceManager
             Add("Emergency", "DutyFine", "Police duty: checkpoint fine ($)", "ចូលវេនប៉ូលីស៖ ប្រាក់ពិន័យនៅប៉ុស្តិ៍ត្រួតពិនិត្យ ($)", "int", null, 0, 100000);
             Add("Emergency", "PoliceVehicle", "Police car (jetour = Jetour T2, police4 = Charger, game = game's own)", "ឡានប៉ូលីស", "choice",
                 new[] { "jetour", "police4", "jetour,police4", "game" });
+            Add("Emergency", "PoliceMenuKey", "Police menu key (on duty)", "គ្រាប់ចុចម៉ឺនុយប៉ូលីស (ពេលចូលវេន)", "key", keys);
+            Add("Emergency", "DutyPartner", "Police duty: a partner officer rides with you", "ចូលវេនប៉ូលីស៖ មានដៃគូប៉ូលីសជិះជាមួយ", "bool");
+            Add("Emergency", "BigCallouts", "Police duty: big callouts (gangs, robbery crews, murders)", "ចូលវេនប៉ូលីស៖ ករណីធំៗ (ក្រុមក្មេងទំនើង ចោរប្លន់ ឃាតកម្ម)", "bool");
+            Add("Emergency", "PolicePlate", "Police car plates", "ផ្លាកលេខឡានប៉ូលីស", "choice", new[] { "KHPOLICE", "PP", "KK", "CAMBODIA", "game" });
+            Add("Thief", "BossJobs", "Thief mode: the boss phones with jobs", "របៀបចោរ៖ មេក្លោងទូរស័ព្ទប្រាប់ការងារ", "bool");
+            Add("Thief", "JobSeconds", "Thief mode: seconds between the boss's jobs", "របៀបចោរ៖ វិនាទីរវាងការងារ", "int", null, 30, 900);
+            Add("Thief", "FreeRobbery", "Thief mode: steal anywhere (E behind people, G at ATMs)", "របៀបចោរ៖ លួចគ្រប់ទីកន្លែង (E ពីក្រោយមនុស្ស G នៅ ATM)", "bool");
+            Add("Thief", "Wanted", "Thief mode: crimes bring the police", "របៀបចោរ៖ ប៉ូលីសតាមចាប់", "bool");
+            Add("Thief", "PayPercent", "Thief mode: loot (%)", "របៀបចោរ៖ ប្រាក់លួចបាន (%)", "int", null, 10, 500);
             Add("Missions", "SkipOnFirstFail", "Story missions: offer Skip on the first fail", "បេសកកម្មរឿង៖ អាចរំលងតាំងពីចាញ់លើកទីមួយ", "bool");
             Add("Phone", "EmergencyNumbers", "Phone: dial 117 / 119 / 118 for a Khmer operator", "ទូរស័ព្ទ៖ ហៅលេខ ១១៧ / ១១៩ / ១១៨ ជាភាសាខ្មែរ", "bool");
             Add("Phone", "ContactsKhmer", "Phone: contacts answer in Khmer", "ទូរស័ព្ទ៖ មិត្តភក្តិឆ្លើយជាភាសាខ្មែរ", "bool");
@@ -801,6 +810,7 @@ namespace KhmerVoiceManager
                 case "Player": return "Your character";
                 case "Missions": return "Story missions";
                 case "Phone": return "Phone";
+                case "Thief": return "Thief mode";
                 default: return "Other";
             }
         }
@@ -816,6 +826,7 @@ namespace KhmerVoiceManager
                 case "Your character": return "តួអង្គរបស់អ្នក";
                 case "Story missions": return "បេសកកម្មរឿង";
                 case "Phone": return "ទូរស័ព្ទ";
+                case "Thief mode": return "របៀបចោរ";
                 default: return "ផ្សេងៗ";
             }
         }
@@ -1334,7 +1345,21 @@ namespace KhmerVoiceManager
                     Directory.CreateDirectory(dstVoice);
                     int n = 0;
                     foreach (string mp3 in Directory.GetFiles(v, "*.mp3")) { File.Copy(mp3, Path.Combine(dstVoice, Path.GetFileName(mp3)), true); n++; }
+                    string phone = Path.Combine(v, "phone");   // the same lines as heard over a phone (operator, contacts, the thief boss)
+                    if (Directory.Exists(phone))
+                    {
+                        Directory.CreateDirectory(Path.Combine(dstVoice, "phone"));
+                        foreach (string wav in Directory.GetFiles(phone, "*.wav")) File.Copy(wav, Path.Combine(dstVoice, "phone", Path.GetFileName(wav)), true);
+                    }
                     Log(L.F("Voice {0}: {1} clips", name, n) + (missing > 0 ? " " + L.F("({0} core lines not made yet)", missing) : ""));
+                }
+                // the Khmer-script subtitle pictures; pictures of lines that no longer exist go (they'd show above the wrong line)
+                string srcText = Path.Combine(ModData, "text"), dstText = Path.Combine(dstData, "text");
+                if (Directory.Exists(srcText))
+                {
+                    Directory.CreateDirectory(dstText);
+                    foreach (string png in Directory.GetFiles(srcText, "*.png")) File.Copy(png, Path.Combine(dstText, Path.GetFileName(png)), true);
+                    foreach (string old in Directory.GetFiles(dstText, "*.png")) if (!File.Exists(Path.Combine(srcText, Path.GetFileName(old)))) File.Delete(old);
                 }
 
                 // ScriptHookVDotNet Enhanced (bundled; zlib licence) - needed on Enhanced, works on Legacy too
@@ -1511,7 +1536,9 @@ namespace KhmerVoiceManager
         private void OpenModLog()
         {
             if (Game == null) return;
-            string err = Path.Combine(Game.Scripts, "KhmerVoice", "error.log");
+            // the mod writes its log to Documents\KhmerVoice (the game holds the files of its own folder); older versions to scripts
+            string err = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "KhmerVoice", "error.log");
+            if (!File.Exists(err)) err = Path.Combine(Game.Scripts, "KhmerVoice", "error.log");
             string shvdn = Path.Combine(Game.Folder, "ScriptHookVDotNet.log");
             string f = File.Exists(err) ? err : shvdn;
             if (File.Exists(f)) Process.Start(new ProcessStartInfo("notepad.exe", "\"" + f + "\""));

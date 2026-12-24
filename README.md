@@ -25,6 +25,15 @@ author doesn't allow sharing it): the Manager tells you where to get it.
 - **Police & emergency:** police, ambulance and fire units (NumPad 1/2/3), patrols, and a
   police duty mode with callouts, arrests, taking suspects to the station, traffic
   checkpoints and tow trucks to the impound, with a Khmer dispatcher on the radio.
+- **Police menu (Numpad /, on duty):** pull over the car ahead or stop a person on foot, then check
+  the licence, breath-test, search the car, frisk, write a ticket, arrest or let them go; drivers and
+  people answer in Khmer. Call backup (two police cars that follow you and fight with you), ride with a
+  partner officer, take on big crimes (gang shootouts, robbery crews, murders, mass brawls), and pick
+  Cambodian-style plates for police cars (KHPOLICE, PP 2-1234, KK 2-1234, CAMBODIA).
+- **Thief mode:** the other side of the law. A Khmer boss phones with jobs: rob a shop, an ATM or a
+  Fleeca bank (hold up a teller, cut the vault open, grab the cash), break into houses and apartments,
+  steal cars and motorbikes to order, pick pockets. Victims, clerks and tellers react in Khmer, witnesses
+  call the police, and the loot is yours once you get away.
 - **Menu (Numpad \*):** god mode, money, weather and time, teleport, spawn cars (add-on cars
   too), seatbelt, a digital speedometer, story-mission skip / replay tools, and every setting.
 - **Live translate (optional):** game subtitles spoken in Khmer by a local translator
@@ -84,7 +93,7 @@ You can also record real voices: save MP3s with the same names (e.g.
 ## Troubleshooting
 
 - Nothing happens: check `ScriptHookVDotNet.log` in the game folder, and
-  `scripts\KhmerVoice\error.log`.
+  `Documents\KhmerVoice\error.log` (the mod keeps its logs there: the game holds its own folder's files while it runs).
 - The game crashes on start right after a game update: Script Hook V is out of date for
   your game version; wait for its author's update.
 - A car isn't in the Spawn menu: close GTA V and open the Manager's Cars page; it adds

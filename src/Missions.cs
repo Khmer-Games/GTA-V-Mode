@@ -12,7 +12,9 @@
 // The script globals these use move between game builds, so they are found and checked in memory first (the
 // mission table by its 94 script names and their hashes, the saved mission records by their array sizes); if any check
 // fails nothing is ever written. Before the first write of a session the story saves are copied to
-// scripts\KhmerVoice\save-backup.
+// Documents\KhmerVoice\save-backup. The mission tools keep their files (backups, missions.txt, missions-debug.txt) in
+// Documents\KhmerVoice, not in the game folder: while the game runs, every file that was in the game folder when it
+// started is held open by the game process (a loader indexes the folder), so those files can't be written or deleted.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -233,6 +235,21 @@ namespace KhmerVoice
             return true;
         }
 
+        /// <summary>Documents\KhmerVoice: the mission tools' own files (outside the game folder, see the top of the file).</summary>
+        private static string MissionDir()
+        {
+            string d = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "KhmerVoice");
+            Directory.CreateDirectory(d);
+            return d;
+        }
+
+        /// <summary>Adds a line to Documents\KhmerVoice\missions-debug.txt (the mod's error.log can be held by the game).</summary>
+        private static void MissionLog(string text)
+        {
+            try { File.AppendAllText(Path.Combine(MissionDir(), "missions-debug.txt"), DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " + text + Environment.NewLine, Encoding.UTF8); }
+            catch { }
+        }
+
         private int RecordIndex(int m, int field) { return _gFlow + 331 + m * RecordSize + field; }
         private bool RcDone(int i) { return _gRc != 0 && ((G(_gRc + 1 + i * RcRecordSize) >> 3) & 1) == 1; }
         private bool MissionCompleted(int m) { return G(RecordIndex(m, 0)) == 1; }
@@ -270,9 +287,9 @@ namespace KhmerVoice
                             sb.AppendLine(string.Format("RC{0,2} {1,-14} done {2} fails {3} skip {4,-3} {5}", i, RcScripts[i],
                                 (G(_gRc + 1 + i * RcRecordSize) >> 3) & 1, G(_gRc + 1 + i * RcRecordSize + 4), KeyCanSkip(RcBase + i) ? "yes" : "no", KeyTitle(RcBase + i)));
                 }
-                File.WriteAllText(Path.Combine(_root, "missions.txt"), sb.ToString(), Encoding.UTF8);
+                File.WriteAllText(Path.Combine(MissionDir(), "missions.txt"), sb.ToString(), Encoding.UTF8);
             }
-            catch (Exception ex) { LogError("missions-report", ex); }
+            catch (Exception ex) { LogError("missions-report", ex); MissionLog("report: " + ex.Message); }
         }
 
         private int CountCompleted()
@@ -344,7 +361,7 @@ namespace KhmerVoice
             return -1;
         }
 
-        /// <summary>scripts\KhmerVoice\missions-debug.txt: why no mission was found (flags, slots, running scripts).</summary>
+        /// <summary>Documents\KhmerVoice\missions-debug.txt: why no mission was found (flags, slots, running scripts).</summary>
         private void WriteSkipDebug(string why)
         {
             try
@@ -373,7 +390,7 @@ namespace KhmerVoice
                 }
                 sb.AppendLine("running scripts: " + string.Join(", ", names.ToArray()));
                 sb.AppendLine();
-                File.AppendAllText(Path.Combine(_root, "missions-debug.txt"), sb.ToString(), Encoding.UTF8);
+                File.AppendAllText(Path.Combine(MissionDir(), "missions-debug.txt"), sb.ToString(), Encoding.UTF8);
             }
             catch (Exception ex) { LogError("missions-debug", ex); }
         }
@@ -499,7 +516,7 @@ namespace KhmerVoice
                 bool enhanced = Process.GetCurrentProcess().ProcessName.IndexOf("Enhanced", StringComparison.OrdinalIgnoreCase) >= 0;
                 string profiles = Path.Combine(docs, "Rockstar Games", enhanced ? "GTAV Enhanced" : "GTA V", "Profiles");
                 if (!Directory.Exists(profiles)) { _savesBackedUp = true; return 0; }
-                string backups = Path.Combine(_root, "save-backup");
+                string backups = Path.Combine(MissionDir(), "save-backup");
                 Directory.CreateDirectory(backups);
                 foreach (string d in Directory.GetDirectories(backups, "*.partial")) { try { Directory.Delete(d, true); } catch { } }
                 string dest = Path.Combine(backups, DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss"));
@@ -521,12 +538,13 @@ namespace KhmerVoice
                 old.RemoveAll(d => d.EndsWith(".partial", StringComparison.OrdinalIgnoreCase));
                 old.Sort(StringComparer.Ordinal);
                 for (int i = 1; i < old.Count - 4; i++) { try { Directory.Delete(old[i], true); } catch { } }
-                Notify("~c~Your story saves were backed up (" + copied + " files) to scripts\\KhmerVoice\\save-backup.");
+                Notify("~c~Your story saves were backed up (" + copied + " files) to Documents\\KhmerVoice\\save-backup.");
                 return copied;
             }
             catch (Exception ex)
             {
                 LogError("save-backup", ex);
+                MissionLog("save backup failed: " + ex);
                 if (partial != null) { try { if (Directory.Exists(partial)) Directory.Delete(partial, true); } catch { } }
                 return -1;
             }
@@ -567,7 +585,7 @@ namespace KhmerVoice
             if (m < 0)
             {
                 WriteSkipDebug("Skip: no mission found");
-                Notify(Function.Call<bool>(EN.GET_MISSION_FLAG) ? "~r~This mission wasn't recognised.~s~ (details in scripts\\KhmerVoice\\missions-debug.txt)" : "Start a mission first.");
+                Notify(Function.Call<bool>(EN.GET_MISSION_FLAG) ? "~r~This mission wasn't recognised.~s~ (details in Documents\\KhmerVoice\\missions-debug.txt)" : "Start a mission first.");
                 return;
             }
             if (!KeyCanSkip(m)) { Notify("~r~" + KeyTitle(m) + "~s~ can't be skipped - the game never offers Skip in it."); return; }
@@ -780,6 +798,7 @@ namespace KhmerVoice
         /// <summary>Asks the game to replay the picked mission, as the pause menu's Replay Mission does.</summary>
         private void RequestReplay()
         {
+            if (_thief) { Notify("Turn off ~o~thief mode~s~ first."); return; }
             bool firstLook = _msLayout != 1;
             if (!MissionsReady(true)) { Notify("~r~Play any mission isn't available on this game version~s~ (" + _msLayoutWhy + ")."); return; }
             if (!_gRelative) { Notify("~r~Play any mission isn't available on this game version."); return; }
@@ -850,7 +869,7 @@ namespace KhmerVoice
             _savesBackedUp = false;
             int n = BackUpSavesOnce();
             if (n == 0) Notify("~r~No story saves were found to back up.");
-            else if (n < 0) Notify("~r~The story saves couldn't be copied~s~ (see scripts\\KhmerVoice\\error.log).");
+            else if (n < 0) Notify("~r~The story saves couldn't be copied~s~ (see Documents\\KhmerVoice\\missions-debug.txt).");
         }
     }
 }

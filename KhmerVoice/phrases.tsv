@@ -131,3 +131,94 @@ phone_me	សុខសប្បាយទេ?	Sok sabay te?	How are you?
 phone_me	បាទ អរគុណច្រើន។	Bat, arkun chraen.	Yes, thank you very much.
 phone_me	អូខេ ជួបគ្នាពេលក្រោយ។	OK, chuob knea pel kraoy.	OK, see you later.
 phone_me	ជម្រាបលា!	Chumreab lea!	Goodbye!
+# --- thief mode (menu: Thief mode). boss = the Khmer crime boss on the phone; thief_shout = you; clerk = shop staff;
+# teller = bank staff; victim = people robbed in the street; resident = people at home; fence = the buyer at the drop-off.
+# boss: 1 start, 2 shop, 3 ATM, 4 car, 5 motorbike, 6 pickpocket, 7 house, 8 apartment, 9 bank, 10 paid, 11 failed, 12 cops, 13 done for today
+boss	ចាប់ផ្ដើមការងារហើយ។ ចាំខ្ញុំផ្ញើការងារឲ្យ។	Chab phdaeum ka ngear haey. Cham khnhom phnheu ka ngear aoy.	We're in business. Wait, I'll send you jobs.
+boss	មានហាងមួយនៅជិតអ្នក។ ទៅប្លន់វាឲ្យលឿន!	Mean hang muoy nov chit neak. Tov plon vea aoy luen!	There's a shop near you. Go rob it, quick!
+boss	មានម៉ាស៊ីន ATM មួយគ្មានអ្នកយាម។ ទៅយកលុយមក!	Mean masin ATM muoy kmean neak yeam. Tov yok luy mok!	There's an ATM nobody's guarding. Go get the cash!
+boss	ខ្ញុំត្រូវការឡានមួយ។ លួចវាហើយយកទៅយានដ្ឋាន។	Khnhom trov ka lan muoy. Luoch vea haey yok tov yeanodthan.	I need a car. Steal it and bring it to the garage.
+boss	ខ្ញុំត្រូវការម៉ូតូមួយ។ រកវាឲ្យឃើញ ហើយយកមកឲ្យខ្ញុំ។	Khnhom trov ka moto muoy. Rok vea aoy kheunh, haey yok mok aoy khnhom.	I need a motorbike. Find one and bring it to me.
+boss	នៅទីនោះមានមនុស្សច្រើន។ ទៅលួចកាបូបគេបន្តិចមក។	Nov ti noh mean monus chraen. Tov luoch kabob ke bantech mok.	It's crowded over there. Go lift a few wallets.
+boss	ម្ចាស់ផ្ទះនោះមិននៅទេ។ ចូលទៅយករបស់មានតម្លៃ។	Mchas phteah noh min nov te. Chol tov yok robos mean tamlai.	The owner of that house is away. Get in and take the valuables.
+boss	មានបន្ទប់មួយគ្មានមនុស្សនៅ។ ចូលទៅស្ងាត់ៗ។	Mean bantob muoy kmean monus nov. Chol tov sngat sngat.	There's an empty apartment. Go in quietly.
+boss	ពេលនេះហើយ! យើងប្លន់ធនាគារ។ ត្រៀមខ្លួនឲ្យរួច!	Pel nih haey! Yeung plon thneakear. Triem khluon aoy ruoch!	This is it! We're robbing a bank. Get ready!
+boss	ធ្វើបានល្អណាស់! នេះជាចំណែករបស់អ្នក។	Thveu ban l'or nas! Nih chea chamnaek robos neak.	Nice work! Here's your cut.
+boss	អ្នកធ្វើខូចការហើយ! ប្រយ័ត្នលើកក្រោយ។	Neak thveu khoch ka haey! Prayat leuk kraoy.	You blew it! Be careful next time.
+boss	ប៉ូលីសតាមអ្នកហើយ! គេចខ្លួនឲ្យផុតសិន!	Polis tam neak haey! Kech khluon aoy phot sen!	The cops are on you! Lose them first!
+boss	ល្មមហើយសម្រាប់ថ្ងៃនេះ។ ឈប់សម្រាកសិន។	Lmom haey samrap thngai nih. Chhob samrak sen.	That's enough for today. Take a break.
+thief_shout	នេះជាការប្លន់!	Nih chea ka plon!	This is a robbery!
+thief_shout	លើកដៃឡើង!	Leuk dai laeung!	Hands up!
+thief_shout	បើកថតលុយ!	Baek thot luy!	Open the register!
+thief_shout	ដាក់លុយចូលកាបូប!	Dak luy chol kabob!	Put the money in the bag!
+thief_shout	កុំឲ្យនរណាម្នាក់កម្រើក!	Kom aoy norna mneak kamraeuk!	Nobody move!
+thief_shout	បើកទូដែកឥឡូវនេះ!	Baek tou daek eilov nih!	Open the vault now!
+thief_shout	ឲ្យកាបូបលុយមក!	Aoy kabob luy mok!	Give me your wallet!
+thief_shout	ចុះពីឡានមក!	Choh pi lan mok!	Get out of the car!
+thief_shout	លឿនឡើង!	Luen laeung!	Hurry up!
+thief_shout	តោះទៅ!	Tos tov!	Let's go!
+clerk	កុំបាញ់! យកលុយទៅចុះ!	Kom banh! Yok luy tov choh!	Don't shoot! Take the money!
+clerk	បាទៗ ខ្ញុំបើកឥឡូវហើយ!	Bat bat, khnhom baek eilov haey!	Okay, okay, I'm opening it now!
+clerk	នេះ លុយទាំងអស់នៅទីនេះ!	Nih, luy teang os nov ti nih!	Here, all the money's here!
+clerk	សូមកុំធ្វើបាបខ្ញុំ!	Som kom thveu bab khnhom!	Please don't hurt me!
+clerk	ចោរ! ជួយផង!	Chao! Chuoy phong!	Thief! Help!
+clerk	ខ្ញុំនឹងហៅប៉ូលីស!	Khnhom nung hav polis!	I'm calling the police!
+teller	កុំបាញ់ខ្ញុំ! ខ្ញុំធ្វើតាមអ្នក!	Kom banh khnhom! Khnhom thveu tam neak!	Don't shoot me! I'll do what you say!
+teller	យកលុយទាំងអស់ទៅ!	Yok luy teang os tov!	Take all the money!
+teller	ទូដែកបើកហើយ!	Tou daek baek haey!	The vault's open!
+teller	សន្តិសុខកំពុងមក!	Santesok kampung mok!	Security is coming!
+teller	ខ្ញុំមានកូននៅផ្ទះ សូមកុំសម្លាប់ខ្ញុំ!	Khnhom mean kon nov phteah, som kom samlab khnhom!	I have kids at home, please don't kill me!
+teller	សំឡេងរោទិ៍ចាប់ផ្ដើមហើយ! ប៉ូលីសនឹងមកដល់!	Samleng rotin chab phdaeum haey! Polis nung mok dol!	The alarm's going off! The police are coming!
+victim	ចោរ! ចាប់វា!	Chao! Chab vea!	Thief! Catch him!
+victim	កាបូបលុយខ្ញុំ!	Kabob luy khnhom!	My wallet!
+victim	ឡានខ្ញុំ! គេលួចឡានខ្ញុំ!	Lan khnhom! Ke luoch lan khnhom!	My car! They stole my car!
+victim	ហៅប៉ូលីសមក!	Hav polis mok!	Call the police!
+victim	ឈប់! ឲ្យរបស់ខ្ញុំមកវិញ!	Chhob! Aoy robos khnhom mok vinh!	Stop! Give me back my stuff!
+victim	ជួយផង! មានចោរ!	Chuoy phong! Mean chao!	Help! There's a thief!
+victim	ម៉ូតូខ្ញុំ!	Moto khnhom!	My motorbike!
+victim	អ្នកណាលួចរបស់ខ្ញុំ?	Neak na luoch robos khnhom?	Who stole my things?
+resident	អ្នកណានៅទីនោះ?	Neak na nov ti noh?	Who's there?
+resident	ចេញពីផ្ទះខ្ញុំទៅ!	Chenh pi phteah khnhom tov!	Get out of my house!
+resident	ខ្ញុំកំពុងហៅប៉ូលីសហើយ!	Khnhom kampung hav polis haey!	I'm calling the police!
+resident	ចោរចូលផ្ទះ! ជួយផង!	Chao chol phteah! Chuoy phong!	A burglar's in the house! Help!
+resident	ខ្ញុំមានកាំភ្លើង! ចេញទៅ!	Khnhom mean kamphleung! Chenh tov!	I have a gun! Get out!
+fence	ឡានស្អាតណាស់។ នេះលុយរបស់អ្នក។	Lan s'at nas. Nih luy robos neak.	Nice car. Here's your money.
+fence	ទុកវានៅទីនេះ ហើយចេញទៅ។	Tuk vea nov ti nih haey chenh tov.	Leave it here and go.
+fence	ខូចច្រើនពេក! ខ្ញុំឲ្យតម្លៃតិចជាងនេះ។	Khoch chraen pek! Khnhom aoy tamlai tich cheang nih.	Too much damage! I'll pay you less.
+fence	ប៉ូលីសតាមអ្នកទេ? កុំនាំវាមកទីនេះ!	Polis tam neak te? Kom noam vea mok ti nih!	Are the cops on you? Don't bring them here!
+# --- police menu (traffic stops and person stops). officer = you as the police officer; stopped = the person you stopped.
+# officer: 1 pull over, 2 engine off, 3 step out, 4 breath test, 5 search car, 6 ticket, 7 stop a person, 8 hands on head,
+# 9 frisk, 10 too fast, 11 stolen car, 12 thanks
+officer	ឈប់ឡាននៅខាងស្ដាំ!	Chhob lan nov khang sdam!	Pull over to the right!
+officer	បិទម៉ាស៊ីនឡាន ហើយដាក់ដៃលើចង្កូត។	Bet masin lan haey dak dai leu changkot.	Turn off the engine and put your hands on the wheel.
+officer	សូមចុះពីឡានមក។	Som choh pi lan mok.	Please step out of the car.
+officer	តើអ្នកបានផឹកស្រាទេ? ផ្លុំចូលនេះ។	Tae neak ban phek sra te? Phlom chol nih.	Have you been drinking? Blow into this.
+officer	ខ្ញុំនឹងឆែកឡានរបស់អ្នក។	Khnhom nung chhaek lan robos neak.	I'm going to search your car.
+officer	នេះជាសំបុត្រពិន័យរបស់អ្នក។	Nih chea sambot pinei robos neak.	Here's your ticket.
+officer	ឈប់សិន! ប៉ូលីស! ខ្ញុំចង់និយាយជាមួយអ្នក។	Chhob sen! Polis! Khnhom chong niyeay chea muoy neak.	Hold on! Police! I need a word with you.
+officer	បែរខ្លួន ហើយដាក់ដៃលើក្បាល។	Bae khluon haey dak dai leu kbal.	Turn around and put your hands on your head.
+officer	ខ្ញុំនឹងឆែកខ្លួនអ្នក។	Khnhom nung chhaek khluon neak.	I'm going to search you.
+officer	អ្នកបើកលឿនពេកហើយ។	Neak baek luen pek haey.	You were driving too fast.
+officer	ឡាននេះត្រូវបានរាយការណ៍ថាបាត់។	Lan nih trov ban reay ka tha bat.	This car has been reported stolen.
+officer	អរគុណសម្រាប់ការសហការ។	Arkun samrap ka sahaka.	Thanks for your cooperation.
+# stopped: 1 did nothing wrong, 2 one drink, 3 no fine, 4 not mine, 5 getting out, 6 licence at home, 7 here's my ID,
+# 8 in a hurry, 9 thank you, 10 you'll never catch me, 11 my lawyer, 12 why search me
+stopped	ខ្ញុំមិនបានធ្វើអ្វីខុសទេ!	Khnhom min ban thveu avey khos te!	I didn't do anything wrong!
+stopped	ខ្ញុំផឹកតែមួយកែវប៉ុណ្ណោះ...	Khnhom phek tae muoy kaev ponnoh...	I only had one drink...
+stopped	សូមកុំពិន័យខ្ញុំ!	Som kom pinei khnhom!	Please don't fine me!
+stopped	មិនមែនរបស់ខ្ញុំទេ!	Min men robos khnhom te!	That's not mine!
+stopped	បាទៗ ខ្ញុំចុះហើយ។	Bat bat, khnhom choh haey.	Okay, okay, I'm getting out.
+stopped	ខ្ញុំភ្លេចប័ណ្ណបើកបរនៅផ្ទះ។	Khnhom phlech ban baek bar nov phteah.	I left my licence at home.
+stopped	នេះជាអត្តសញ្ញាណប័ណ្ណរបស់ខ្ញុំ។	Nih chea attasanhnhan ban robos khnhom.	Here's my ID card.
+stopped	ខ្ញុំប្រញាប់ទៅធ្វើការ!	Khnhom pranhab tov thveu ka!	I'm in a hurry to get to work!
+stopped	អរគុណលោកប៉ូលីស។	Arkun lok polis.	Thank you, officer.
+stopped	អ្នកនឹងមិនចាប់ខ្ញុំបានទេ!	Neak nung min chab khnhom ban te!	You'll never catch me!
+stopped	ខ្ញុំចង់បានមេធាវី!	Khnhom chong ban meteavi!	I want my lawyer!
+stopped	ហេតុអ្វីបានជាឆែកខ្ញុំ?	Hetu avey ban chea chhaek khnhom?	Why are you searching me?
+# dispatch 13 gang shootout, 14 robbery crew, 15 murder, 16 mass brawl, 17 backup on the way, 18 officer needs help
+dispatch	មានការបាញ់ប្រហារគ្នារវាងក្រុមក្មេងទំនើង! ត្រូវការកម្លាំងបន្ថែម!	Mean ka banh prohar knea roveang krom kmeng tumneung! Trov ka kamlang bantaem!	A gang shootout! We need more units!
+dispatch	ក្រុមចោរប្លន់ប្រដាប់អាវុធកំពុងប្លន់ហាង! ប្រយ័ត្នខ្លួន!	Krom chao plon prodap avut kampung plon hang! Prayat khluon!	An armed robbery crew is hitting a store! Be careful!
+dispatch	មានឃាតកម្មកើតឡើង! ឃាតករនៅតែនៅក្បែរនោះ!	Mean kheatakam kaet laeung! Kheatakor nov tae nov kbae noh!	There's been a murder! The killer is still nearby!
+dispatch	មានការវាយតប់គ្នាជាក្រុម! សូមបញ្ជូនកម្លាំងបន្ថែម!	Mean ka veay tob knea chea krom! Som banhchoun kamlang bantaem!	A mass brawl! Send more units!
+dispatch	កម្លាំងបន្ថែមកំពុងធ្វើដំណើរទៅ!	Kamlang bantaem kampung thveu damnaeu tov!	Backup is on the way!
+dispatch	ប៉ូលីសម្នាក់ត្រូវការជំនួយបន្ទាន់!	Polis mneak trov ka chomnuoy bantoan!	An officer needs help now!

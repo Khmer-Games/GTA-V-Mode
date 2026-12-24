@@ -407,7 +407,11 @@ namespace KhmerVoice
         }
 
         /// <summary>The reader's own file (offset + exact game build) - kept apart from KhmerVoice.ini.</summary>
-        private string ReaderFile { get { return Path.Combine(Path.Combine(BaseDirectory, "KhmerVoice"), "subtitle_reader.txt"); } }
+        /// <summary>Documents\KhmerVoice\subtitle_reader.txt (the game holds the files of its own folder while it runs).</summary>
+        private string ReaderFile { get { return Path.Combine(MissionDir(), "subtitle_reader.txt"); } }
+
+        /// <summary>Where an older version kept it, read when the new file isn't there yet.</summary>
+        private string OldReaderFile { get { return Path.Combine(Path.Combine(BaseDirectory, "KhmerVoice"), "subtitle_reader.txt"); } }
 
         private bool SaveReader()
         {
@@ -430,9 +434,10 @@ namespace KhmerVoice
         {
             try
             {
-                if (!File.Exists(ReaderFile) || _exeVersion.Length == 0) return;
+                string file = File.Exists(ReaderFile) ? ReaderFile : OldReaderFile;
+                if (!File.Exists(file) || _exeVersion.Length == 0) return;
                 string rva = "", ver = "";
-                foreach (string l in File.ReadAllLines(ReaderFile))
+                foreach (string l in File.ReadAllLines(file))
                 {
                     if (l.StartsWith("SubtitleRva=")) rva = l.Substring(12).Trim();
                     else if (l.StartsWith("ExeVersion=")) ver = l.Substring(11).Trim();

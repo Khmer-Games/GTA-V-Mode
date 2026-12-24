@@ -114,6 +114,7 @@ namespace KhmerVoice
             {
                 if (_audio != null) { _audio.StopAll(); _audio.Dispose(); _audio = null; }
                 try { EndDutyNow(); } catch { }        // off duty: the story character, outfit and weapons come back
+                try { EndThiefNow(); } catch { }       // thief mode: blips, tellers, cars, the vault door, a burglary fade
                 try { EndPhoneNow(); } catch { }       // a Khmer phone call of the mod's is hung up
                 try { ReleaseAllUnits(); } catch { }   // hand emergency units back to the game
                 try { ResetCheats(); } catch { }       // god mode, slow motion, weather... back to normal
@@ -151,6 +152,8 @@ namespace KhmerVoice
             _playerVoice = s.GetValue("Player", "PlayerVoice", _playerVoice);
             LoadEmergencySettings(s);
             LoadDutySettings(s);
+            LoadThiefSettings(s);
+            LoadPoliceMenuSettings(s);
             LoadMissionSettings(s);
             LoadPhoneSettings(s);
             LoadKhmerTextSettings(s);
@@ -307,7 +310,7 @@ namespace KhmerVoice
                 if (paused) _audio.PauseAll(); else _audio.ResumeAll();
                 _wasPaused = paused;
             }
-            if (paused) { _menuOpen = false; return; }   // never leave the menu open while it can't be drawn
+            if (paused) { _menuOpen = false; _pmOpen = false; return; }   // never leave a menu open while it can't be drawn
 
             int now = Game.GameTime;
             UpdateChannels(now);
@@ -315,6 +318,7 @@ namespace KhmerVoice
             UpdateCheats(now);
             try { UpdateSpeedometer(); } catch (Exception ex) { LogError("speedometer", ex); }
             try { UpdateDuty(now); } catch (Exception ex) { LogError("duty", ex); }
+            try { UpdateThief(now); } catch (Exception ex) { LogError("thief", ex); }
             try { UpdateMissions(now); } catch (Exception ex) { LogError("missions", ex); }
             try { UpdatePhone(now); } catch (Exception ex) { LogError("phone", ex); }
             try { DrawKhmerText(now); } catch (Exception ex) { LogError("khmer-text", ex); }
@@ -640,7 +644,8 @@ namespace KhmerVoice
             if (!_loggedErrors.Add(key)) return;
             try
             {
-                File.AppendAllText(Path.Combine(_root, "error.log"),
+                // Documents\KhmerVoice: while GTA V runs it holds every file that was in the game folder when it started
+                File.AppendAllText(Path.Combine(MissionDir(), "error.log"),
                     DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " [" + where + "] " + ex + Environment.NewLine, Encoding.UTF8);
             }
             catch { }

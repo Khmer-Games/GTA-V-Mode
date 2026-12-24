@@ -536,6 +536,7 @@ namespace KhmerVoice
                 if (SpotClear(at, 3f, null))
                 {
                     _cpCar = Function.Call<Vehicle>(EN.CREATE_VEHICLE, _cpCarModel, at.X, at.Y, at.Z, _cpHeading + 35f, false, false, false);
+                    ApplyPolicePlate(_cpCar);
                     if (VehExists(_cpCar))
                     {
                         Function.Call(EN.SET_VEHICLE_ON_GROUND_PROPERLY, _cpCar.Handle, 5f);

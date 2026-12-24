@@ -72,13 +72,14 @@ namespace KhmerVoice
 
     internal enum DutyState { Off, Starting, On }
 
-    internal enum CalloutKind { None, Pursuit, Fight, Robbery, Theft, Stop }
+    internal enum CalloutKind { None, Pursuit, Fight, Robbery, Theft, Stop, Gang, Crew, Murder, Brawl }   // the last four: big callouts (PoliceMenu.cs)
 
     internal sealed class Suspect
     {
         public Ped Ped;
         public int Blip;
         public bool Armed, Surrendered, Downed, WasDowned, Cuffed, Dead, Escaped, BailedOut, Fleeing;
+        public bool Innocent;   // stopped by the police menu with nothing against them: no pay for the arrest
         public int FarSince, StoppedSince, ExitOrderedAt, NextAimRoll;
         public bool Resolved { get { return Cuffed || Dead || Escaped; } }
     }
@@ -109,6 +110,7 @@ namespace KhmerVoice
         private float _callHeading;
         private Vehicle _callCar;
         private readonly List<Suspect> _suspects = new List<Suspect>();
+        private readonly List<Ped> _callExtras = new List<Ped>();   // people at a callout who aren't suspects (a murder victim)
 
         private const int RelCompanion = 0;
         private static readonly int CopGroup = unchecked((int)0xA49E591C), PlayerGroup = 0x6F0783F5;
@@ -149,6 +151,7 @@ namespace KhmerVoice
         private void StartDuty()
         {
             if (_duty != DutyState.Off) return;
+            if (_thief) { Notify("Turn off ~o~thief mode~s~ first."); return; }
             Ped p = PlayerPed();
             if (!PedExists(p) || p.IsDead) return;
             if (Function.Call<bool>(EN.GET_MISSION_FLAG)) { Notify("Finish or quit the story mission first."); return; }
@@ -284,6 +287,7 @@ namespace KhmerVoice
         private void Teardown()
         {
             try { EndCallout(false, true); } catch { }
+            try { if (_tsCar != null) TsLetGo(false, true); if (_psPed != null) PsLetGo(false); RemovePartner(); _pmOpen = false; } catch { }
             try { EndPoliceWork(); } catch { }
             try { ReleaseDutyCar(); } catch { }
             ApplyCopFriendly(false);
@@ -375,11 +379,13 @@ namespace KhmerVoice
             if (_callout == CalloutKind.None)
             {
                 bool busy = Function.Call<bool>(EN.IS_CUTSCENE_ACTIVE) || Function.Call<bool>(EN.IS_PLAYER_SWITCH_IN_PROGRESS);
-                if (now >= _nextCallout && !busy && !_cpActive) StartCallout(p, (CalloutKind)(1 + _rng.Next(4)));   // a checkpoint keeps the radio quiet
+                if (now >= _nextCallout && !busy && !_cpActive && _tsCar == null && _psPed == null)   // a checkpoint or a stop keeps the radio quiet
+                    StartCallout(p, _bigCallouts && _rng.Next(100) < 25 ? BigKind() : (CalloutKind)(1 + _rng.Next(4)));
             }
             else UpdateCallout(p, now);
 
             UpdatePoliceWork(p, now, UpdateArrestPrompt(p));
+            UpdatePoliceMenu(p, now);
         }
 
         // ------------------------------------------------------------ the police car
@@ -401,6 +407,7 @@ namespace KhmerVoice
                 if (!VehExists(_dutyCar)) return;
                 Function.Call(EN.SET_VEHICLE_ON_GROUND_PROPERLY, _dutyCar.Handle, 5f);
                 Function.Call(PW.SET_VEHICLE_DISABLE_TOWING, _dutyCar.Handle, true);   // never on a tow hook
+                ApplyPolicePlate(_dutyCar);
                 _dutyCarBlip = Function.Call<int>(EN.ADD_BLIP_FOR_ENTITY, _dutyCar.Handle);
                 Function.Call(PD.SET_BLIP_SPRITE, _dutyCarBlip, 56);
                 Function.Call(EN.SET_BLIP_COLOUR, _dutyCarBlip, 3);
@@ -431,7 +438,7 @@ namespace KhmerVoice
         {
             if (!FindCalloutSpot(p.Position, out _callPos, out _callHeading)) { _nextCallout = Game.GameTime + 15000; return; }
             _callPedModels.Clear();
-            int count = kind == CalloutKind.Pursuit || kind == CalloutKind.Theft ? 1 : 2;
+            int count = kind == CalloutKind.Pursuit || kind == CalloutKind.Theft ? 1 : kind == CalloutKind.Gang || kind == CalloutKind.Brawl ? 4 : kind == CalloutKind.Crew ? 3 : 2;
             for (int i = 0; i < count; i++)
             {
                 int m = HashKey(CriminalModels[_rng.Next(CriminalModels.Length)]);
@@ -504,14 +511,24 @@ namespace KhmerVoice
                 _callPos = spot;
                 for (int i = 0; i < _callPedModels.Count; i++)
                 {
-                    Vector3 at = spot + new Vector3(i == 0 ? -0.8f : 0.8f, 0f, 0f);
-                    Ped ped = Function.Call<Ped>(PD.CREATE_PED, 4, _callPedModels[i], at.X, at.Y, at.Z, _callHeading + (i == 0 ? 90f : 270f), false, false);
+                    Vector3 at = _callPedModels.Count <= 2 ? spot + new Vector3(i == 0 ? -0.8f : 0.8f, 0f, 0f)
+                        : spot + new Vector3((float)Math.Cos(i * 2 * Math.PI / _callPedModels.Count) * 2f, (float)Math.Sin(i * 2 * Math.PI / _callPedModels.Count) * 2f, 0f);
+                    Ped ped = Function.Call<Ped>(PD.CREATE_PED, 4, _callPedModels[i], at.X, at.Y, at.Z, _callHeading + (i % 2 == 0 ? 90f : 270f), false, false);
                     if (!PedExists(ped)) continue;
-                    bool armed = _callout == CalloutKind.Robbery;
+                    if (_callout == CalloutKind.Murder && i == 1)
+                    {
+                        // the victim: already dead when the police arrive
+                        Function.Call(PM.SET_ENTITY_HEALTH, ped.Handle, 0);
+                        _callExtras.Add(ped);
+                        continue;
+                    }
+                    bool armed = _callout == CalloutKind.Robbery || _callout == CalloutKind.Crew || _callout == CalloutKind.Gang;
                     PrepareSuspect(ped, armed);
+                    if (_callout == CalloutKind.Murder) Function.Call(EN.GIVE_WEAPON_TO_PED, ped.Handle, HashKey("WEAPON_KNIFE"), 1, false, true);
+                    if (_callout == CalloutKind.Gang && i >= 2) Function.Call(EN.GIVE_WEAPON_TO_PED, ped.Handle, HashKey("WEAPON_MICROSMG"), 240, false, true);
                     // waiting for the officer; a fight starts when the player comes close, so they see it
                     Function.Call(EN.TASK_START_SCENARIO_IN_PLACE, ped.Handle, "WORLD_HUMAN_STAND_IMPATIENT", 0, true);
-                    _suspects.Add(new Suspect { Ped = ped, Armed = armed });
+                    _suspects.Add(new Suspect { Ped = ped, Armed = armed || _callout == CalloutKind.Murder });
                 }
                 if (_suspects.Count == 0) { ReleaseCalloutModels(); EndCallout(false, true); return; }
                 _callBlip = Function.Call<int>(PD.ADD_BLIP_FOR_COORD, spot.X, spot.Y, spot.Z);
@@ -536,6 +553,24 @@ namespace KhmerVoice
                 case CalloutKind.Fight:
                     Radio(3, "There's a street fight. Go and stop them!");
                     Notify("~b~Dispatch:~s~ street fight on " + where + ". Go and stop it.");
+                    break;
+                case CalloutKind.Gang:
+                    Radio(13, "A gang shootout! We need more units!");
+                    Notify("~b~Dispatch:~s~ ~r~gang shootout~s~ on " + where + ". Four armed gang members. ~y~Call backup~s~ (police menu).");
+                    AutoBackup();
+                    break;
+                case CalloutKind.Crew:
+                    Radio(14, "An armed robbery crew is hitting a store! Be careful!");
+                    Notify("~b~Dispatch:~s~ ~r~armed robbery crew~s~ on " + where + ". Three robbers with guns.");
+                    AutoBackup();
+                    break;
+                case CalloutKind.Murder:
+                    Radio(15, "There's been a murder! The killer is still nearby!");
+                    Notify("~b~Dispatch:~s~ ~r~murder~s~ on " + where + ". The killer has a knife and is still there.");
+                    break;
+                case CalloutKind.Brawl:
+                    Radio(16, "A mass brawl! Send more units!");
+                    Notify("~b~Dispatch:~s~ ~r~mass brawl~s~ on " + where + ". Four people fighting.");
                     break;
                 default:
                     Radio(4, "Armed robbery! Be careful, the suspect has a gun!");
@@ -583,14 +618,15 @@ namespace KhmerVoice
             float toScene = me.DistanceTo(scene);
 
             // the fight starts as the player comes near, so the player sees it happen
-            if (_callout == CalloutKind.Fight && !_fightStarted && toScene < 120f)
+            if ((_callout == CalloutKind.Fight || _callout == CalloutKind.Brawl || _callout == CalloutKind.Gang) && !_fightStarted && toScene < 120f)
             {
                 _fightStarted = true;
-                if (_suspects.Count == 2 && PedExists(_suspects[0].Ped) && PedExists(_suspects[1].Ped))
-                {
-                    Function.Call(PD.TASK_COMBAT_PED, _suspects[0].Ped.Handle, _suspects[1].Ped.Handle, 0, 16);
-                    Function.Call(PD.TASK_COMBAT_PED, _suspects[1].Ped.Handle, _suspects[0].Ped.Handle, 0, 16);
-                }
+                for (int i = 0; i + 1 < _suspects.Count; i += 2)
+                    if (PedExists(_suspects[i].Ped) && PedExists(_suspects[i + 1].Ped))
+                    {
+                        Function.Call(PD.TASK_COMBAT_PED, _suspects[i].Ped.Handle, _suspects[i + 1].Ped.Handle, 0, 16);
+                        Function.Call(PD.TASK_COMBAT_PED, _suspects[i + 1].Ped.Handle, _suspects[i].Ped.Handle, 0, 16);
+                    }
             }
 
             if (!_callArrived && toScene < (_callout == CalloutKind.Pursuit ? 90f : 45f)) OnArrival(p);
@@ -625,7 +661,8 @@ namespace KhmerVoice
                 if (s.Resolved || !PedExists(s.Ped)) continue;
                 AddSuspectBlip(s);
                 if (s.Surrendered) continue;
-                if (_callout == CalloutKind.Robbery) Function.Call(PD.TASK_COMBAT_PED, s.Ped.Handle, p.Handle, 0, 16);
+                if (_callout == CalloutKind.Robbery || _callout == CalloutKind.Crew) Function.Call(PD.TASK_COMBAT_PED, s.Ped.Handle, p.Handle, 0, 16);
+                else if (_callout == CalloutKind.Gang || _callout == CalloutKind.Murder) { if (_rng.Next(100) < 60) Function.Call(PD.TASK_COMBAT_PED, s.Ped.Handle, p.Handle, 0, 16); else Flee(s, p); }
                 else if (_callout == CalloutKind.Theft) { if (_rng.Next(100) < 15) Surrender(s, p); else Flee(s, p); }
                 else if (_rng.Next(100) < 55) Surrender(s, p);
                 else Flee(s, p);
@@ -724,6 +761,7 @@ namespace KhmerVoice
             Function.Call(EN.SET_PED_KEEP_TASK, h, true);
             if (s.Blip != 0) Function.Call(EN.SET_BLIP_COLOUR, s.Blip, 66);   // yellow: ready to cuff
             if (_enabled && _npcVoices && Say(s.Ped, "surrender", null, true) == 0) Say(s.Ped, "fear", null, true);
+            CeaseFire(h);   // backup and the partner stop shooting
         }
 
         private void Flee(Suspect s, Ped p)
@@ -777,8 +815,8 @@ namespace KhmerVoice
                 Function.Call(PD.TASK_HANDS_UP, h, 180000, PlayerPed().Handle, -1, 0);
             Function.Call(EN.SET_PED_KEEP_TASK, h, true);
             PlayerLine("police_shout", 6);   // "You're under arrest!"
-            _dutyArrests++;
-            PayDuty(_dutyPay, "Suspect arrested.");
+            if (s.Innocent) Notify("~y~They hadn't done anything~s~ - no pay for this arrest.");
+            else { _dutyArrests++; PayDuty(_dutyPay, "Suspect arrested."); }
             TakeIntoCustody(s.Ped);
         }
 
@@ -814,6 +852,8 @@ namespace KhmerVoice
         private void EndCallout(bool success, bool quiet)
         {
             RemoveBlip(ref _callBlip);
+            foreach (Ped x in _callExtras) if (PedExists(x)) WithHandle(EN.SET_PED_AS_NO_LONGER_NEEDED, x.Handle);
+            _callExtras.Clear();
             foreach (Suspect s in _suspects)
             {
                 RemoveBlip(ref s.Blip);

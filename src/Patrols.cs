@@ -200,6 +200,7 @@ namespace KhmerVoice
             Vector3 pos; float heading;
             if (!FindPatrolSpawn(player.Position, out pos, out heading)) { ReleasePatrolModels(p); return false; }
             p.Car = Function.Call<Vehicle>(EN.CREATE_VEHICLE, p.VehModel, pos.X, pos.Y, pos.Z, heading, false, false, false);
+            ApplyPolicePlate(p.Car);
             if (!VehExists(p.Car)) { ReleasePatrolModels(p); return false; }
             Function.Call(EN.SET_VEHICLE_ON_GROUND_PROPERLY, p.Car.Handle, 5f);
             for (int i = 0; i < p.PedModels.Length; i++)
